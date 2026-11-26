@@ -34,5 +34,14 @@
     "kind": "Qualified interpretation",
     "description": "Does Kemi Badenoch’s welfare argument fairly represent Labour’s position? Compare the speech with the stated alternative and test the strongest reasonable defense.",
     "intro": "Examine a possible straw man in Britain’s welfare debate, distinguish a stated position from policy performance, and test a charitable alternative reading."
+  },
+  {
+    "slug": "wisconsin-voter-records-do-extra-entries-establish-fraud",
+    "title": "Wisconsin Voter Records: Do Extra Entries Establish Fraud?",
+    "date": "2026-11-26",
+    "updated": "2026-11-26",
+    "kind": "Documented reasoning problem",
+    "description": "Does a Wisconsin voter-database total establish mass fraud? Check the original post, official registration figures, and the distinction between historical records and eligible voters.",
+    "intro": "Test a documented numerical argument, distinguish retained records from current eligibility, and identify what evidence would support a fraud allegation."
   }
 ]
