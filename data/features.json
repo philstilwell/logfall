@@ -43,5 +43,14 @@
     "kind": "Documented reasoning problem",
     "description": "Does a Wisconsin voter-database total establish mass fraud? Check the original post, official registration figures, and the distinction between historical records and eligible voters.",
     "intro": "Test a documented numerical argument, distinguish retained records from current eligibility, and identify what evidence would support a fraud allegation."
+  },
+  {
+    "slug": "does-a-gdp-revision-establish-deliberate-falsification",
+    "title": "Does a GDP Revision Establish Deliberate Falsification?",
+    "date": "2026-11-27",
+    "updated": "2026-11-27",
+    "kind": "Reasoning investigation",
+    "description": "Does a GDP growth revision from 3.4% to 4.3% establish deliberate falsification? Test the inference against the release schedule and primary economic evidence.",
+    "intro": "Numbers can be entirely accurate while the inference drawn from them is defective. Examine a claim about economic statistics, test competing explanations, and distinguish a request for scrutiny from an established conclusion."
   }
 ]
