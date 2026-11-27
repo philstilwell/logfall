@@ -1809,6 +1809,8 @@ body.comic-viewer-open {
 .feature-article {
   --feature-section-background: #202733;
   --feature-section-ink: #ffffff;
+  --feature-nav-top: 12px;
+  --feature-nav-height: 68px;
 }
 
 .feature-article .section-title {
@@ -1923,6 +1925,9 @@ body.comic-viewer-open {
 }
 
 .feature-jump-links {
+  position: sticky;
+  top: var(--feature-nav-top);
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
@@ -1932,6 +1937,7 @@ body.comic-viewer-open {
   background: var(--feature-section-background);
   color: var(--feature-section-ink);
   font-weight: 700;
+  box-shadow: 0 6px 18px rgba(17, 17, 17, 0.16);
 }
 
 .feature-jump-links a {
@@ -1986,7 +1992,19 @@ body.comic-viewer-open {
 .feature-headline-shell blockquote { margin-left: 0; margin-right: 0; line-height: 1.25; }
 .section-block[id] { scroll-margin-top: 24px; }
 
+.feature-article .section-block[id] {
+  scroll-margin-top: calc(var(--feature-nav-height) + var(--feature-nav-top) + 16px);
+}
+
 @media (max-width: 600px) {
+  .feature-article { --feature-nav-top: 8px; }
+  .feature-jump-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 var(--feature-section-background);
+  }
+  .feature-jump-links a { flex: 0 0 auto; white-space: nowrap; }
   .feature-argument { grid-template-columns: 1fr; gap: 4px; }
   .feature-argument dd + dt { margin-top: 10px; }
   .feature-exercise, .feature-editor-note { padding: 16px; }

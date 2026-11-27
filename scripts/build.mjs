@@ -8635,6 +8635,7 @@ async function main() {
       await writeText(`features/${article.slug}/index.html`, buildFeatureArticlePage(article));
     }
     await fs.copyFile(path.join(siteRoot, "styles.css"), path.join(distRoot, "styles.css"));
+    await fs.copyFile(path.join(siteRoot, "app.js"), path.join(distRoot, "app.js"));
     console.log(`Built Fallacy Detective index and ${featureArticleDefinitions.length} case(s).`);
     return;
   }

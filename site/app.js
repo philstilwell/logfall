@@ -11,6 +11,21 @@ const totalCount = cards.length;
 const countSingular = countNode?.dataset.searchUnitSingular || "fallacy";
 const countPlural = countNode?.dataset.searchUnitPlural || "fallacies";
 
+// Keep section destinations below the sticky menu, including when its links wrap.
+document.querySelectorAll(".feature-jump-links").forEach((navigation) => {
+  const article = navigation.closest(".feature-article");
+  if (!article) return;
+  const updateNavigationHeight = () => {
+    article.style.setProperty("--feature-nav-height", `${navigation.getBoundingClientRect().height}px`);
+  };
+  updateNavigationHeight();
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(updateNavigationHeight).observe(navigation);
+  } else {
+    window.addEventListener("resize", updateNavigationHeight);
+  }
+});
+
 // Keep the image link usable without JavaScript; enhance it with a full-size viewer.
 document.querySelectorAll("[data-comic-open]").forEach((link) => {
   const viewer = link.closest("figure")?.querySelector("[data-comic-viewer]");
