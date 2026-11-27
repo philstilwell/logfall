@@ -1810,7 +1810,7 @@ body.comic-viewer-open {
   --feature-section-background: #202733;
   --feature-section-ink: #ffffff;
   --feature-nav-top: 12px;
-  --feature-nav-height: 68px;
+  --feature-nav-height: 60px;
 }
 
 .feature-article .section-title {
@@ -1932,28 +1932,45 @@ body.comic-viewer-open {
   font-weight: 700;
 }
 
+@font-face {
+  font-family: "Roboto Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/roboto-condensed-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .feature-jump-links {
   position: sticky;
   top: var(--feature-nav-top);
   z-index: 10;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 var(--feature-section-background);
   margin: 24px 0;
-  padding: 12px 18px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: var(--feature-section-background);
   color: var(--feature-section-ink);
-  font-weight: 700;
+  font-family: "Roboto Condensed", "Avenir Next Condensed", "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
   box-shadow: 0 6px 18px rgba(17, 17, 17, 0.16);
 }
 
 .feature-jump-links a {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   min-height: 44px;
-  padding: 4px 10px;
+  padding: 4px 6px;
   border-radius: 6px;
+  white-space: nowrap;
 }
 
 .feature-jump-links a:hover {
@@ -2014,13 +2031,6 @@ body.comic-viewer-open {
 
 @media (max-width: 600px) {
   .feature-article { --feature-nav-top: 8px; }
-  .feature-jump-links {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #94a3b8 var(--feature-section-background);
-  }
-  .feature-jump-links a { flex: 0 0 auto; white-space: nowrap; }
   .feature-argument { grid-template-columns: 1fr; gap: 4px; }
   .feature-argument dd + dt { margin-top: 10px; }
   .feature-exercise, .feature-editor-note { padding: 16px; }
