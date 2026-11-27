@@ -47,6 +47,7 @@ node scripts/build.mjs
 
 - Feature metadata lives in `data/features.json`; article bodies live in `site/features/<slug>.html`.
 - Read `FALLACY_DETECTIVE.md` for the research, attribution, and publication standards.
+- Each draft needs Phil’s approval. Once approved in its review chat, follow the complete automatic publication handoff in `FALLACY_DETECTIVE.md`; do not ask Phil to copy publishing instructions or repeat that approval.
 - Rebuild existing cases with `node scripts/build.mjs --features-only` (no workbook dependency). New cases also require the full build to update the sitemap.
 - Public pages live under `/features/` after rebuild.
 - Weekly headline scouting is supported by:
