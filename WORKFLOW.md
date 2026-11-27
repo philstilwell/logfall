@@ -49,6 +49,7 @@ node scripts/build.mjs
 - Read `FALLACY_DETECTIVE.md` for the research, attribution, and publication standards.
 - Use the shared sticky dark navigation bar and matching light-text section headings for every case. Keep the phone menu in one horizontally scrollable row, section-link destinations below the menu, visible keyboard focus, readable heading wrapping, and the initially closed verdict.
 - Highlight the current menu item as the reader scrolls, including upward scrolling and the final section. Use the compact heading sizes and spacing in `FALLACY_DETECTIVE.md` and verify that the active phone-menu item remains visible without moving keyboard focus.
+- Give every main `h3.section-title` a stable `id` and concise `data-nav-label`; the build generates the complete menu from these headings. Do not write a separate article navigation block or group multiple headed sections under one menu item. Run `node --test tests/feature-navigation.test.mjs` when changing article structure or navigation.
 - Each draft needs Phil’s approval. Once approved in its review chat, follow the complete automatic publication handoff in `FALLACY_DETECTIVE.md`; do not ask Phil to copy publishing instructions or repeat that approval.
 - Rebuild existing cases with `node scripts/build.mjs --features-only` (no workbook dependency). New cases also require the full build to update the sitemap.
 - Public pages live under `/features/` after rebuild.

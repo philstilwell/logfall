@@ -16,7 +16,7 @@ document.querySelectorAll(".feature-jump-links").forEach((navigation) => {
   const article = navigation.closest(".feature-article");
   if (!article) return;
   const links = Array.from(navigation.querySelectorAll('a[href^="#"]'));
-  const entries = Array.from(article.querySelectorAll(".section-block[id]"))
+  const entries = Array.from(article.querySelectorAll(".section-title[id]"))
     .map((section) => ({ section, link: links.find((link) => link.hash === `#${section.id}`) }))
     .filter(({ link }) => link);
   let currentLink = null;
@@ -30,10 +30,6 @@ document.querySelectorAll(".feature-jump-links").forEach((navigation) => {
     let current = entries[0];
     for (const entry of entries) {
       if (entry.section.getBoundingClientRect().top <= readingLine) current = entry;
-    }
-    // Short final sections may never reach the reading line above the footer.
-    if (window.scrollY > 0 && article.getBoundingClientRect().bottom <= window.innerHeight + 1) {
-      current = entries[entries.length - 1];
     }
     if (current.link === currentLink) return;
     currentLink = current.link;

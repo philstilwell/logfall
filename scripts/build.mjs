@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildFeatureNavigation } from "./feature-navigation.mjs";
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -7151,6 +7152,7 @@ function buildFeatureArticlePage(article) {
       <p class="detail-deck">${escapeHtml(article.intro)}</p>
     </section>
     <div class="feature-article">
+      ${buildFeatureNavigation(article.contentHtml)}
       ${article.contentHtml}
     </div>
   `;
