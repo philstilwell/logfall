@@ -48,6 +48,7 @@ node scripts/build.mjs
 - Feature metadata lives in `data/features.json`; article bodies live in `site/features/<slug>.html`.
 - Read `FALLACY_DETECTIVE.md` for the research, attribution, and publication standards.
 - Use the shared sticky dark navigation bar and matching light-text section headings for every case. Keep the phone menu in one horizontally scrollable row, section-link destinations below the menu, visible keyboard focus, readable heading wrapping, and the initially closed verdict.
+- Highlight the current menu item as the reader scrolls, including upward scrolling and the final section. Use the compact heading sizes and spacing in `FALLACY_DETECTIVE.md` and verify that the active phone-menu item remains visible without moving keyboard focus.
 - Each draft needs Phil’s approval. Once approved in its review chat, follow the complete automatic publication handoff in `FALLACY_DETECTIVE.md`; do not ask Phil to copy publishing instructions or repeat that approval.
 - Rebuild existing cases with `node scripts/build.mjs --features-only` (no workbook dependency). New cases also require the full build to update the sitemap.
 - Public pages live under `/features/` after rebuild.

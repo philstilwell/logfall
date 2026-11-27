@@ -11,18 +11,62 @@ const totalCount = cards.length;
 const countSingular = countNode?.dataset.searchUnitSingular || "fallacy";
 const countPlural = countNode?.dataset.searchUnitPlural || "fallacies";
 
-// Keep section destinations below the sticky menu, including when its links wrap.
+// Track reading position without changing the URL, focus, or vertical scroll.
 document.querySelectorAll(".feature-jump-links").forEach((navigation) => {
   const article = navigation.closest(".feature-article");
   if (!article) return;
+  const links = Array.from(navigation.querySelectorAll('a[href^="#"]'));
+  const entries = Array.from(article.querySelectorAll(".section-block[id]"))
+    .map((section) => ({ section, link: links.find((link) => link.hash === `#${section.id}`) }))
+    .filter(({ link }) => link);
+  let currentLink = null;
+  let pendingFrame = false;
+
+  const updateCurrentSection = () => {
+    pendingFrame = false;
+    if (!entries.length) return;
+    const menuBox = navigation.getBoundingClientRect();
+    const readingLine = menuBox.bottom + 18;
+    let current = entries[0];
+    for (const entry of entries) {
+      if (entry.section.getBoundingClientRect().top <= readingLine) current = entry;
+    }
+    // Short final sections may never reach the reading line above the footer.
+    if (window.scrollY > 0 && article.getBoundingClientRect().bottom <= window.innerHeight + 1) {
+      current = entries[entries.length - 1];
+    }
+    if (current.link === currentLink) return;
+    currentLink = current.link;
+    links.forEach((link) => {
+      if (link === currentLink) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    // Reveal the active phone-menu item horizontally, without moving the article.
+    if (navigation.scrollWidth > navigation.clientWidth && !navigation.querySelector(":focus-visible")) {
+      const linkBox = currentLink.getBoundingClientRect();
+      if (linkBox.left < menuBox.left + 12 || linkBox.right > menuBox.right - 12) {
+        navigation.scrollLeft += linkBox.left - menuBox.left - (navigation.clientWidth - linkBox.width) / 2;
+      }
+    }
+  };
+  const scheduleCurrentSection = () => {
+    if (pendingFrame) return;
+    pendingFrame = true;
+    window.requestAnimationFrame(updateCurrentSection);
+  };
   const updateNavigationHeight = () => {
     article.style.setProperty("--feature-nav-height", `${navigation.getBoundingClientRect().height}px`);
+    currentLink = null;
+    scheduleCurrentSection();
   };
   updateNavigationHeight();
+  window.addEventListener("scroll", scheduleCurrentSection, { passive: true });
+  window.addEventListener("resize", updateNavigationHeight);
+  window.addEventListener("hashchange", scheduleCurrentSection);
+  article.addEventListener("toggle", scheduleCurrentSection, true);
   if (typeof ResizeObserver === "function") {
     new ResizeObserver(updateNavigationHeight).observe(navigation);
-  } else {
-    window.addEventListener("resize", updateNavigationHeight);
+    new ResizeObserver(scheduleCurrentSection).observe(article);
   }
 });
 

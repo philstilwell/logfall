@@ -1814,13 +1814,18 @@ body.comic-viewer-open {
 }
 
 .feature-article .section-title {
-  margin-bottom: 18px;
-  padding: 14px 18px;
+  margin: 0 0 12px;
+  padding: 8px 16px;
   border-radius: 10px;
   background: var(--feature-section-background);
   color: var(--feature-section-ink);
+  font-size: clamp(1.35rem, 1.7vw, 1.75rem);
   line-height: 1.2;
 }
+
+.feature-article > .section-block { margin-top: 20px; }
+.feature-article .section-header { margin-bottom: 12px; }
+.feature-article .section-title + * { margin-top: 0; }
 
 .feature-article .section-header > div {
   flex: 1;
@@ -1930,7 +1935,7 @@ body.comic-viewer-open {
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 8px 12px;
   margin: 24px 0;
   padding: 12px 18px;
   border-radius: 12px;
@@ -1944,12 +1949,19 @@ body.comic-viewer-open {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 4px 0;
-  border-radius: 2px;
+  padding: 4px 10px;
+  border-radius: 6px;
 }
 
 .feature-jump-links a:hover {
   text-decoration: underline;
+}
+
+.feature-jump-links a[aria-current="location"] {
+  background: var(--feature-section-ink);
+  color: var(--feature-section-background);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .feature-jump-links a,
