@@ -1,9 +1,9 @@
 # Publish generated pages, not the duplicate article fragments and build sources.
 # Retain Jekyll's standard exclusions as GitHub Pages also supports Jekyll 3.
 exclude:
-  - site
-  - scripts
-  - tests
+  - site/
+  - scripts/
+  - tests/
   - .sass-cache
   - .jekyll-cache
   - gemfiles
