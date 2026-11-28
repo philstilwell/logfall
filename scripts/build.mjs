@@ -7142,6 +7142,22 @@ function buildAlgorithmicMediaTheoryArticleContent(article) {
   });
 }
 
+function buildFeatureCaseNavigation(article, compact = false) {
+  const ordered = [...featureArticleDefinitions].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const index = ordered.findIndex((item) => item.slug === article.slug);
+  if (index < 0) throw new Error(`Unknown Fallacy Detective case: ${article.slug}`);
+  const caseLink = (neighbor, direction) => {
+    if (!neighbor) return "";
+    const previous = direction === "previous";
+    const label = previous ? "Previous case" : "Next case";
+    const visibleLabel = compact ? (previous ? "← Previous" : "Next →") : (previous ? "← Previous case" : "Next case →");
+    return `<a class="feature-case-link feature-case-${direction}" href="../${escapeHtml(neighbor.slug)}/" rel="${previous ? "prev" : "next"}" aria-label="${label}: ${escapeHtml(neighbor.title)}"><span class="feature-case-direction">${visibleLabel}</span>${compact ? "" : `<strong>${escapeHtml(neighbor.title)}</strong>`}</a>`;
+  };
+  return `<nav class="feature-case-navigation${compact ? " feature-case-navigation-compact" : ""}" aria-label="${compact ? "Browse Fallacy Detective cases" : "Continue to another case"}">
+    <div class="feature-case-position"><span>Case ${index + 1} of ${ordered.length}</span><a href="../">All cases</a></div>${[caseLink(ordered[index - 1], "previous"), caseLink(ordered[index + 1], "next")].filter(Boolean).map((link) => `\n    ${link}`).join("")}
+  </nav>`;
+}
+
 function buildFeatureArticlePage(article) {
   const content = `
     <div class="breadcrumbs"><a href="../../">Home</a><span>/</span><a href="../">${featuresSectionLabel}</a><span>/</span><strong>${escapeHtml(article.title)}</strong></div>
@@ -7151,10 +7167,12 @@ function buildFeatureArticlePage(article) {
       <p class="feature-page-date">Published <time datetime="${article.date}">${article.date}</time> · Revised <time datetime="${article.updated}">${article.updated}</time></p>
       <p class="detail-deck">${escapeHtml(article.intro)}</p>
     </section>
+    ${buildFeatureCaseNavigation(article, true)}
     <div class="feature-article">
       ${buildFeatureNavigation(article.contentHtml)}
       ${article.contentHtml}
     </div>
+    ${buildFeatureCaseNavigation(article)}
   `;
 
   return pageShell({
