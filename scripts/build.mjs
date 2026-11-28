@@ -7174,7 +7174,7 @@ function buildFeatureArticlePage(article) {
     <section class="detail-section">
       <p class="eyebrow">${featuresSectionLabel} · ${escapeHtml(article.kind)}</p>
       <h1 class="detail-title">${escapeHtml(article.title)}</h1>
-      <p class="feature-page-date">By <a class="inline-link" rel="author" href="../../about/">Phil Stilwell</a> · Published <time datetime="${article.date}">${article.date}</time> · Revised <time datetime="${article.updated}">${article.updated}</time></p>
+      <p class="feature-page-date">By <a rel="author" href="../../about/">Phil Stilwell</a> · Published <time datetime="${article.date}">${article.date}</time> · Revised <time datetime="${article.updated}">${article.updated}</time></p>
       <p class="detail-deck">${escapeHtml(article.intro)}</p>
     </section>
     ${buildFeatureCaseNavigation(article, true)}
