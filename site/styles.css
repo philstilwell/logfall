@@ -1813,6 +1813,20 @@ body.comic-viewer-open {
   --feature-nav-height: 60px;
 }
 
+.feature-infographic { margin: 20px 0 24px; }
+.feature-infographic > a { display: block; border-radius: 12px; }
+.feature-infographic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.feature-infographic figcaption {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 .feature-article .section-title {
   margin: 0 0 12px;
   padding: 4px 16px;

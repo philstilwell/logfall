@@ -61,5 +61,14 @@
     "kind": "Reasoning investigation",
     "description": "Can an election result explain an entire stock-market decline? Examine the claim, competing economic explanations, and the strongest reasonable defense.",
     "intro": "Distinguish a plausible political contribution from exclusive responsibility, test the evidence, and consider how markets respond to expected policies."
+  },
+  {
+    "slug": "does-not-under-investigation-rule-out-an-earlier-review",
+    "title": "Does “Not Under Investigation” Rule Out an Earlier Review?",
+    "date": "2026-11-27",
+    "updated": "2026-11-27",
+    "kind": "Reasoning investigation",
+    "description": "Does being not under investigation rule out a completed earlier review? Test a reported contradiction against the original statements, their timing and their scope.",
+    "intro": "Compare investigation status with investigation history, examine the strongest contextual defense, and keep logical compatibility separate from factual vindication."
   }
 ]
