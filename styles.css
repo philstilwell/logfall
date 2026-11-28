@@ -103,6 +103,7 @@ img {
 
 .brand-title {
   margin: 0;
+  font-weight: 700;
   font-family: "Baskerville", "Georgia", serif;
   font-size: clamp(2rem, 3vw, 3rem);
   line-height: 0.95;

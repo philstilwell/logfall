@@ -6,7 +6,14 @@
     "updated": "2026-11-27",
     "kind": "Headline interpretation",
     "description": "Does a short headline commit a fallacy, or do readers supply the faulty argument? Test an Alabama redistricting headline against the court record.",
-    "intro": "A source-checked case with a try-it-first exercise, a qualified verdict, three hypothetical reasoning traps, and a correction to our original analysis."
+    "intro": "A source-checked case with a try-it-first exercise, a qualified verdict, three hypothetical reasoning traps, and a correction to our original analysis.",
+    "image": {
+      "path": "assets/features/alabama-headline-infographic.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "A reported court ruling and an added reader inference about district counts; a hypothetical trap, not a demonstrated headline fallacy."
+    }
   },
   {
     "slug": "voting-screen-wrong-name-does-that-establish-rigging",
@@ -15,7 +22,14 @@
     "updated": "2026-11-27",
     "kind": "Qualified interpretation",
     "description": "Do reported touchscreen voting problems establish deliberate election rigging? Separate the experience, possible causes, and the scope of the claim.",
-    "intro": "Examine a reported warning, reconstruct its strongest reading, and test the gap between a voting-screen problem and a claim of intentional rigging."
+    "intro": "Examine a reported warning, reconstruct its strongest reading, and test the gap between a voting-screen problem and a claim of intentional rigging.",
+    "image": {
+      "path": "assets/features/voting-screen-infographic.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "A voting-screen problem, alternative explanations, and the unsupported leap to an election-wide plot; a warning need not assert a scheme."
+    }
   },
   {
     "slug": "can-leaving-an-email-address-establish-innocence",
@@ -24,7 +38,14 @@
     "updated": "2026-11-27",
     "kind": "Qualified interpretation",
     "description": "Examine a reported argument at Russell Brand's trial: can leaving contact details establish innocence, or is it one piece of evidence whose weight needs support?",
-    "intro": "Test a reported courtroom argument, distinguish a behavioral generalization from evidence in context, and consider the strongest reasonable defense."
+    "intro": "Test a reported courtroom argument, distinguish a behavioral generalization from evidence in context, and consider the strongest reasonable defense.",
+    "image": {
+      "path": "assets/features/contact-details-infographic.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "Leaving contact details does not guarantee innocence. Testing the categorical inference establishes neither guilt nor innocence."
+    }
   },
   {
     "slug": "welfare-reform-are-we-refuting-the-other-sides-position",
@@ -33,7 +54,14 @@
     "updated": "2026-11-27",
     "kind": "Qualified interpretation",
     "description": "Does Kemi Badenoch’s welfare argument fairly represent Labour’s position? Compare the speech with the stated alternative and test the strongest reasonable defense.",
-    "intro": "Examine a possible straw man in Britain’s welfare debate, distinguish a stated position from policy performance, and test a charitable alternative reading."
+    "intro": "Examine a possible straw man in Britain’s welfare debate, distinguish a stated position from policy performance, and test a charitable alternative reading.",
+    "image": {
+      "path": "assets/features/welfare-position-infographic.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "A stated welfare-policy position compared with a simplified target. Criticizing performance can differ from misrepresenting a position."
+    }
   },
   {
     "slug": "wisconsin-voter-records-do-extra-entries-establish-fraud",
@@ -42,7 +70,14 @@
     "updated": "2026-11-27",
     "kind": "Documented reasoning problem",
     "description": "Does a Wisconsin voter-database total establish mass fraud? Check the original post, official registration figures, and the distinction between historical records and eligible voters.",
-    "intro": "Test a documented numerical argument, distinguish retained records from current eligibility, and identify what evidence would support a fraud allegation."
+    "intro": "Test a documented numerical argument, distinguish retained records from current eligibility, and identify what evidence would support a fraud allegation.",
+    "image": {
+      "path": "assets/features/wisconsin-records-infographic.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "Active voters, retained inactive records, and ballots are different quantities. A large database total alone does not establish mass fraud."
+    }
   },
   {
     "slug": "does-a-gdp-revision-establish-deliberate-falsification",
@@ -51,7 +86,14 @@
     "updated": "2026-11-27",
     "kind": "Reasoning investigation",
     "description": "Does a GDP growth revision from 3.4% to 4.3% establish deliberate falsification? Test the inference against the release schedule and primary economic evidence.",
-    "intro": "Numbers can be entirely accurate while the inference drawn from them is defective. Examine a claim about economic statistics, test competing explanations, and distinguish a request for scrutiny from an established conclusion."
+    "intro": "Numbers can be entirely accurate while the inference drawn from them is defective. Examine a claim about economic statistics, test competing explanations, and distinguish a request for scrutiny from an established conclusion.",
+    "image": {
+      "path": "assets/features/gdp-revision-infographic.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "GDP estimates revised from 3.4% to 4.3%: new data are an alternative to deliberate falsification, which requires separate evidence."
+    }
   },
   {
     "slug": "does-an-election-result-explain-an-entire-market-slide",
@@ -60,7 +102,14 @@
     "updated": "2026-11-27",
     "kind": "Reasoning investigation",
     "description": "Can an election result explain an entire stock-market decline? Examine the claim, competing economic explanations, and the strongest reasonable defense.",
-    "intro": "Distinguish a plausible political contribution from exclusive responsibility, test the evidence, and consider how markets respond to expected policies."
+    "intro": "Distinguish a plausible political contribution from exclusive responsibility, test the evidence, and consider how markets respond to expected policies.",
+    "image": {
+      "path": "assets/features/market-causes-infographic.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "Several possible market influences and an unsupported leap from one political factor to responsibility for the entire decline."
+    }
   },
   {
     "slug": "does-not-under-investigation-rule-out-an-earlier-review",
@@ -69,6 +118,13 @@
     "updated": "2026-11-27",
     "kind": "Reasoning investigation",
     "description": "Does being not under investigation rule out a completed earlier review? Test a reported contradiction against the original statements, their timing and their scope.",
-    "intro": "Compare investigation status with investigation history, examine the strongest contextual defense, and keep logical compatibility separate from factual vindication."
+    "intro": "Compare investigation status with investigation history, examine the strongest contextual defense, and keep logical compatibility separate from factual vindication.",
+    "image": {
+      "path": "assets/features/investigation-status-infographic-v2.webp",
+      "type": "image/webp",
+      "width": 2752,
+      "height": 1536,
+      "alt": "A hypothetical timeline shows that no active investigation need not rule out an earlier completed review; it does not establish what happened."
+    }
   }
 ]

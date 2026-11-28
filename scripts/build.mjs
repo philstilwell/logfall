@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildFeatureNavigation } from "./feature-navigation.mjs";
+import { readSitemapDates, recordPageChange } from "./sitemap.mjs";
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -18,10 +19,12 @@ const dataOutDir = path.join(distRoot, "data");
 const workbookOutPath = path.join(distRoot, "logfall-root-edition.xlsx");
 const siteUrl = "https://logfall.com/";
 const byteseismicSiteUrl = "https://byteseismic.com/";
-const socialImagePath = "assets/logo.jpg";
-const socialImageType = "image/jpeg";
-const socialImageWidth = 124;
-const socialImageHeight = 124;
+const defaultSocialImage = {
+  path: "assets/logo.jpg", type: "image/jpeg", width: 124, height: 124, alt: "LogFall logo",
+};
+const pageModificationDates = readSitemapDates(
+  await fs.readFile(path.join(distRoot, "sitemap.xml"), "utf8").catch(() => ""), siteUrl,
+);
 const buildDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York",
   year: "numeric",
@@ -608,6 +611,19 @@ for (const article of featureArticleDefinitions) {
   }
   if (article.updated < article.date) throw new Error(`Feature revision predates publication: ${article.slug}`);
   article.contentHtml = await fs.readFile(path.join(siteRoot, "features", `${article.slug}.html`), "utf8");
+  if (article.image) {
+    const { path: imagePath, type, width, height, alt } = article.image;
+    if (!/^assets\/features\/[a-z0-9-]+\.(webp|png|jpg|jpeg)$/.test(imagePath || "")
+      || !["image/webp", "image/png", "image/jpeg"].includes(type)
+      || !Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0
+      || typeof alt !== "string" || !alt.trim()) {
+      throw new Error(`Invalid feature image metadata: ${article.slug}`);
+    }
+    await fs.access(path.join(distRoot, imagePath));
+    if (!article.contentHtml.includes(`src="../../${imagePath}"`)) {
+      throw new Error(`Feature preview image must also appear in the article: ${article.slug}`);
+    }
+  }
 }
 
 const theorySourceCatalog = {
@@ -2951,7 +2967,7 @@ function buildSitemap(entries) {
     .map(
       (entry) => `  <url>
     <loc>${escapeHtml(absoluteUrl(entry.path))}</loc>
-    <lastmod>${buildDate}</lastmod>
+    ${pageModificationDates.get(entry.path) ? `<lastmod>${pageModificationDates.get(entry.path)}</lastmod>` : ""}
   </url>`,
     )
     .join("\n");
@@ -2976,6 +2992,7 @@ function jsonLdMarkup(items = []) {
 function publisherSchema() {
   return {
     "@type": "Person",
+    "@id": absoluteUrl("about/#phil-stilwell"),
     name: "Phil Stilwell",
     url: absoluteUrl("about/"),
   };
@@ -3045,7 +3062,8 @@ function learningResourceSchema({
 function normalizeMetaDate(value = "") {
   const raw = String(value || "").trim();
   if (!raw) return "";
-  return raw.includes("T") ? raw : `${raw}T00:00:00Z`;
+  // Date-only editorial records must not acquire an invented publication time.
+  return raw;
 }
 
 function pageShell({
@@ -3059,7 +3077,7 @@ function pageShell({
   robots = "index,follow",
   extraHeadHtml = cloudflareWebAnalyticsTag,
   structuredData = [],
-  socialImageAlt = "LogFall logo",
+  socialImage = defaultSocialImage,
   keywords = [],
   publishedTime = "",
   modifiedTime = "",
@@ -3085,7 +3103,7 @@ function pageShell({
     )
     .join("");
   const canonicalUrl = absoluteUrl(canonicalPath);
-  const socialImageUrl = absoluteUrl(socialImagePath);
+  const socialImageUrl = absoluteUrl(socialImage.path);
   const structuredDataHead = jsonLdMarkup(structuredData);
   const keywordContent = mergeKeywords(baseSiteKeywords, keywords).join(", ");
   const normalizedPublishedTime = normalizeMetaDate(publishedTime);
@@ -3120,19 +3138,19 @@ function pageShell({
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:image" content="${escapeHtml(socialImageUrl)}" />
     <meta property="og:image:secure_url" content="${escapeHtml(socialImageUrl)}" />
-    <meta property="og:image:type" content="${socialImageType}" />
-    <meta property="og:image:width" content="${socialImageWidth}" />
-    <meta property="og:image:height" content="${socialImageHeight}" />
-    <meta property="og:image:alt" content="${escapeHtml(socialImageAlt)}" />
-    ${ogType === "article" ? '<meta property="article:author" content="Phil Stilwell" />' : ""}
-    ${normalizedPublishedTime && ogType === "article" ? `<meta property="article:published_time" content="${escapeHtml(normalizedPublishedTime)}" />` : ""}
-    ${normalizedModifiedTime && ogType === "article" ? `<meta property="article:modified_time" content="${escapeHtml(normalizedModifiedTime)}" />` : ""}
-    ${normalizedModifiedTime ? `<meta property="og:updated_time" content="${escapeHtml(normalizedModifiedTime)}" />` : ""}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:type" content="${escapeHtml(socialImage.type)}" />
+    <meta property="og:image:width" content="${socialImage.width}" />
+    <meta property="og:image:height" content="${socialImage.height}" />
+    <meta property="og:image:alt" content="${escapeHtml(socialImage.alt)}" />
+    ${ogType === "article" ? `<meta property="article:author" content="${absoluteUrl("about/")}" />` : ""}
+${normalizedPublishedTime && ogType === "article" ? `    <meta property="article:published_time" content="${escapeHtml(normalizedPublishedTime)}" />` : ""}
+${normalizedModifiedTime && ogType === "article" ? `    <meta property="article:modified_time" content="${escapeHtml(normalizedModifiedTime)}" />` : ""}
+${normalizedModifiedTime ? `    <meta property="og:updated_time" content="${escapeHtml(normalizedModifiedTime)}" />` : ""}
+    <meta name="twitter:card" content="${socialImage.width >= 1200 ? "summary_large_image" : "summary"}" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${escapeHtml(socialImageUrl)}" />
-    <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(socialImage.alt)}" />
     ${structuredDataHead}
     ${extraHeadHtml}
     <link rel="stylesheet" href="${prefix}styles.css" />
@@ -3144,10 +3162,10 @@ function pageShell({
         <div class="masthead-inner">
           <div class="brand-row">
             <div class="brand-lockup">
-              <img class="brand-logo" src="${prefix}assets/logo.jpg" alt="LogFall logo" />
+              <img class="brand-logo" src="${prefix}assets/logo.jpg" width="124" height="124" alt="LogFall logo" />
               <div>
                 <p class="brand-kicker">Logical Fallacies</p>
-                <h1 class="brand-title">LogFall</h1>
+                <p class="brand-title">LogFall</p>
                 <p class="brand-subtitle">A practical logical-fallacies reference with clear explanations, usable examples, and teaching tools.</p>
               </div>
             </div>
@@ -3312,7 +3330,7 @@ function renderFamilyGuide(familyProfiles, familyBasePath = "../families/", opti
   return `<section class="panel family-guide-panel">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Family guide</h2>
+          <h${options.pageTitle ? "1" : "2"} class="section-title">Family guide</h${options.pageTitle ? "1" : "2"}>
           <p class="section-copy">Families are the broad one-home groupings. Categories are narrower diagnostic tags, so a fallacy can belong to several categories but only one family.</p>
         </div>
       </div>
@@ -3891,7 +3909,7 @@ function renderTeachingPathCard(pathDefinition, records, prefix) {
 }
 
 function homeSeoDescription() {
-  return "Explore logical fallacies with clear definitions, examples, case studies, classroom tools, an interactive map, AI prompts, and weekly headline analysis.";
+  return "Explore logical fallacies with clear definitions, examples, case studies, classroom tools, an interactive map, AI prompts, and source-checked news analysis.";
 }
 
 function fallaciesIndexSeoDescription(recordCount) {
@@ -3984,14 +4002,14 @@ function pathSeoDescription(pathDefinition, memberCount) {
 }
 
 function fallacySeoTitle(record) {
-  return `${seoFallacyName(record)}: definition, examples, and how to spot it | LogFall`;
+  return `${record.name}: Definition & Examples | LogFall`;
 }
 
 function fallacySeoDescription(record) {
-  return truncate(
-    `Learn ${seoFallacyName(record)} with a clear definition, example, case studies, teaching gauges, and related fallacies for critical thinking.`,
-    158,
-  );
+  // Use the actual definition: generic boilerplate obscures what each page teaches.
+  const definition = record.definition.replace(/^Occurs when\s+/i, "").replace(/\s+/g, " ").trim();
+  // Keep the complete definition, including conditions that limit the diagnosis.
+  return `${record.name}: ${definition}`;
 }
 
 function buildTeachingPathsIndexPage(records) {
@@ -4003,7 +4021,7 @@ function buildTeachingPathsIndexPage(records) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Teaching paths</h2>
+          <h1 class="section-title">Teaching paths</h1>
           <p class="section-copy">Curated routes through the taxonomy for teachers, discussion leaders, and first-time readers.</p>
         </div>
       </div>
@@ -4068,7 +4086,7 @@ function buildTeachingPathPage(pathDefinition, records) {
 
     <section class="detail-section">
       <p class="eyebrow">Teaching path</p>
-      <h2 class="detail-title">${escapeHtml(pathDefinition.title)}</h2>
+      <h1 class="detail-title">${escapeHtml(pathDefinition.title)}</h1>
       <p class="detail-deck">${escapeHtml(pathDefinition.description)}</p>
       <div class="meta-grid section-block">
         <div class="note-panel">
@@ -4161,7 +4179,7 @@ function buildHomePage(records, categories) {
     <section class="hero">
       <div class="hero-main">
         <div class="hero-panel">
-          <h2 class="hero-title">Logical fallacies made clearer, more teachable, and easier to compare.</h2>
+          <h1 class="hero-title">Logical fallacies made clearer, more teachable, and easier to compare.</h1>
           <p class="hero-lead">
             LogFall is a practical reference for spotting, naming, comparing, and correcting reasoning mistakes.
             Each entry combines a definition, a concrete example, case studies, a companion illustration,
@@ -4325,7 +4343,7 @@ function buildAboutPage() {
 
     <section class="detail-section">
       <p class="eyebrow">About LogFall</p>
-      <h2 class="detail-title">A teaching-focused reference built by Phil Stilwell and his students.</h2>
+      <h1 class="detail-title">A teaching-focused reference built by Phil Stilwell and his students.</h1>
       <p class="detail-deck">
         LogFall grew out of years of teaching critical thinking, logic, and argument analysis in university classrooms.
         It is designed to help readers recognize reasoning mistakes, distinguish near neighbors, and practice clearer habits of interpretation, comparison, and repair.
@@ -4514,9 +4532,7 @@ function buildAboutPage() {
         url: absoluteUrl("about/"),
         description: aboutSeoDescription(),
         mainEntity: {
-          "@type": "Person",
-          name: "Phil Stilwell",
-          url: absoluteUrl("about/"),
+          ...publisherSchema(),
           sameAs: ["https://credencing.com"],
           alumniOf: "The University of Kansas",
           knowsAbout: [
@@ -4574,7 +4590,7 @@ function buildPromptsPage() {
 
     <section class="detail-section">
       <p class="eyebrow">Fun AI Prompts</p>
-      <h2 class="detail-title">Copy-ready prompts for fallacy hunting, comparison, and analysis.</h2>
+      <h1 class="detail-title">Copy-ready prompts for fallacy hunting, comparison, and analysis.</h1>
       <p class="detail-deck">
         These prompts are meant to make LogFall more usable with AI tools. They work best when the model is asked to quote source material,
         justify every fallacy label carefully, and link the analysis back to the relevant LogFall page instead of relying on loose impressions.
@@ -4729,7 +4745,7 @@ function buildStructuredTheoryArticleContent(article, spec) {
 
     <section class="detail-section">
       <p class="eyebrow">Theory article</p>
-      <h2 class="detail-title">${escapeHtml(article.title)}</h2>
+      <h1 class="detail-title">${escapeHtml(article.title)}</h1>
       <p class="detail-deck">${spec.deck}</p>
       ${spec.introPanels ? renderTheoryPanels(spec.introPanels, "two-column compact-columns section-block") : ""}
     </section>
@@ -4754,7 +4770,7 @@ function buildTheoryIndexPage() {
 
     <section class="detail-section">
       <p class="eyebrow">Theory</p>
-      <h2 class="detail-title">Related articles on how to teach, compare, and rebut fallacies well.</h2>
+      <h1 class="detail-title">Related articles on how to teach, compare, and rebut fallacies well.</h1>
       <p class="detail-deck">
         This section collects longer-form pieces that sit behind the LogFall reference pages. The goal is to explain not just what the fallacies are,
         but how to use them responsibly, how to rebut them clearly, and how to avoid turning fallacy language into a blunt rhetorical weapon.
@@ -4803,10 +4819,7 @@ function buildTheoryIndexPage() {
           headline: article.title,
           url: absoluteUrl(`theory/${article.slug}/`),
           description: article.description,
-          author: {
-            "@type": "Person",
-            name: "Phil Stilwell",
-          },
+          author: publisherSchema(),
         })),
       },
       learningResourceSchema({
@@ -4833,7 +4846,7 @@ function buildFeaturesIndexPage() {
 
     <section class="detail-section">
       <p class="eyebrow">${featuresSectionLabel}</p>
-      <h2 class="detail-title">Investigate the argument. Check the evidence. Test your own reading.</h2>
+      <h1 class="detail-title">Investigate the argument. Check the evidence. Test your own reading.</h1>
       <p class="detail-deck">
         Fallacy Detective examines reasoning in mainstream news, commentary, and widely reported public claims.
         Try each case before revealing the analysis. We distinguish a documented reasoning error from a hypothetical reader inference—and allow “no demonstrated fallacy” as a finding.
@@ -4901,14 +4914,11 @@ function buildFeaturesIndexPage() {
           headline: article.title,
           url: absoluteUrl(`features/${article.slug}/`),
           description: article.description,
-          author: {
-            "@type": "Person",
-            name: "Phil Stilwell",
-          },
+          author: publisherSchema(),
         })),
       },
       learningResourceSchema({
-        name: `${featuresSectionLabel}: Weekly Headline Fallacy Analysis`,
+        name: `${featuresSectionLabel}: Source-Checked News Analysis`,
         path: "features/",
         description: featuresSeoDescription(),
         about: ["logical fallacies", "news headlines", "media rhetoric"],
@@ -4930,7 +4940,7 @@ function buildRebuttalsTheoryArticleContent(article) {
 
     <section class="detail-section">
       <p class="eyebrow">Theory article</p>
-      <h2 class="detail-title">${escapeHtml(article.title)}</h2>
+      <h1 class="detail-title">${escapeHtml(article.title)}</h1>
       <p class="detail-deck">
         A fallacy rebuttal often becomes clearer when it answers the bad reasoning with a sharp analogy before it reaches for a technical label.
         This article explains why that approach can be pedagogically stronger, when it works best, and how to do it without becoming glib or unfair.
@@ -5179,7 +5189,7 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
 
     <section class="detail-section">
       <p class="eyebrow">Theory article</p>
-      <h2 class="detail-title">${escapeHtml(article.title)}</h2>
+      <h1 class="detail-title">${escapeHtml(article.title)}</h1>
       <p class="detail-deck">
         Logical fallacies are best taught as one strand within a broader critical thinking course, not as a bag of labels for humiliating opponents.
         This article offers a classroom process, a general curriculum, and a set of teaching habits that help students move from naming fallacies
@@ -5587,7 +5597,7 @@ function buildAiGemsTheoryArticleContent(article) {
 
     <section class="detail-section">
       <p class="eyebrow">Theory article</p>
-      <h2 class="detail-title">${escapeHtml(article.title)}</h2>
+      <h1 class="detail-title">${escapeHtml(article.title)}</h1>
       <p class="detail-deck">
         In the age of AI, one of the best ways to teach logical fallacies is not to have students passively ask a chatbot for answers, but to have them
         collaboratively design a Gemini Gem or other pre-prompted agent that must identify, score, explain, rebut, and repair bad reasoning. When students
@@ -7163,8 +7173,8 @@ function buildFeatureArticlePage(article) {
     <div class="breadcrumbs"><a href="../../">Home</a><span>/</span><a href="../">${featuresSectionLabel}</a><span>/</span><strong>${escapeHtml(article.title)}</strong></div>
     <section class="detail-section">
       <p class="eyebrow">${featuresSectionLabel} · ${escapeHtml(article.kind)}</p>
-      <h2 class="detail-title">${escapeHtml(article.title)}</h2>
-      <p class="feature-page-date">Published <time datetime="${article.date}">${article.date}</time> · Revised <time datetime="${article.updated}">${article.updated}</time></p>
+      <h1 class="detail-title">${escapeHtml(article.title)}</h1>
+      <p class="feature-page-date">By <a class="inline-link" rel="author" href="../../about/">Phil Stilwell</a> · Published <time datetime="${article.date}">${article.date}</time> · Revised <time datetime="${article.updated}">${article.updated}</time></p>
       <p class="detail-deck">${escapeHtml(article.intro)}</p>
     </section>
     ${buildFeatureCaseNavigation(article, true)}
@@ -7176,12 +7186,13 @@ function buildFeatureArticlePage(article) {
   `;
 
   return pageShell({
-    title: `${article.title} | LogFall ${featuresSectionLabel}`,
+    title: `${article.title} | LogFall`,
     description: featureArticleSeoDescription(article),
     prefix: "../../",
     currentSection: "features",
     canonicalPath: `features/${article.slug}/`,
     ogType: "article",
+    socialImage: article.image || defaultSocialImage,
     publishedTime: article.date,
     modifiedTime: article.updated,
     keywords: [
@@ -7204,12 +7215,12 @@ function buildFeatureArticlePage(article) {
         description: featureArticleSeoDescription(article),
         url: absoluteUrl(`features/${article.slug}/`),
         mainEntityOfPage: absoluteUrl(`features/${article.slug}/`),
-        author: {
-          "@type": "Person",
-          name: "Phil Stilwell",
-        },
+        author: publisherSchema(),
         publisher: publisherSchema(),
         articleSection: featuresSectionLabel,
+        image: article.image ? [absoluteUrl(article.image.path)] : undefined,
+        inLanguage: "en-US",
+        isAccessibleForFree: true,
         datePublished: article.date || undefined,
         dateModified: article.updated,
       },
@@ -7255,7 +7266,6 @@ function buildTheoryArticlePage(article) {
     currentSection: "theory",
     canonicalPath: `theory/${article.slug}/`,
     ogType: "article",
-    modifiedTime: buildDate,
     keywords: [
       article.title,
       "logical fallacies",
@@ -7277,13 +7287,9 @@ function buildTheoryArticlePage(article) {
         description: theoryArticleSeoDescription(article),
         url: absoluteUrl(`theory/${article.slug}/`),
         mainEntityOfPage: absoluteUrl(`theory/${article.slug}/`),
-        author: {
-          "@type": "Person",
-          name: "Phil Stilwell",
-        },
+        author: publisherSchema(),
         publisher: publisherSchema(),
         articleSection: "Theory",
-        dateModified: buildDate,
       },
       learningResourceSchema({
         name: article.title,
@@ -7316,7 +7322,7 @@ function buildAssessmentIndexPage(records, categories) {
 
     <section class="detail-section">
       <p class="eyebrow">Check Yourself</p>
-      <h2 class="detail-title">A mixed 10-question assessment.</h2>
+      <h1 class="detail-title">A mixed 10-question assessment.</h1>
       <p class="detail-deck">
         Each set draws from the full LogFall library and mixes fallacies so visitors have to identify the reasoning mistake from the claim itself.
         Load another set anytime for a new semi-random group of examples.
@@ -7437,7 +7443,7 @@ function buildDialogueAssessmentIndexPage() {
 
     <section class="detail-section">
       <p class="eyebrow">Assessment</p>
-      <h2 class="detail-title">A challenging 10-dialogue test of where the fallacy is, if it is there at all.</h2>
+      <h1 class="detail-title">A challenging 10-dialogue test of where the fallacy is, if it is there at all.</h1>
       <p class="detail-deck">
         Each set draws from a bank of 40 difficult six-turn dialogues. In every item, there is at most one fallacy or no fallacy at all.
         Your task is to decide whether the mistake is on the left, on the right, or nowhere, and whether it is formal or informal.
@@ -7537,7 +7543,7 @@ function buildAssessmentPage(record, records) {
 
     <section class="detail-section">
       <p class="eyebrow">Check Yourself</p>
-      <h2 class="detail-title">${escapeHtml(record.name)} assessment</h2>
+      <h1 class="detail-title">${escapeHtml(record.name)} assessment</h1>
       <p class="detail-deck">
         Work from one example claim, identify the fallacy, explain the exact reasoning slip, and then repair the argument without saying more than the evidence or reasoning has earned.
       </p>
@@ -7656,7 +7662,6 @@ function buildMapData(records, categories) {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return {
-    generatedAt: new Date().toISOString(),
     defaultAxes: { x: "common", y: "difficulty" },
     dimensions: mapDimensions,
     categories: categories.map((category) => ({
@@ -7682,7 +7687,7 @@ function buildMapPage(records, categories) {
     <section class="hero fallacy-map-hero">
       <div class="hero-panel fallacy-map-hero-panel">
         <p class="eyebrow">Interactive map</p>
-        <h2 class="hero-title">Plot fallacies by classroom traits.</h2>
+        <h1 class="hero-title">Plot fallacies by classroom traits.</h1>
         <p class="hero-lead">Choose any two teaching gauges, filter by category, and inspect how a fallacy behaves before opening the full LogFall entry.</p>
         <div class="hero-actions">
           <a class="button primary" href="#fallacy-map">Explore the map</a>
@@ -7824,7 +7829,7 @@ function buildAllFallaciesPage(records, categories, posterAssets) {
     <section class="panel search-panel">
       <div class="section-header">
         <div>
-          <h2 class="section-title">All fallacies</h2>
+          <h1 class="section-title">All fallacies</h1>
           <p class="section-copy">Search by name, alias, definition, example, or case-study wording, then narrow the list by category.</p>
         </div>
       </div>
@@ -7913,7 +7918,7 @@ function buildFamiliesIndexPage(familyProfiles) {
       <a href="../">Home</a><span>/</span><strong>Families</strong>
     </div>
 
-    ${renderFamilyGuide(familyProfiles, "")}
+    ${renderFamilyGuide(familyProfiles, "", { pageTitle: true })}
   `;
 
   return pageShell({
@@ -7973,7 +7978,7 @@ function buildFamilyPage(familyProfile, records, posterAssets) {
 
     <section class="detail-section">
       <p class="eyebrow">Family</p>
-      <h2 class="detail-title">${escapeHtml(familyProfile.name)}</h2>
+      <h1 class="detail-title">${escapeHtml(familyProfile.name)}</h1>
       <p class="detail-deck">${escapeHtml(familyProfile.description)}</p>
       <div class="meta-grid section-block">
         <div class="note-panel">
@@ -8058,7 +8063,7 @@ function buildCategoriesIndexPage(categories) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Taxonomy categories</h2>
+          <h1 class="section-title">Taxonomy categories</h1>
           <p class="section-copy">Categories are diagnostic tags for the main way reasoning goes wrong, not topic labels or ideologies. Unlike families, they are not exclusive, so one fallacy can sit in several categories at once.</p>
         </div>
       </div>
@@ -8140,7 +8145,7 @@ function buildCategoryPage(category, records, posterAssets) {
 
     <section class="detail-section category-hero-panel">
       <p class="eyebrow">Category</p>
-      <h2 class="detail-title">${escapeHtml(category.name)}</h2>
+      <h1 class="detail-title">${escapeHtml(category.name)}</h1>
       <p class="detail-deck">${escapeHtml(category.description)}</p>
       <div class="category-primer-grid section-block">
         <div class="note-panel category-primer-main">
@@ -8244,7 +8249,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
       <div class="detail-main-column">
       <article class="detail-section">
         <p class="eyebrow">Fallacy profile</p>
-        <h2 class="detail-title">${escapeHtml(record.name)}</h2>
+        <h1 class="detail-title">${escapeHtml(record.name)}</h1>
         <p class="detail-deck">${escapeHtml(record.definition)}</p>
         ${renderPills(record.categories)}
         <div class="detail-grid">
@@ -8366,7 +8371,6 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
     canonicalPath: `fallacies/${record.slug}/`,
     ogType: "article",
     extraHeadHtml: cloudflareWebAnalyticsTag,
-    modifiedTime: buildDate,
     keywords: [
       record.name,
       seoFallacyKeyword(record),
@@ -8425,7 +8429,7 @@ function build404Page() {
   const content = `
     <section class="detail-section">
       <p class="eyebrow">Not found</p>
-      <h2 class="detail-title">This page doesn't exist yet.</h2>
+      <h1 class="detail-title">This page doesn't exist yet.</h1>
       <p class="detail-deck">Try the full index or browse by category to find the fallacy you were looking for.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="./">Home</a>
@@ -8636,16 +8640,25 @@ async function pruneGeneratedDirectories(parentDir, keepNames) {
 async function writeText(relativePath, contents) {
   const fullPath = path.join(distRoot, relativePath);
   await fs.mkdir(path.dirname(fullPath), { recursive: true });
+  if (relativePath.endsWith(".html")) {
+    const previous = await fs.readFile(fullPath, "utf8").catch(() => null);
+    recordPageChange(pageModificationDates, relativePath, previous, contents, buildDate);
+  }
   await fs.writeFile(fullPath, contents, "utf8");
+}
+
+async function refreshExistingSitemap() {
+  await writeText("sitemap.xml", buildSitemap([...pageModificationDates.keys()].map((path) => ({ path }))));
 }
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args.length > 1 || args.some((arg) => !["--features-only", "--fallacies-only", "--about-only"].includes(arg))) {
-    throw new Error("Supported options: --features-only, --fallacies-only or --about-only");
+  if (args.length > 1 || args.some((arg) => !["--features-only", "--fallacies-only", "--about-only", "--site-only"].includes(arg))) {
+    throw new Error("Supported options: --features-only, --fallacies-only, --about-only or --site-only");
   }
   if (args.includes("--about-only")) {
     await writeText("about/index.html", buildAboutPage());
+    await refreshExistingSitemap();
     console.log("Built About page.");
     return;
   }
@@ -8656,6 +8669,7 @@ async function main() {
     }
     await fs.copyFile(path.join(siteRoot, "styles.css"), path.join(distRoot, "styles.css"));
     await fs.copyFile(path.join(siteRoot, "app.js"), path.join(distRoot, "app.js"));
+    await refreshExistingSitemap();
     console.log(`Built Fallacy Detective index and ${featureArticleDefinitions.length} case(s).`);
     return;
   }
@@ -8697,6 +8711,7 @@ async function main() {
     }
     await fs.copyFile(path.join(siteRoot, "styles.css"), path.join(distRoot, "styles.css"));
     await fs.copyFile(path.join(siteRoot, "app.js"), path.join(distRoot, "app.js"));
+    await refreshExistingSitemap();
     console.log(`Built ${records.length} fallacy detail pages and shared styles/scripts.`);
     return;
   }
@@ -8748,7 +8763,6 @@ async function main() {
     ...theoryArticleDefinitions.map((article) => ({ path: `theory/${article.slug}/` })),
     ...records.map((record) => ({ path: `fallacies/${record.slug}/` })),
   ];
-  await writeText("sitemap.xml", buildSitemap(sitemapEntries));
   await writeText("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("sitemap.xml")}\n`);
 
   for (const category of categories) {
@@ -8778,16 +8792,17 @@ async function main() {
     );
   }
 
-  await buildWorkbook(records, categories, categoryProfiles);
+  await writeText("sitemap.xml", buildSitemap(sitemapEntries));
+  if (!args.includes("--site-only")) await buildWorkbook(records, categories, categoryProfiles);
 
   console.log(
     JSON.stringify(
       {
         distRoot,
         pageCount:
-          11 + categories.length + familyProfiles.length + teachingPathDefinitions.length + featureArticleDefinitions.length + theoryArticleDefinitions.length + records.length,
+          12 + categories.length + familyProfiles.length + teachingPathDefinitions.length + featureArticleDefinitions.length + theoryArticleDefinitions.length + records.length,
         recordCount: records.length,
-        workbookOutPath,
+        workbookOutPath: args.includes("--site-only") ? undefined : workbookOutPath,
       },
       null,
       2,
