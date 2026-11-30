@@ -16,7 +16,7 @@ for attempt in range(36):
     if attempt==35: raise TimeoutError('Pages has not successfully deployed the expected commit')
     time.sleep(10)
 paths={'index.html','features/index.html','sitemap.xml'}
-changed=subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','-r',commit],text=True).splitlines()
+changed=subprocess.check_output(['git','diff','--name-only',commit+'^',commit],text=True).splitlines()
 paths.update(p for p in changed if p.startswith('features/') and p.endswith('/index.html') and Path(p).exists())
 verified=[]
 for path in sorted(paths):
