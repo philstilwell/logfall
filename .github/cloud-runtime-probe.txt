@@ -1,0 +1,4 @@
+LF-CLOUD-RUNTIME-20261130
+Execution: managed Codex Cloud session (ccarenv_b64_Y2NhcmVudl9kZTJiODhjZjE5OTg4MTkxYWYxYzkxNzBmYWViMDdmZQ)
+Shell: Linux x86_64; Node v24.22.3; Python 3.12.14
+Scope: marker-only test; GitHub writes via this session's connector.
