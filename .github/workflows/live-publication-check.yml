@@ -1,0 +1,28 @@
+name: Verify live publication
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+concurrency:
+  group: logfall-live-verification
+  cancel-in-progress: false
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Verify deployed commit and actual public content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/verify_live_publication.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-publication-verification
+          path: live-verification.json
+          retention-days: 30
