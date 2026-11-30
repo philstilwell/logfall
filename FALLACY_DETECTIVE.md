@@ -6,7 +6,7 @@ Research current, consequential reasoning in mainstream news. Produce an evidenc
 
 ## Research and publication roles
 
-1. The existing GitHub workflow collects a weekly shortlist from public news feeds. It runs on Mondays at 13:00 UTC (9 a.m. Eastern during daylight saving time; 8 a.m. during standard time). Scheduled GitHub runs can be delayed. Its output is explicitly unreviewed and remains in `reports/headline-scout/`.
+1. The unified cloud workflow collects and reviews leads using the existing discovery scope. The old GitHub headline scout is retained only as a manually run, read-only collector check; its separate weekly schedule and public report commits are removed. New research and unreviewed leads stay in the private editorial-state repository.
 2. The existing LogFall Verified Cases hosted automation is the unified cloud research and approved-publication workflow. It preserves its configured discovery scope and daily review schedule, presents complete drafts in the existing review chat, and keeps the public repository read-only until Phil explicitly approves a specific draft.
 3. Complete immutable drafts, source checks, human approval receipts, deduplication records and publication ownership live in the private editorial-state repository. A draft includes all concealed verdicts, diagram meaning and exercise answers before it is presented. Each version has a stable identifier and SHA-256 fingerprint. The retained local research and publication configurations are paused rollback copies after verified cloud cutover; they must not run concurrently with cloud publication.
 

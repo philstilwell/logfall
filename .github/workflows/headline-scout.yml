@@ -1,15 +1,13 @@
-name: Weekly headline scout
+name: Manual headline scout check
 
 on:
-  schedule:
-    - cron: "0 13 * * 1"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: weekly-headline-scout
+  group: manual-headline-scout
   cancel-in-progress: false
 
 jobs:
@@ -17,38 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-
       - name: Check collector behavior
         run: python -m unittest discover -s tests -p 'test_*.py'
-
-      - name: Generate headline scout report
-        # This gathers unreviewed leads. The Codex schedule performs full-source research.
+      - name: Check public feed collection without saving research publicly
         run: |
-          python scripts/headline_scout.py \
-            --days 7 \
-            --limit 20 \
-            --out reports/headline-scout/latest.md \
-            --json-out reports/headline-scout/latest.json
-          today="$(date -u +%F)"
-          cp reports/headline-scout/latest.md "reports/headline-scout/${today}.md"
-          cp reports/headline-scout/latest.json "reports/headline-scout/${today}.json"
-
-      - name: Commit updated report
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/headline-scout/
-          if git diff --cached --quiet; then
-            echo "No report changes to commit."
-            exit 0
-          fi
-          git commit -m "Update weekly headline scout report"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          python scripts/headline_scout.py --days 7 --limit 20 --out /tmp/logfall-scout.md --json-out /tmp/logfall-scout.json
+          python -c 'import json; from pathlib import Path; data=json.loads(Path("/tmp/logfall-scout.json").read_text()); print("Public feed collection completed")'
