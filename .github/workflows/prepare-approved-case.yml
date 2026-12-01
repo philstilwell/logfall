@@ -1,0 +1,74 @@
+name: Prepare approved case
+
+on:
+  push:
+    branches: ['approved-case/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: logfall-preparation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Require an isolated proposal based on current main
+        run: |
+          case "$GITHUB_REF_NAME" in approved-case/*) ;; *) echo "Only approved-case proposal branches are supported"; exit 1;; esac
+          current="$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)"
+          test "$current" = "$GITHUB_SHA"
+          base="$(git rev-parse origin/main)"
+          git merge-base --is-ancestor "$base" HEAD
+          echo "LOGFALL_BASE_MAIN=$base" >> "$GITHUB_ENV"
+      - name: Generate and validate all public output
+        run: |
+          node scripts/build.mjs --site-only
+          node --test tests/*.test.mjs
+          python3 scripts/check_seo.py
+      - name: Commit generated output to this proposal only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- '*.html' sitemap.xml robots.txt styles.css app.js map/logfall-map.css map/logfall-map.js
+          if ! git diff --cached --quiet; then
+            git commit -m 'Build approved proposal output'
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
+      - name: Verify reproducibility and record the exact prepared commit
+        run: |
+          node scripts/build.mjs --site-only
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+          current="$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)"
+          test "$current" = "$(git rev-parse HEAD)"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          report={
+            'repository':os.environ['GITHUB_REPOSITORY'],
+            'branch':os.environ['GITHUB_REF_NAME'],
+            'source_commit':os.environ['GITHUB_SHA'],
+            'base_main':os.environ['LOGFALL_BASE_MAIN'],
+            'generated_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+            'run_id':os.environ['GITHUB_RUN_ID'],
+            'full_build_tests_links_sitemap_passed':True,
+            'reproducible_output':True,
+            'workflow_did_not_update_main':True,
+            'approval_not_granted_by_this_workflow':True,
+          }
+          Path('cloud-build-result.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-build-result
+          path: cloud-build-result.json
+          retention-days: 30
