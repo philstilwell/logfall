@@ -126,5 +126,14 @@
       "height": 1536,
       "alt": "A hypothetical timeline shows that no active investigation need not rule out an earlier completed review; it does not establish what happened."
     }
+  },
+  {
+    "slug": "did-the-deployment-of-an-ai-system-cause-the-nationwide-ground-stop",
+    "title": "Did the Deployment of an AI System Cause the Nationwide Ground Stop?",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "kind": "Documented reasoning problem",
+    "description": "Did the expansion of an AI-assisted flight-planning system cause the November 13 nationwide ground stop? Examine the timing, technical evidence, and competing explanations.",
+    "intro": "Test the causal attribution, compare the two systems, and distinguish a plausible investigative hypothesis from an established explanation."
   }
 ]

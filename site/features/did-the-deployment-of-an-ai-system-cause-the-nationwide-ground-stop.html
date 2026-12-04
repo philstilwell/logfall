@@ -1,0 +1,86 @@
+<section class="section-block" aria-label="Case context"><p><strong>Case date:</strong> November 14, 2026. <strong>Evidence reviewed:</strong> December 3, 2026.</p></section>
+<section class="section-block" id="case">
+<h3 class="section-title" id="case-heading" data-nav-label="Case">The case</h3>
+<p>On November 10, 2026, the Federal Aviation Administration announced that SMART, an AI-assisted flight-planning system initially used in the Washington region, was expanding to all 22 en route centers. On November 13, telecommunications instability prompted a nationwide ground stop.</p>
+<p>On November 14, Isaac Hayes III (@IsaacHayes3) published an X post discussing a campaign donation, a subsequent government contract and the rollout. The passage under examination is:</p>
+<blockquote class="feature-headline feature-suspect-claim"><p>Three days later, the FAA had to ground all flights because the system failed.</p></blockquote>
+<p>The quoted passage is reproduced in a complete mirror of the post and independently quoted and attributed by PolitiFact, which links the original statement. The post also calls for imprisonment. We examine the asserted technical cause, not the separate allegations about procurement or criminal liability.</p>
+<p>The dates are substantially accurate. Is the asserted causal connection established?</p>
+</section>
+
+<section class="section-block" id="try-it">
+<h3 class="section-title" id="try-it-heading" data-nav-label="Try it">Try it first</h3>
+<ol class="feature-question-list"><li>Does the order of the two events identify the responsible system?</li><li>What evidence would distinguish a failure of SMART from a failure of the telecommunications network?</li><li>Could concerns about the contracting process justify scrutiny without establishing that SMART caused the outage?</li><li>Would the same evidence persuade you if the officials were from a political party you supported?</li></ol>
+</section>
+
+<section class="section-block" id="verdict">
+<h3 class="section-title" id="verdict-heading" data-nav-label="Verdict">Reveal the qualified verdict</h3>
+<details class="feature-reveal feature-verdict"><summary>Does the chronology establish the asserted cause?</summary><div class="feature-reveal-body"><p><strong>Documented reasoning problem: unsupported causal attribution (post hoc ergo propter hoc).</strong> The public argument supplies temporal proximity and political context, but no technical evidence identifying SMART as the system whose failure caused the ground stop. The conclusion is stronger than the evidence presented. The temporal sequence is relevant to investigation, not sufficient to establish responsibility. Subsequent evidence favors a telecommunications failure; it does not logically exclude every possible indirect contribution by SMART.</p></div></details>
+</section>
+
+<section class="section-block" id="reasoning">
+<h3 class="section-title" id="reasoning-heading" data-nav-label="Reasoning">Reconstructing the reasoning</h3>
+<p>This is LogFall’s reconstruction, not a formal argument supplied by Hayes.</p>
+<ul class="feature-question-list"><li>Premise 1: SMART expanded nationwide on November 10.</li><li>Premise 2: A nationwide ground stop followed on November 13.</li><li>Additional context: The post describes a political donation and a government contract.</li><li>Implied connecting premise: These circumstances are sufficient to identify SMART as the system that failed and caused the ground stop.</li><li>Conclusion: SMART failed and caused the nationwide ground stop.</li></ul>
+<p>Let A be SMART’s nationwide expansion, B the ground stop, and C(A,B) the proposition that A caused B. A ∧ B ∧ [t(A) &lt; t(B)] does not entail C(A,B). Adding a donation and contract does not supply the missing technical causal link. A countermodel is a world in which the expansion occurs, a separate telecommunications fault causes the ground stop, and the political events also occur.</p>
+<p>This is not an assertion that chronological evidence has zero evidential weight. Its weight depends on how probable the sequence would be under competing explanations.</p>
+</section>
+
+<section class="section-block" id="evidence">
+<h3 class="section-title" id="evidence-heading" data-nav-label="Evidence">What the primary evidence reveals</h3>
+<table class="feature-reasoning-table"><caption>Evidence chronology</caption><thead><tr><th scope="col">Date</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td data-label="Date">Nov. 10</td><td data-label="Evidence">FAA describes SMART as an information aggregation and recommendation tool; people evaluate its recommendations.</td></tr><tr><td data-label="Date">Nov. 13</td><td data-label="Evidence">Telecommunications disruption triggers the ground stop.</td></tr><tr><td data-label="Date">Nov. 15</td><td data-label="Evidence">FAA describes excessive network messaging and reports that blocking two affected locations restored stability. It explicitly denies that SMART caused the disruption.</td></tr><tr><td data-label="Date">Nov. 24</td><td data-label="Evidence">Members of Congress seek validation, safety and training evidence concerning SMART’s rollout.</td></tr><tr><td data-label="Date">Nov. 30</td><td data-label="Evidence">L3Harris attributes the disruption to router incompatibility aggravated by a copper-to-fiber upgrade, reports mitigation and requests a software change.</td></tr><tr><td data-label="Date">Dec. 1</td><td data-label="Evidence">FAA Administrator Bryan Bedford describes a preliminary installation and fiber-line explanation in congressional testimony, as reported by Reuters.</td></tr><tr><td data-label="Date">Dec. 2</td><td data-label="Evidence">Transportation Secretary Sean Duffy discusses the network failure before the Senate and requests an inspector general investigation of L3Harris’s performance and FAA oversight.</td></tr></tbody></table>
+<p>The isolation of network components and ensuing stabilization are more discriminating than dates alone: they link an intervention to a change in the malfunction. The contractor and FAA describe related telecommunications mechanisms but emphasize different contributing factors. The contractor’s account is not an independent finding of its own performance. The secretary’s investigation request is not a finding of misconduct.</p>
+<p>Reuters reports a dispute over access to network logs: Duffy criticized the contractor’s cooperation, while L3Harris maintained that it had provided access. AP also reports competing accounts. The underlying logs and final independent root-cause analysis have not been examined here.</p>
+</section>
+
+<section class="section-block" id="systems">
+<h3 class="section-title" id="systems-heading" data-nav-label="Systems">Diagram: distinguish the two systems</h3>
+<p>Text equivalent, no image required:</p>
+<p>SMART: data inputs → planning recommendations → human evaluation.</p>
+<p>Telecommunications: network equipment and configuration → excessive signaling and instability → ground stop (investigated mechanism).</p>
+<p>A dashed line from SMART to the ground stop, labeled “asserted cause, not established by timing,” represents the post’s attribution. The solid path represents the mechanism under investigation, not a definitive allocation of fault. This conceptual diagram is not a complete network architecture.</p>
+</section>
+
+<section class="section-block" id="defense">
+<h3 class="section-title" id="defense-heading" data-nav-label="Defense">The strongest reasonable defense</h3>
+<p>A newly introduced system is a reasonable suspect. Complex systems may interact in unexpected ways, and evidence of a recent change can raise the plausibility of a causal hypothesis. Political and contracting concerns can also justify further inquiry.</p>
+<p>The November 24 congressional request for documentation of SMART’s testing and deployment illustrates that legitimate concern. It does not establish the tool’s involvement in this particular disruption. PolitiFact consulted MIT aeronautics professor R. John Hansman, who explained that SMART is separate from the telecommunications system.</p>
+<p>A fair adversarial challenge is that the public post may compress a longer chain of reasoning. If the claimant possesses independent technical evidence connecting SMART to the failure, the assessment could change. No such evidence is supplied in the quoted argument or the retrieved sources. We do not infer the claimant’s private reasoning.</p>
+</section>
+
+<section class="section-block" id="limits">
+<h3 class="section-title" id="limits-heading" data-nav-label="Limits">Keep the conclusion within its limits</h3>
+<p>This analysis neither establishes that SMART is safe nor vindicates the contracting process. Nor does it resolve every engineering question, assign legal responsibility or establish that every official statement is correct.</p>
+<p>Confidence is high that the publicly presented circumstances do not justify categorical causal attribution. The available technical evidence favors a telecommunications failure; confidence in its precise initiating mechanism and allocation of responsibility is more qualified. Logs, independent audits, reproducible tests or previously undocumented dependencies could change that assessment.</p>
+</section>
+
+<section class="section-block" id="repair">
+<h3 class="section-title" id="repair-heading" data-nav-label="Repair">A better version of the argument</h3>
+<p>Illustrative repair written by LogFall:</p>
+<blockquote class="feature-headline"><p>SMART expanded nationwide three days before a major aviation disruption. Investigators should examine whether the rollout contributed, test competing explanations and publish the relevant technical evidence.</p></blockquote>
+<p>This preserves the reason for investigating without presenting a hypothesis as a settled explanation.</p>
+</section>
+
+<section class="section-block" id="same-test">
+<h3 class="section-title" id="same-test-heading" data-nav-label="Same test">Apply the same test to every side</h3>
+<p>Suppose an administration you strongly support introduces a system shortly before a disruption. Would you demand technical evidence before attributing the failure to it? Now suppose an administration you strongly oppose introduces that system under identical circumstances. Apply the same evidential standard.</p>
+</section>
+
+<section class="section-block" id="classroom">
+<h3 class="section-title" id="classroom-heading" data-nav-label="Exercise">Classroom exercise</h3>
+<div class="feature-exercise"><p>Hypothetical scenario: A hospital introduces an AI scheduling platform on Monday. Its communications network fails on Thursday.</p>
+<p>Which finding would most strongly support attributing the failure to the AI platform?</p>
+<ol type="A" class="feature-question-list"><li>The network had not failed during the preceding week.</li><li>The platform manufacturer had political connections.</li><li>Controlled testing repeatedly reproduces the network failure when the platform is activated, while other relevant conditions are held constant.</li><li>Many employees publicly blame the platform.</li></ol><details class="feature-reveal"><summary>Check answer</summary><div class="feature-reveal-body"><p>C. Reproducible controlled testing provides stronger evidence of a causal relationship than timing, political connections or popularity of an explanation. A can motivate inquiry; B concerns procurement; D is a report of opinion, not independent technical evidence.</p></div></details></div>
+</section>
+
+<section class="section-block" id="sources">
+<h3 class="section-title" id="sources-heading" data-nav-label="Sources">Sources and scope</h3>
+<ul class="feature-question-list"><li><a class="inline-link" href="https://x.com/IsaacHayes3/status/2121605762027843726">Original statement, November 14</a></li><li><a class="inline-link" href="https://teapawt.net/IsaacHayes3/status/2121605762027843726">Complete mirrored statement</a></li><li><a class="inline-link" href="https://politifact.com/factchecks/2026/nov/18/social-media/faa-ground-stop-duffy-smart-ai-system-alfonso/">Independent quotation, attribution and expert analysis, November 18</a></li><li><a class="inline-link" href="https://www.faa.gov/newsroom/statements/general-statements?hl=en-US">FAA deployment announcement, November 10</a></li><li><a class="inline-link" href="https://www.faa.gov/newsroom/nationwide-ground-stop-questions-and-answers">FAA questions and answers, November 15</a></li><li><a class="inline-link" href="https://democrats-transportation.house.gov/news/press-releases/ranking-members-larsen-carson-house-democrats-to-faa-smart-rollout-must-be-safe-and-transparent">Congressional SMART oversight request, November 24</a></li><li><a class="inline-link" href="https://www.l3harris.com/newsroom/press-release/2026/11/l3harris-updated-statement-related-nov-13-ground-stop">L3Harris primary statement, November 30</a></li><li><a class="inline-link" href="https://www.reuters.com/world/faa-chief-urges-congress-approve-501-billion-air-traffic-control-airports-2026-12-01/">Reuters on Bedford testimony, December 1</a></li><li><a class="inline-link" href="https://www.commerce.senate.gov/meetings/preventing-the-next-ground-stop-modernizing-americas-air-traffic-control-system/">Senate hearing record, December 2</a></li><li><a class="inline-link" href="https://www.commerce.senate.gov/wp-content/uploads/meetings/3608aaea-589b-4724-a377-483e765859b9/Testimony-Sec.-Duffy-BNATCS_Final_8021dbec-a2ee-4213-86b5-caa1b4b307b8.pdf">Duffy written testimony, December 2</a></li><li><a class="inline-link" href="https://www.transportation.gov/briefing-room/us-transportation-secretary-sean-p-duffy-asks-usdot-inspector-general-investigate">DOT investigation request, December 2</a></li><li><a class="inline-link" href="https://www.transportation.gov/sites/dot.gov/files/2026-12/Memo%20to%20the%20OIG.pdf">Inspector general memo</a></li><li><a class="inline-link" href="https://www.reuters.com/business/autos-transportation/l3harris-refuses-turn-over-logs-november-ground-stop-issue-us-says-2026-12-02/">Reuters on the log-access dispute, December 2</a></li><li><a class="inline-link" href="https://apnews.com/article/9aa384320986bf68462b6deab83591c8">AP on testimony and competing accounts</a></li></ul>
+<p>The original X endpoint could not be retrieved directly on December 3; the complete mirror and independently attributed quotation were examined. DOT memo and first page of written testimony were visually inspected. Full oral testimony video, engineering logs and independent final root-cause report were not examined. Adversarial review is an internal critical review, not a separately commissioned reviewer.</p>
+</section>
+
+<section class="section-block" id="takeaway">
+<h3 class="section-title" id="takeaway-heading" data-nav-label="Takeaway">Takeaway</h3>
+<p><strong>Temporal proximity can justify investigating a causal hypothesis without justifying categorical belief in that hypothesis.</strong></p>
+</section>
+
