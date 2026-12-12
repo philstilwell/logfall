@@ -75,12 +75,6 @@
   position: sticky; top: calc(var(--bar) + 14px); grid-row: 1 / 4; grid-column: 1;
   align-self: start; margin: 0; min-width: 0; scroll-margin-top: calc(var(--bar) + 12px);
 }
-.case-poster .section-title {
-  display: flex; margin: 0 0 var(--poster-gap); padding: 0; background: transparent;
-}
-.case-poster .visually-hidden {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-}
 .poster-sheet { position: relative; }
 .poster-sheet [data-poster-open] { display: block; cursor: zoom-in; }
 .poster-sheet img { display: block; }
@@ -146,10 +140,11 @@ body:has(.case-zoom[open]) { overflow: hidden; }
 }
 .case-level[open] summary::after { content: "−"; }
 .case-level summary:hover::after, .case-level[open] summary::after { background: var(--teal); }
-.case-level summary .section-title {
+.case-spread .section-title {
   display: flex; align-items: center; gap: 17px; margin: 0; padding: 0; color: var(--night);
   background: transparent; font: 700 clamp(1.5rem, 2.4vw, 1.95rem)/1.07 var(--display); letter-spacing: -.03em;
 }
+.case-poster .section-title { margin-bottom: var(--poster-gap); }
 .case-level summary small {
   display: block; font: 500 1rem/1.33 "Avenir Next", "Segoe UI", Arial, sans-serif;
   color: var(--muted); letter-spacing: 0; margin-top: 4px;
@@ -232,7 +227,7 @@ body:has(.case-zoom[open]) { overflow: hidden; }
   .case-intro { font-size: 1.06rem; }
   .case-byline { margin: 8px 0 15px; font-size: .8rem; }
   .case-level summary { padding-block: 14px; }
-  .case-level summary .section-title { gap: 12px; }
+  .case-spread .section-title { gap: 12px; }
   .case-level summary small { font-size: .9rem; }
   .case-copy { font-size: 1.03rem; }
   .case-zoom { width: 100vw; max-height: 100dvh; }

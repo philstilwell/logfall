@@ -55,7 +55,7 @@ test("every case has a visible verdict, two readings, and feedback for every cho
     ], article.slug);
     const beforeReadings = html.split("<details")[0];
     assert.deepEqual(attrs(/<span class="level-number">(\d+)<\/span>/g), ["01", "02", "03"], article.slug);
-    assert.match(beforeReadings, /<h3 [^>]*id="case-heading"[^>]*><span class="level-number">01<\/span>.*?<\/h3>\s*<div class="poster-sheet">/, article.slug);
+    assert.match(beforeReadings, /<h3 [^>]*id="case-heading"[^>]*><span class="level-number">01<\/span><span>See it<\/span><\/h3>\s*<div class="poster-sheet">/, article.slug);
     assert.ok(beforeReadings.includes('src="../../' + article.image.path + '"'), article.slug);
     assert.match(beforeReadings, /<a [^>]*download=/);
     assert.match(beforeReadings, /<dialog\b/);
