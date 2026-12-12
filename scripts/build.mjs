@@ -4872,6 +4872,7 @@ function buildFeaturesIndexPage() {
 
     <header class="case-shelf-title">
       <h1>Fallacy Detective</h1>
+      <img src="../assets/features/phil-detective.webp" width="448" height="448" alt="Phil Stilwell peering through a magnifying glass">
       <p>Start with the graphic. Open the explanation to see how the argument works, or check the sources and try a question yourself.</p>
     </header>
     <section class="case-shelf" aria-label="Cases, newest first">
