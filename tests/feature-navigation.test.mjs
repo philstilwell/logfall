@@ -39,3 +39,29 @@ test("HTML entities in concise labels remain readable and escaped", () => {
   assert.match(buildFeatureNavigation(html), /Evidence &amp; limits/);
   assert.doesNotMatch(buildFeatureNavigation(html), /&amp;amp;/);
 });
+
+test("every case has a visible verdict, two readings, and feedback for every choice", async () => {
+  const articles = JSON.parse(await fs.readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  for (const article of articles) {
+    const html = await fs.readFile(new URL("../site/features/" + article.slug + ".html", import.meta.url), "utf8");
+    const attrs = (pattern) => Array.from(html.matchAll(pattern), m => m[1]);
+    const ids = attrs(/\bid="([^"]+)"/g);
+    assert.equal(ids.length, new Set(ids).size, article.slug);
+    assert.equal(article.layout, "three-tier", article.slug);
+    assert.deepEqual([article.image.width, article.image.height], [1024, 1536]);
+    const links = [...buildFeatureNavigation(html).matchAll(/href="#([^"]+)">([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(m => m.slice(1)), [
+      ["case-heading", "See it"], ["reasoning-heading", "Understand it"], ["evidence-heading", "Investigate it"],
+    ], article.slug);
+    const beforeReadings = html.split("<details")[0];
+    assert.ok(beforeReadings.includes('src="../../' + article.image.path + '"'), article.slug);
+    assert.match(beforeReadings, /<a [^>]*download=/);
+    assert.match(beforeReadings, /<dialog\b/);
+    assert.deepEqual(attrs(/<a class="poster-home" href="([^"]+)"/g),
+      ["https://logfall.com/", "https://logfall.com/"], article.slug);
+    assert.deepEqual(attrs(/<details class="case-level" id="([^"]+)">/g), ["reasoning","evidence"], article.slug);
+    assert.deepEqual(attrs(/<input type="radio" name="record" value="([^"]+)"/g), ["a","b","c"], article.slug);
+    assert.deepEqual(attrs(/<p data-answer="([^"]+)">/g), ["a","b","c"], article.slug);
+    assert.match(html, /class="feature-suspect-claim"/);
+  }
+});

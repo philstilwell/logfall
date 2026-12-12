@@ -26,6 +26,7 @@ class Page(HTMLParser):
         self.images = []
         self.schemas = []
         self.open_details = 0
+        self.case_levels = []
         self.in_main = False
         self.capture = ""
         self.buffer = ""
@@ -51,6 +52,8 @@ class Page(HTMLParser):
                 self.links.append(target)
         if tag == "img":
             self.images.append(a)
+        if tag == "details" and "case-level" in a.get("class", "").split():
+            self.case_levels.append(a.get("id"))
         if tag == "details" and "open" in a:
             self.open_details += 1
 
@@ -140,13 +143,21 @@ def main():
         check(article.get("datePublished") == feature["date"], f"Publication date mismatch: {url}")
         check(article.get("dateModified") == feature["updated"], f"Revision date mismatch: {url}")
         check(article.get("author", {}).get("url") == BASE + "about/", f"Missing author profile: {url}")
-        check(page.open_details == 0, f"Verdict revealed on initial load: {url}")
+        check(page.open_details == 0 and page.case_levels == ["reasoning", "evidence"],
+              f"Expect two closed readings: {url}")
+        check(feature.get("layout") == "three-tier" and feature.get("image") and "poster-description" in page.ids,
+              f"Missing visual verdict: {url}")
         if feature.get("image"):
             image = feature["image"]
             image_url = BASE + image["path"]
             check(article.get("image") == [image_url], f"Article image mismatch: {url}")
-            check(page.value("og:image") == image_url, f"Preview image mismatch: {url}")
-            check(page.value("twitter:card") == "summary_large_image", f"Missing large preview: {url}")
+            share_image = feature.get("shareImage", image)
+            check(page.value("og:image") == BASE + share_image["path"], f"Preview image mismatch: {url}")
+            check(page.value("og:image:width") == str(share_image["width"])
+                  and page.value("og:image:height") == str(share_image["height"])
+                  and page.value("og:image:alt") == share_image["alt"], f"Preview details mismatch: {url}")
+            card = "summary_large_image" if share_image["width"] >= 1200 else "summary"
+            check(page.value("twitter:card") == card, f"Wrong preview format: {url}")
             check(any(urljoin(url, img["src"]) == image_url
                       and img.get("width") == str(image["width"])
                       and img.get("height") == str(image["height"]) for img in page.images),

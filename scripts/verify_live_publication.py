@@ -18,6 +18,7 @@ for attempt in range(36):
 paths={'index.html','features/index.html','sitemap.xml'}
 changed=subprocess.check_output(['git','diff','--name-only',commit+'^',commit],text=True).splitlines()
 paths.update(p for p in changed if p.startswith('features/') and p.endswith('/index.html') and Path(p).exists())
+paths.update(p for p in changed if p.startswith('assets/features/') and Path(p).is_file())
 verified=[]
 for path in sorted(paths):
     expected=Path(path).read_bytes()

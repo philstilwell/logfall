@@ -611,8 +611,11 @@ for (const article of featureArticleDefinitions) {
   }
   if (article.updated < article.date) throw new Error(`Feature revision predates publication: ${article.slug}`);
   article.contentHtml = await fs.readFile(path.join(siteRoot, "features", `${article.slug}.html`), "utf8");
-  if (article.image) {
-    const { path: imagePath, type, width, height, alt } = article.image;
+  if (article.layout !== "three-tier" || article.image?.width !== 1024 || article.image?.height !== 1536) {
+    throw new Error('Fallacy Detective needs the three-tier layout and a 1024 × 1536 poster: ' + article.slug);
+  }
+  for (const image of [article.image, article.shareImage].filter(Boolean)) {
+    const { path: imagePath, type, width, height, alt } = image;
     if (!/^assets\/features\/[a-z0-9-]+\.(webp|png|jpg|jpeg)$/.test(imagePath || "")
       || !["image/webp", "image/png", "image/jpeg"].includes(type)
       || !Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0
@@ -620,8 +623,8 @@ for (const article of featureArticleDefinitions) {
       throw new Error(`Invalid feature image metadata: ${article.slug}`);
     }
     await fs.access(path.join(distRoot, imagePath));
-    if (!article.contentHtml.includes(`src="../../${imagePath}"`)) {
-      throw new Error(`Feature preview image must also appear in the article: ${article.slug}`);
+    if (image === article.image && !article.contentHtml.includes(`src="../../${imagePath}"`)) {
+      throw new Error(`Feature image must appear in the article: ${article.slug}`);
     }
   }
 }
@@ -3075,6 +3078,8 @@ function pageShell({
   canonicalPath = "",
   ogType = "website",
   robots = "index,follow",
+  caseMenu = "",
+  caseIndex = false,
   extraHeadHtml = cloudflareWebAnalyticsTag,
   structuredData = [],
   socialImage = defaultSocialImage,
@@ -3154,11 +3159,31 @@ ${normalizedModifiedTime ? `    <meta property="og:updated_time" content="${esca
     ${structuredDataHead}
     ${extraHeadHtml}
     <link rel="stylesheet" href="${prefix}styles.css" />
-    <script defer src="${prefix}app.js"></script>
+    <script defer src="${prefix}app.js"></script>${caseMenu || caseIndex ? `
+    <link rel="stylesheet" href="${prefix}assets/features/three-tier.css" />` : ""}${caseMenu ? `
+    <script defer src="${prefix}assets/features/three-tier.js"></script>` : ""}
   </head>
-  <body>
+  <body${caseMenu ? ' class="case-edition"' : ""}>
     <div class="site-shell">
-      <header class="masthead">
+      ${caseMenu ? `<header class="case-bar">
+        <div class="case-bar-inner">
+          <div class="case-brand">
+            <a href="${homeHref}"><img width="30" height="30" src="${prefix}assets/logo.jpg" alt="">LogFall</a>
+            <a href="../">Fallacy Detective</a>
+          </div>
+          ${caseMenu}
+          <details class="case-explore">
+            <summary><span>Menu</span><i aria-hidden="true"></i></summary>
+            <div>
+              <form role="search" action="${prefix}fallacies/" method="get">
+                <input type="search" name="q" placeholder="Search fallacies…" aria-label="Search fallacies" required>
+                <button>Search</button>
+              </form>
+              <nav aria-label="Primary">${nav}</nav>
+            </div>
+          </details>
+        </div>
+      </header>` : `<header class="masthead">
         <div class="masthead-inner">
           <div class="brand-row">
             <div class="brand-lockup">
@@ -3183,7 +3208,7 @@ ${normalizedModifiedTime ? `    <meta property="og:updated_time" content="${esca
           </div>
           <nav class="top-nav" aria-label="Primary">${nav}</nav>
         </div>
-      </header>
+      </header>`}
       <main class="page-wrap">${content}</main>
       <footer class="footer">
         <div class="footer-inner">
@@ -3990,7 +4015,7 @@ function theoryArticleSeoDescription(article) {
 }
 
 function featuresSeoDescription() {
-  return "Investigate reasoning in mainstream news with source-checked cases, try-it-first exercises, fair reconstructions, and clear distinctions between fallacies and unsupported accusations.";
+  return "Spot logical fallacies in real news and public claims. Start with a visual explanation, follow the reasoning, then check the original sources and try a short exercise.";
 }
 
 function featureArticleSeoDescription(article) {
@@ -4668,13 +4693,14 @@ function renderTheoryArticleCard(article, prefix) {
 }
 
 function renderFeatureArticleCard(article, prefix) {
-  return `<article class="category-card theory-article-card">
-    <h3><a href="${prefix}features/${article.slug}/">${escapeHtml(article.title)}</a></h3>
-    <p class="feature-card-date">Published ${escapeHtml(article.date)} · Revised ${escapeHtml(article.updated)}</p>
-    <p class="feature-case-kind">${escapeHtml(article.kind)}</p>
-    <p class="card-copy">${escapeHtml(article.description)}</p>
-    <p class="theory-article-intro">${escapeHtml(article.intro)}</p>
-    <p class="assessment-card-link"><a class="inline-link" href="${prefix}features/${article.slug}/">Open case</a></p>
+  const date = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  return `<article class="case-cover">
+    <a href="${prefix}features/${article.slug}/">
+      <img loading="lazy" src="${prefix}${article.image.path}" width="1024" height="1536" alt="">
+      <time datetime="${article.date}">${date.format(new Date(article.date))}</time>
+      <h2>${escapeHtml(article.title)}</h2>
+    </a>
+    <p>${escapeHtml(article.intro)}</p>
   </article>`;
 }
 
@@ -4844,50 +4870,19 @@ function buildFeaturesIndexPage() {
       <a href="../">Home</a><span>/</span><strong>${featuresSectionLabel}</strong>
     </div>
 
-    <section class="detail-section">
-      <p class="eyebrow">${featuresSectionLabel}</p>
-      <h1 class="detail-title">Investigate the argument. Check the evidence. Test your own reading.</h1>
-      <p class="detail-deck">
-        Fallacy Detective examines reasoning in mainstream news, commentary, and widely reported public claims.
-        Try each case before revealing the analysis. We distinguish a documented reasoning error from a hypothetical reader inference—and allow “no demonstrated fallacy” as a finding.
-      </p>
-    </section>
-
-    <section class="section-block">
-      <div class="section-header">
-        <div>
-          <h3 class="section-title">Running index</h3>
-          <p class="section-copy">Published cases appear newest first, with original and revision dates. Research runs weekly; publication depends on the evidence and editorial review. Older cases remain available as dated teaching exercises.</p>
-        </div>
-      </div>
-      <div class="category-grid theory-article-grid">
-        ${orderedFeatures.map((article) => renderFeatureArticleCard(article, "../")).join("")}
-      </div>
-    </section>
-
-    <section class="section-block">
-      <div class="section-header">
-        <div>
-          <h3 class="section-title">How new features are chosen</h3>
-          <p class="section-copy">Each investigation starts with a consequential, recent claim, then follows the article and its evidence. A strong case identifies the actual speaker, reconstructs the argument fairly, tests the strongest reasonable defense, and explains how to improve the reasoning. A headline match alone is never a verdict.</p>
-        </div>
-      </div>
-      <div class="two-column compact-columns">
-        <article class="note-panel">
-          <h4>What gets flagged</h4>
-          <p class="muted">We look for public importance, independently visible coverage, and a specific inference that can be checked. Sources span outlets and subjects; the same evidential standard applies regardless of political alignment. Multiple fallacy labels are not a target.</p>
-        </article>
-        <article class="note-panel">
-          <h4>Why self-control still matters</h4>
-          <p class="muted">Distinguish the outlet’s own claim from a quotation it reports, and both from an inference you supply. Ask whether agreement or hostility changes the evidence you demand. A mistake in reasoning does not by itself make the conclusion false.</p>
-        </article>
-      </div>
+    <header class="case-shelf-title">
+      <h1>Fallacy Detective</h1>
+      <p>Start with the graphic. Open the explanation to see how the argument works, or check the sources and try a question yourself.</p>
+    </header>
+    <section class="case-shelf" aria-label="Cases, newest first">
+      ${orderedFeatures.map((article) => renderFeatureArticleCard(article, "../")).join("")}
     </section>
   `;
 
   return pageShell({
     title: `${featuresSectionLabel}: Evidence-Based News Analysis | LogFall`,
     description: featuresSeoDescription(),
+    caseIndex: true,
     prefix: "../",
     currentSection: "features",
     canonicalPath: "features/",
@@ -7169,30 +7164,32 @@ function buildFeatureCaseNavigation(article, compact = false) {
 }
 
 function buildFeatureArticlePage(article) {
+  const menu = buildFeatureNavigation(article.contentHtml);
+  const displayDate = (value) => new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+  }).format(new Date(value));
   const content = `
-    <div class="breadcrumbs"><a href="../../">Home</a><span>/</span><a href="../">${featuresSectionLabel}</a><span>/</span><strong>${escapeHtml(article.title)}</strong></div>
-    <section class="detail-section">
-      <p class="eyebrow">${featuresSectionLabel} · ${escapeHtml(article.kind)}</p>
-      <h1 class="detail-title">${escapeHtml(article.title)}</h1>
-      <p class="feature-page-date">By <a rel="author" href="../../about/">Phil Stilwell</a> · Published <time datetime="${article.date}">${article.date}</time> · Revised <time datetime="${article.updated}">${article.updated}</time></p>
-      <p class="detail-deck">${escapeHtml(article.intro)}</p>
-    </section>
-    ${buildFeatureCaseNavigation(article, true)}
-    <div class="feature-article">
-      ${buildFeatureNavigation(article.contentHtml)}
+    <article class="feature-article case-spread">
+      <header class="case-lead">
+        ${buildFeatureCaseNavigation(article, true)}
+        <h1>${escapeHtml(article.title).replace(/^(.+?[.!?]”?) (.+)$/, "$1 <em>$2</em>")}</h1>
+        <p class="case-intro">${escapeHtml(article.intro)}</p>
+        <p class="case-byline">By <a rel="author" href="../../about/">Phil Stilwell</a> · <time datetime="${article.date}">${displayDate(article.date)}</time>${article.updated !== article.date ? ` · Updated <time datetime="${article.updated}">${displayDate(article.updated)}</time>` : ""}</p>
+      </header>
       ${article.contentHtml}
-    </div>
+    </article>
     ${buildFeatureCaseNavigation(article)}
   `;
 
   return pageShell({
     title: `${article.title} | LogFall`,
     description: featureArticleSeoDescription(article),
+    caseMenu: menu,
     prefix: "../../",
     currentSection: "features",
     canonicalPath: `features/${article.slug}/`,
     ogType: "article",
-    socialImage: article.image || defaultSocialImage,
+    socialImage: article.shareImage || article.image || defaultSocialImage,
     publishedTime: article.date,
     modifiedTime: article.updated,
     keywords: [

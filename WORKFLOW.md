@@ -47,13 +47,13 @@ node scripts/build.mjs
 
 - Feature metadata lives in `data/features.json`; article bodies live in `site/features/<slug>.html`.
 - Read `FALLACY_DETECTIVE.md` for the research, attribution, and publication standards.
-- Use the shared sticky dark navigation bar and matching light-text section headings for every case. Use the bundled narrow font and compact horizontal spacing so all current menu items fit in one row at desktop widths of 1200px and above. Keep a horizontally scrollable single row on smaller screens, section-link destinations below the menu, visible keyboard focus, 44px-tall link targets, readable heading wrapping, and the initially closed verdict.
-- Highlight the current menu item as the reader scrolls, including upward scrolling and the final section. Use the compact heading sizes and spacing in `FALLACY_DETECTIVE.md` and verify that the active phone-menu item remains visible without moving keyboard focus.
+- Follow the December 11 GDP template. Every entry opens with a native ImageGen portrait stating the claim and explaining the flaw or qualified risk, with a meaningful diagram. Center `https://logfall.com` vertically and horizontally in the top-right cell. Check the exported file and both clickable views.
+- Use the three sticky links See it, Understand it and Investigate it. Keep the graphic visible and both readings initially closed. Verify short and extended explanations, attributions, all exercise responses, old anchors, keyboard access, scroll highlighting, and desktop and phone layouts.
 - Give every main `h3.section-title` a stable `id` and concise `data-nav-label`; the build generates the complete menu from these headings. Do not write a separate article navigation block or group multiple headed sections under one menu item. Run `node --test tests/feature-navigation.test.mjs` when changing article structure or navigation.
 - The unified LogFall Verified Cases cloud workflow uses private immutable drafts and a shared publication-owner record; retained local workers remain paused after verified cutover. Each draft needs Phil’s approval. Once approved in its review chat, follow the complete automatic publication handoff in `FALLACY_DETECTIVE.md`; do not ask Phil to copy publishing instructions or repeat that approval.
 - Rebuild existing cases with `node scripts/build.mjs --features-only` (no workbook dependency). This also refreshes their sitemap dates. Use `node scripts/build.mjs --site-only` when adding/removing cases or making shared site changes; it rebuilds every public page and the complete sitemap without touching the workbook.
 - Public pages live under `/features/` after rebuild.
-- Weekly headline scouting is supported by:
+- For a manual discovery check, use:
 
 ```bash
 python3 scripts/headline_scout.py --days 7 --limit 18 --out reports/headline-scout/latest.md --json-out reports/headline-scout/latest.json
@@ -75,11 +75,11 @@ python3 scripts/headline_scout.py --days 7 --limit 18 --out reports/headline-sco
 
 - Each page has exactly one main `h1` naming its content. Keep the masthead wordmark as a styled paragraph; preserve the established appearance through its existing classes.
 - Keep titles concise and descriptions specific to the page. Fallacy reference snippets derive from the actual definition. Preserve the qualifications in Fallacy Detective titles and descriptions; do not turn a question into an accusation to attract clicks.
-- For an approved feature infographic, add `image` metadata in `data/features.json` with `path`, `type`, `width`, `height`, and a concise, accurate `alt`. It must identify the same public image displayed in the article. The generator uses it for social previews and Article structured data. No new image generation is implied.
+- Every feature needs `layout: "three-tier"` and `image` metadata for its 1024 × 1536 portrait, including descriptive alt text. Optional `shareImage` metadata can retain a separate approved landscape social preview. The main article and structured data use the portrait.
 - Use the shared author profile and canonical URL. Only include known publication/revision dates; never substitute build time for an editorial date.
 - Keep `site/`, `scripts/`, and `tests/` excluded from the GitHub Pages deployment in `_config.yml`. In particular, raw article fragments must not become duplicate public article pages; their generated `/features/<slug>/` pages remain the canonical destinations.
 - The sitemap preserves dates for unchanged HTML. Changed/new pages receive their actual build date in America/New_York. Partial builds refresh the sitemap; full/site-only builds also remove obsolete entries. Do not manually stamp every URL with the current date.
-- Run `python3 scripts/check_seo.py` and `node --test tests/*.test.mjs`. The site check validates all sitemap destinations, unique titles/descriptions, main headings, canonical/social URLs, local links and anchors, structured data, feature images/dates, and initially closed verdicts.
+- Run `python3 scripts/check_seo.py` and `node --test tests/*.test.mjs`. The site check validates all sitemap destinations, unique titles/descriptions, main headings, canonical/social URLs, local links and anchors, structured data, feature images/dates, and two initially closed readings under the visible verdict.
 
 Use these checks after broad generator changes:
 

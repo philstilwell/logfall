@@ -1,13 +1,21 @@
 [
   {
     "slug": "how-one-alabama-map-headline-invites-several-fallacies",
-    "title": "An Alabama Map Headline: What It Says and What We Add",
+    "title": "The headline said “with.” Who added “because”?",
     "date": "2026-05-26",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Headline interpretation",
-    "description": "Does a short headline commit a fallacy, or do readers supply the faulty argument? Test an Alabama redistricting headline against the court record.",
-    "intro": "A source-checked case with a try-it-first exercise, a qualified verdict, three hypothetical reasoning traps, and a correction to our original analysis.",
+    "description": "Did an Alabama map headline explain why judges blocked it? Compare a reader’s inference with the court order and see where a single-cause claim slips in.",
+    "intro": "A headline describes one feature of a congressional map. A reader turns that detail into the whole reason for a ruling.",
     "image": {
+      "path": "assets/features/alabama-map-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Hypothetical reader claim — the court blocked Alabama’s map solely because it had one majority-Black district. A broken arrow separates the headline’s description, with, from the reader’s explanation, because of. The headline alone gives no such reason. Check the court order."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/alabama-headline-infographic.webp",
       "type": "image/webp",
       "width": 2752,
@@ -17,13 +25,21 @@
   },
   {
     "slug": "voting-screen-wrong-name-does-that-establish-rigging",
-    "title": "A Voting Screen Shows the Wrong Name. Does That Establish Rigging?",
+    "title": "The wrong name appeared. Was the vote rigged?",
     "date": "2026-10-23",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Qualified interpretation",
-    "description": "Do reported touchscreen voting problems establish deliberate election rigging? Separate the experience, possible causes, and the scope of the claim.",
-    "intro": "Examine a reported warning, reconstruct its strongest reading, and test the gap between a voting-screen problem and a claim of intentional rigging.",
+    "description": "Stella Parton reported an unexpected selection on a Tennessee voting screen. What evidence would connect one voter’s experience to deliberate interference?",
+    "intro": "A voter had to correct her selection several times. How far can that experience take us?",
     "image": {
+      "path": "assets/features/voting-screen-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "One reading of a voter’s warning — an unintended selection means someone is rigging the election. A solid arrow leads to checking the ballot. A broken arrow leads to an election-wide plot. One report establishes neither intent nor scale. The risk is hasty generalization."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/voting-screen-infographic.webp",
       "type": "image/webp",
       "width": 2752,
@@ -33,13 +49,21 @@
   },
   {
     "slug": "can-leaving-an-email-address-establish-innocence",
-    "title": "Can Leaving an Email Address Establish Innocence?",
+    "title": "An email address. Proof of innocence?",
     "date": "2026-11-02",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Qualified interpretation",
-    "description": "Examine a reported argument at Russell Brand's trial: can leaving contact details establish innocence, or is it one piece of evidence whose weight needs support?",
-    "intro": "Test a reported courtroom argument, distinguish a behavioral generalization from evidence in context, and consider the strongest reasonable defense.",
+    "description": "Can leaving contact details rule out rape? Test a defense argument from Russell Brand’s trial and distinguish one piece of evidence from an absolute rule.",
+    "intro": "Russell Brand was acquitted of the allegation discussed here and convicted on separate counts. What could the email address tell the jury?",
     "image": {
+      "path": "assets/features/contact-details-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Literal reading of a defense argument — leaving an email address rules out rape. An envelope branches to a possible clue and an unsupported claim of conclusive proof. The latter requires a rule that no offender ever leaves contact details. This tests reasoning, not guilt."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/contact-details-infographic.webp",
       "type": "image/webp",
       "width": 2752,
@@ -49,13 +73,21 @@
   },
   {
     "slug": "welfare-reform-are-we-refuting-the-other-sides-position",
-    "title": "Welfare Reform: Are We Refuting the Other Side’s Position?",
+    "title": "“Always” more money? Check the other side’s plan.",
     "date": "2026-11-16",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Qualified interpretation",
-    "description": "Does Kemi Badenoch’s welfare argument fairly represent Labour’s position? Compare the speech with the stated alternative and test the strongest reasonable defense.",
-    "intro": "Examine a possible straw man in Britain’s welfare debate, distinguish a stated position from policy performance, and test a charitable alternative reading.",
+    "description": "Does Kemi Badenoch’s welfare argument address Labour’s actual proposal? Compare her speech with Andy Burnham’s stated plan and a stronger policy challenge.",
+    "intro": "A critic can have a serious objection to a policy and still give an unfair account of what the other side proposes.",
     "image": {
+      "path": "assets/features/welfare-reform-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Kemi Badenoch said Labour always answers hardship with more money. On a literal reading, that risks a straw man. The diagram contrasts criticizing dependence with testing Labour’s stated aims of support, employment and lower costs. Whether the plan would work remains open."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/welfare-position-infographic.webp",
       "type": "image/webp",
       "width": 2752,
@@ -65,13 +97,21 @@
   },
   {
     "slug": "wisconsin-voter-records-do-extra-entries-establish-fraud",
-    "title": "Wisconsin Voter Records: Do Extra Entries Establish Fraud?",
+    "title": "Too many voters? Check what was counted.",
     "date": "2026-11-26",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Documented reasoning problem",
-    "description": "Does a Wisconsin voter-database total establish mass fraud? Check the original post, official registration figures, and the distinction between historical records and eligible voters.",
-    "intro": "Test a documented numerical argument, distinguish retained records from current eligibility, and identify what evidence would support a fraud allegation.",
+    "description": "A Wisconsin fraud claim compared retained voter records with voting-age citizens. See why inactive records change the comparison and what a vote audit would need.",
+    "intro": "A database can keep someone’s history long after their registration stops being active. One word hides the difference.",
     "image": {
+      "path": "assets/features/wisconsin-records-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "A Wisconsin post inferred mass fraud from a count of records. The diagram splits retained records into 3,634,846 active registrations on November 1, 2026 and inactive records requiring registration again. Equivocation changes the meaning of voter. Neither count tells us who voted."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/wisconsin-records-infographic.webp",
       "type": "image/webp",
       "width": 2752,
@@ -81,13 +121,21 @@
   },
   {
     "slug": "does-a-gdp-revision-establish-deliberate-falsification",
-    "title": "Does a GDP Revision Establish Deliberate Falsification?",
+    "title": "The GDP estimate rose. Did someone lie?",
     "date": "2026-11-27",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Reasoning investigation",
-    "description": "Does a GDP growth revision from 3.4% to 4.3% establish deliberate falsification? Test the inference against the release schedule and primary economic evidence.",
-    "intro": "Numbers can be entirely accurate while the inference drawn from them is defective. Examine a claim about economic statistics, test competing explanations, and distinguish a request for scrutiny from an established conclusion.",
+    "description": "A U.S. growth estimate went from 3.4% to 4.3% after the election. Can the timing of a revision show that someone deliberately kept the first figure low?",
+    "intro": "Five days before Election Day, the first report already told readers when the next estimate would arrive.",
     "image": {
+      "path": "assets/features/gdp-revision-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Two estimates of U.S. growth, 3.4% and 4.3%. New data are documented. Deliberate concealment is hypothetical. The change alone cannot establish intent."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/gdp-revision-infographic.webp",
       "type": "image/webp",
       "width": 2752,
@@ -97,13 +145,21 @@
   },
   {
     "slug": "does-an-election-result-explain-an-entire-market-slide",
-    "title": "Does an Election Result Explain an Entire Market Slide?",
+    "title": "Markets fell. One cause did it all?",
     "date": "2026-11-27",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Reasoning investigation",
-    "description": "Can an election result explain an entire stock-market decline? Examine the claim, competing economic explanations, and the strongest reasonable defense.",
-    "intro": "Distinguish a plausible political contribution from exclusive responsibility, test the evidence, and consider how markets respond to expected policies.",
+    "description": "Donald Trump blamed Democrats for the entire market decline. What evidence could separate an election effect from interest rates and company news?",
+    "intro": "A policy change can move markets. Assigning it every point of a decline takes a much stronger argument.",
     "image": {
+      "path": "assets/features/market-decline-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Donald Trump attributed the entire market decline to Democrats. Dashed arrows from policy expectations, interest rates and business news lead to stock prices. The single cause fallacy is treating a possible influence as the whole explanation. Their shares are unknown."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/market-causes-infographic.webp",
       "type": "image/webp",
       "width": 2752,
@@ -113,13 +169,21 @@
   },
   {
     "slug": "does-not-under-investigation-rule-out-an-earlier-review",
-    "title": "Does “Not Under Investigation” Rule Out an Earlier Review?",
+    "title": "No investigation now. None ever?",
     "date": "2026-11-27",
-    "updated": "2026-11-27",
+    "updated": "2026-12-11",
     "kind": "Reasoning investigation",
-    "description": "Does being not under investigation rule out a completed earlier review? Test a reported contradiction against the original statements, their timing and their scope.",
-    "intro": "Compare investigation status with investigation history, examine the strongest contextual defense, and keep logical compatibility separate from factual vindication.",
+    "description": "The Daily Beast reported a contradiction between JD Vance and Donald Trump about Jensen Huang. Put both statements on a timeline to test that conclusion.",
+    "intro": "Two officials gave different accounts of a possible investigation. One change of tense turns the difference into a contradiction.",
     "image": {
+      "path": "assets/features/investigation-status-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "The Daily Beast portrayed Vance as contradicting Trump about Jensen Huang. A hypothetical timeline shows a review ending earlier and no active review later. Moving from none now to none ever changes the time frame. The two claims can coexist. The actual history remains open."
+    },
+    "layout": "three-tier",
+    "shareImage": {
       "path": "assets/features/investigation-status-infographic-v2.webp",
       "type": "image/webp",
       "width": 2752,
@@ -129,11 +193,19 @@
   },
   {
     "slug": "did-the-deployment-of-an-ai-system-cause-the-nationwide-ground-stop",
-    "title": "Did the Deployment of an AI System Cause the Nationwide Ground Stop?",
+    "title": "Three days apart. Did one cause the other?",
     "date": "2026-12-04",
-    "updated": "2026-12-04",
+    "updated": "2026-12-11",
     "kind": "Documented reasoning problem",
-    "description": "Did the expansion of an AI-assisted flight-planning system cause the November 13 nationwide ground stop? Examine the timing, technical evidence, and competing explanations.",
-    "intro": "Test the causal attribution, compare the two systems, and distinguish a plausible investigative hypothesis from an established explanation."
+    "description": "Did an FAA artificial intelligence tool cause a nationwide ground stop? Compare the rollout timeline with evidence from the telecommunications network.",
+    "intro": "The Federal Aviation Administration expanded an AI tool nationwide. Three days later, flights were held on the ground. Which system failed?",
+    "layout": "three-tier",
+    "image": {
+      "path": "assets/features/faa-ground-stop-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Isaac Hayes III attributed a nationwide ground stop to a new FAA artificial intelligence tool. A timeline connects the November 10 SMART expansion to the November 13 disruption. A second arrow shows evidence pointing to the network. Timing alone cannot identify the cause. That is the post hoc error."
+    }
   }
 ]

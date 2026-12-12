@@ -7,6 +7,7 @@ on:
       - '**.html'
       - 'scripts/**'
       - 'data/**'
+      - 'assets/features/**'
       - 'site/**'
       - 'tests/**'
       - 'sitemap.xml'
