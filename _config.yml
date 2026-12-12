@@ -4,7 +4,6 @@ exclude:
   - site/
   - scripts/
   - tests/
-  - wrangler.jsonc
   - .sass-cache
   - .jekyll-cache
   - gemfiles
