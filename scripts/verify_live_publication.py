@@ -15,13 +15,17 @@ for attempt in range(36):
     if latest.get('commit')==commit and latest.get('status')=='errored': raise RuntimeError('Pages deployment failed')
     if attempt==35: raise TimeoutError('Pages has not successfully deployed the expected commit')
     time.sleep(10)
-paths={'index.html','features/index.html','sitemap.xml'}
+paths={'index.html','features/index.html','map/index.html','sitemap.xml'}
+# Verify the public CSS URLs that returning readers actually request.
+for css in ('styles.css','map/logfall-map.css','assets/features/three-tier.css'):
+    version=hashlib.sha256(Path(css).read_bytes()).hexdigest()[:12]
+    paths.add(f'{css}?v={version}')
 changed=subprocess.check_output(['git','diff','--name-only',commit+'^',commit],text=True).splitlines()
 paths.update(p for p in changed if p.startswith('features/') and p.endswith('/index.html') and Path(p).exists())
 paths.update(p for p in changed if p.startswith('assets/features/') and Path(p).is_file())
 verified=[]
 for path in sorted(paths):
-    expected=Path(path).read_bytes()
+    expected=Path(path.split('?',1)[0]).read_bytes()
     for attempt in range(18):
         try:
             served=retrieve(base+path)

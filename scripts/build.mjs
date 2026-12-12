@@ -30,7 +30,14 @@ const workbookOutPath = path.join(distRoot, "logfall-root-edition.xlsx");
 const siteUrl = "https://logfall.com/";
 const byteseismicSiteUrl = "https://byteseismic.com/";
 const defaultSocialImage = {
-  path: "assets/logo.jpg", type: "image/jpeg", width: 124, height: 124, alt: "LogFall logo",
+  path: "assets/android-chrome-512x512.png", type: "image/png", width: 512, height: 512, alt: "LogFall logo",
+};
+const authorPortrait = {
+  path: "assets/phil-stilwell-profile.png", type: "image/png", width: 888, height: 888, alt: "Phil Stilwell",
+};
+const detectivePortrait = {
+  path: "assets/features/phil-detective.webp", type: "image/webp", width: 448, height: 448,
+  alt: "Phil Stilwell peering through a magnifying glass",
 };
 const pageModificationDates = readSitemapDates(
   await fs.readFile(path.join(distRoot, "sitemap.xml"), "utf8").catch(() => ""), siteUrl,
@@ -2975,18 +2982,35 @@ function absoluteByteseismicUrl(relativePath = "") {
   return new URL(relativePath, byteseismicSiteUrl).toString();
 }
 
-function buildSitemap(entries) {
+function sitemapImagesForPages(records, posterAssets) {
+  const images = new Map([["about/", [authorPortrait.path]], ["features/", [detectivePortrait.path]]]);
+  for (const article of featureArticleDefinitions) {
+    images.set(`features/${article.slug}/`, [article.image.path]);
+  }
+  for (const record of records) {
+    const poster = posterForRecord(record, posterAssets);
+    if (!poster) continue;
+    const comic = comicIllustrations[record.slug];
+    images.set(`fallacies/${record.slug}/`, comic ? [poster.path, comic.full] : [poster.path]);
+  }
+  return images;
+}
+
+function buildSitemap(entries, images) {
   const body = entries
-    .map(
-      (entry) => `  <url>
-    <loc>${escapeHtml(absoluteUrl(entry.path))}</loc>
-    ${pageModificationDates.get(entry.path) ? `<lastmod>${pageModificationDates.get(entry.path)}</lastmod>` : ""}
-  </url>`,
-    )
+    .map(({ path }) => {
+      const lines = ["  <url>", `    <loc>${escapeHtml(absoluteUrl(path))}</loc>`];
+      const date = pageModificationDates.get(path);
+      if (date) lines.push(`    <lastmod>${date}</lastmod>`);
+      for (const image of images.get(path) || []) {
+        lines.push(`    <image:image><image:loc>${escapeHtml(absoluteUrl(image))}</image:loc></image:image>`);
+      }
+      return [...lines, "  </url>"].join("\n");
+    })
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${body}
 </urlset>
 `;
@@ -3000,6 +3024,18 @@ function jsonLdMarkup(items = []) {
         `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, "\\u003c")}</script>`,
     )
     .join("\n    ");
+}
+
+function imageSchema(image) {
+  return {
+    "@type": "ImageObject", url: absoluteUrl(image.path),
+    width: image.width, height: image.height, encodingFormat: image.type,
+  };
+}
+
+function definedTermReference({ slug, name }) {
+  const url = absoluteUrl(`fallacies/${slug}/`);
+  return { "@type": "DefinedTerm", "@id": url + "#term", name, url };
 }
 
 function publisherSchema() {
@@ -3380,15 +3416,15 @@ function renderFallacyCard(record, prefix, options = {}) {
   const aliases = record.aliases.join(" ");
   const caseStudyText = record.caseStudies.map((item) => normalizeCaseStudy(item).summary).join(" ");
   const body = `${record.definition} ${record.example} ${record.notes} ${caseStudyText} ${pedagogy.classroomTags.join(" ")} ${pedagogy.teachingPaths.map((item) => item.title).join(" ")}`;
-  const posterAsset = options.posterAssets ? resolvePosterAssetForRecord(record, options.posterAssets) : null;
-  const showPoster = Boolean(options.showPoster && posterAsset);
+  const poster = options.showPoster && options.posterAssets ? posterForRecord(record, options.posterAssets) : null;
+  const showPoster = Boolean(poster);
   const posterMarkup = showPoster
     ? `
     <div class="fallacy-card-poster-shell">
       <img
         class="fallacy-card-poster"
-        src="${prefix}assets/${posterAsset}"
-        alt="${escapeHtml(posterAltTextForRecord(record))}"
+        src="${prefix}${poster.path}" width="${poster.width}" height="${poster.height}"
+        alt="${escapeHtml(poster.alt)}"
         loading="lazy"
       />
     </div>`
@@ -3441,19 +3477,23 @@ function posterAssetNameForRecord(record) {
   return `fallacy-${record.slug}-poster`;
 }
 
-function resolvePosterAssetForRecord(record, posterAssets) {
+function posterForRecord(record, posterAssets) {
   const base = posterAssetNameForRecord(record);
   for (const extension of ["webp", "png", "jpeg", "jpg"]) {
     const candidate = `${base}.${extension}`;
     if (posterAssets.has(candidate)) {
-      return candidate;
+      // Avoid cutting a caption off inside dialogue or repeating the whole explanation.
+      const scene = posterCaptionOverrides[record.slug]?.split(/(?<=[a-z]\.)\s+(?=[A-Z])/u, 1)[0];
+      const description = scene && scene.length <= 200 ? scene : record.mainReasoningProblem;
+      return {
+        path: `assets/${candidate}`,
+        type: extension === "jpg" ? "image/jpeg" : `image/${extension}`,
+        width: 1024, height: 1536,
+        alt: description ? `${record.name} illustration. ${description}` : `Illustrated example of ${record.name}`,
+      };
     }
   }
   return null;
-}
-
-function posterAltTextForRecord(record) {
-  return `${record.name} companion poster in a retro mid-century editorial cartoon style, illustrating ${record.definition.toLowerCase()}`;
 }
 
 function stripTrailingPunctuation(value = "") {
@@ -3569,16 +3609,13 @@ function renderReferenceMeta(record, prompts) {
   </div>`;
 }
 
-function renderPosterIllustration(record, prefix, posterAssets) {
-  const asset = resolvePosterAssetForRecord(record, posterAssets);
-  if (!asset) return "";
-
+function renderPosterIllustration(record, prefix, poster) {
   return `<aside class="detail-section detail-illustration-shell">
     <img
       class="detail-illustration-image"
-      src="${prefix}assets/${escapeHtml(asset)}"
-      alt="${escapeHtml(posterAltTextForRecord(record))}"
-      loading="lazy"
+      src="${prefix}${poster.path}" width="${poster.width}" height="${poster.height}"
+      alt="${escapeHtml(poster.alt)}"
+      decoding="async"
     />
     <div class="detail-illustration-copy">
       <p class="detail-illustration-label">What this image shows</p>
@@ -3943,16 +3980,17 @@ function renderTeachingPathCard(pathDefinition, records, prefix) {
   </article>`;
 }
 
-function homeSeoDescription() {
-  return "Explore logical fallacies with clear definitions, examples, case studies, classroom tools, an interactive map, AI prompts, and source-checked news analysis.";
+function homeSeoDescription(count) {
+  return `Learn to spot ${count} logical fallacies with illustrated examples. Compare similar arguments, investigate news stories and test your reasoning with a quiz.`;
 }
 
 function fallaciesIndexSeoDescription(recordCount) {
-  return `Browse all ${recordCount} logical fallacies by name, category, difficulty, and classroom level, with definitions, examples, related entries, and teaching tools.`;
+  return `Search ${recordCount} logical fallacies by name or filter by category and difficulty. Each entry includes a definition, an example and a way to improve the argument.`;
 }
 
 function categorySeoDescription(category) {
-  return `Explore ${category.count} ${category.name.toLowerCase()} logical fallacies with definitions, examples, related entries, and teaching tools for argument analysis.`;
+  const question = diagnosticPrompts[category.name] || "Where does the reasoning go wrong?";
+  return `${question} Compare ${category.count} ${category.name.toLowerCase()} fallacies with definitions and examples.`;
 }
 
 function promptsSeoDescription() {
@@ -3960,11 +3998,11 @@ function promptsSeoDescription() {
 }
 
 function assessmentIndexSeoDescription(recordCount) {
-  return `Take mixed 10-question logical fallacy assessments built from ${recordCount} fallacies, with clear example claims, answer feedback, and links back to the relevant LogFall entries.`;
+  return `Identify the reasoning error in 10 short arguments drawn from ${recordCount} logical fallacies. Check your answers and review the examples you missed.`;
 }
 
 function dialogueAssessmentIndexSeoDescription() {
-  return "Take a challenging 10-dialogue logical fallacy assessment that distinguishes left vs right and formal vs informal errors, with a printable 40-item PDF and answer commentary.";
+  return "Read 10 illustrated dialogues. Decide which speaker, if either, makes a reasoning error. Download the 40-item classroom PDF with answers and explanations.";
 }
 
 function seoFallacyName(record) {
@@ -4013,11 +4051,11 @@ function safeJsonForScript(value) {
 }
 
 function aboutSeoDescription() {
-  return "Meet Phil Stilwell and learn how LogFall grew from university critical-thinking classes into a teaching-focused logical fallacies reference and classroom resource.";
+  return "Learn how Phil Stilwell and his students built LogFall and how to use its illustrated fallacy examples for classroom discussion and independent practice.";
 }
 
 function theorySeoDescription() {
-  return "Read theory articles on teaching, comparing, rebutting, repairing, and explaining logical fallacies in classrooms, debates, media, and AI workflows.";
+  return "How do you explain a logical fallacy and repair the argument? Explore teaching strategies, examples from debates and ways to compare similar reasoning errors.";
 }
 
 function theoryArticleSeoDescription(article) {
@@ -4025,7 +4063,7 @@ function theoryArticleSeoDescription(article) {
 }
 
 function featuresSeoDescription() {
-  return "Learn to spot logical fallacies in news stories and the debates they spark. Explore illustrated examples, check the evidence and test your reasoning.";
+  return "Examine real news stories and the debates they spark. See the argument in a diagram, weigh the evidence and try a short reasoning test in each case.";
 }
 
 function featureArticleSeoDescription(article) {
@@ -4041,10 +4079,10 @@ function fallacySeoTitle(record) {
 }
 
 function fallacySeoDescription(record) {
-  // Use the actual definition: generic boilerplate obscures what each page teaches.
-  const definition = record.definition.replace(/^Occurs when\s+/i, "").replace(/\s+/g, " ").trim();
-  // Keep the complete definition, including conditions that limit the diagnosis.
-  return `${record.name}: ${definition}`;
+  // A standalone explanation works even for plural names and whole propositions.
+  return record.mainReasoningProblem
+    ? `${record.name} – ${record.mainReasoningProblem}`
+    : `${record.name} ${lowerFirst(record.definition.trim())}`;
 }
 
 function buildTeachingPathsIndexPage(records) {
@@ -4205,6 +4243,7 @@ function buildTeachingPathPage(pathDefinition, records) {
 }
 
 function buildHomePage(records, categories) {
+  const description = homeSeoDescription(records.length);
   const caseStudyCount = records.reduce((sum, record) => sum + record.caseStudies.length, 0);
   const featured = featuredNames
     .map((name) => records.find((record) => record.name === name))
@@ -4327,8 +4366,8 @@ function buildHomePage(records, categories) {
   `;
 
   return pageShell({
-    title: "Logical Fallacies Explained: Definitions, Examples, and Teaching Tools | LogFall",
-    description: homeSeoDescription(),
+    title: "Logical Fallacies Explained with Examples | LogFall",
+    description,
     prefix: "",
     currentSection: "home",
     canonicalPath: "",
@@ -4346,7 +4385,7 @@ function buildHomePage(records, categories) {
         "@type": "WebSite",
         name: "LogFall",
         url: absoluteUrl(""),
-        description: homeSeoDescription(),
+        description,
         publisher: publisherSchema(),
         inLanguage: "en-US",
         potentialAction: {
@@ -4358,7 +4397,7 @@ function buildHomePage(records, categories) {
       learningResourceSchema({
         name: "LogFall",
         path: "",
-        description: homeSeoDescription(),
+        description,
         about: ["logical fallacies", "critical thinking", "argument analysis"],
         teaches: ["logical fallacies", "how to spot reasoning errors", "comparison of similar fallacies"],
         learningResourceType: ["Reference", "Teaching resource"],
@@ -4385,7 +4424,7 @@ function buildAboutPage() {
       </p>
       <div class="about-profile-grid section-block">
         <div class="note-panel about-portrait-panel">
-          <img class="about-portrait" src="../assets/phil-stilwell-profile.png" alt="Phil Stilwell" />
+          <img class="about-portrait" src="../${authorPortrait.path}" width="${authorPortrait.width}" height="${authorPortrait.height}" alt="${authorPortrait.alt}" />
           <p class="muted about-portrait-caption">
             Phil Stilwell is an essentially retired academic consultant, researcher, and university instructor whose work has centered on philosophy,
             epistemology, critical thinking, and macroeconomic theory.
@@ -4543,11 +4582,12 @@ function buildAboutPage() {
   `;
 
   return pageShell({
-    title: "About Phil Stilwell and LogFall | Logical Fallacies Teaching Resource",
+    title: "About LogFall and Phil Stilwell",
     description: aboutSeoDescription(),
     prefix: "../",
     currentSection: "about",
     canonicalPath: "about/",
+    socialImage: authorPortrait,
     keywords: [
       "Phil Stilwell",
       "about LogFall",
@@ -4563,11 +4603,13 @@ function buildAboutPage() {
       {
         "@context": "https://schema.org",
         "@type": "AboutPage",
+        primaryImageOfPage: imageSchema(authorPortrait),
         name: "About LogFall",
         url: absoluteUrl("about/"),
         description: aboutSeoDescription(),
         mainEntity: {
           ...publisherSchema(),
+          image: absoluteUrl(authorPortrait.path),
           sameAs: ["https://credencing.com"],
           alumniOf: "The University of Kansas",
           knowsAbout: [
@@ -4827,7 +4869,7 @@ function buildTheoryIndexPage() {
   `;
 
   return pageShell({
-    title: "Theory Articles on Logical Fallacies, Rebuttals, and Pedagogy | LogFall",
+    title: "How to Teach and Explain Logical Fallacies | LogFall",
     description: theorySeoDescription(),
     prefix: "../",
     currentSection: "theory",
@@ -4882,7 +4924,7 @@ function buildFeaturesIndexPage() {
 
     <header class="case-shelf-title">
       <h1>Fallacy Detective</h1>
-      <img src="../assets/features/phil-detective.webp" width="448" height="448" alt="Phil Stilwell peering through a magnifying glass">
+      <img src="../${detectivePortrait.path}" width="${detectivePortrait.width}" height="${detectivePortrait.height}" alt="${detectivePortrait.alt}">
       <p><strong>Real news stories and the debates they spark.</strong> Open <em>Investigate it</em> to see where each claim came from and weigh the evidence.</p>
     </header>
     <section class="case-shelf" aria-label="Cases, newest first">
@@ -4891,12 +4933,13 @@ function buildFeaturesIndexPage() {
   `;
 
   return pageShell({
-    title: `${featuresSectionLabel}: Evidence-Based News Analysis | LogFall`,
+    title: `Logical Fallacies in the News | ${featuresSectionLabel} | LogFall`,
     description: featuresSeoDescription(),
     caseIndex: true,
     prefix: "../",
     currentSection: "features",
     canonicalPath: "features/",
+    socialImage: detectivePortrait,
     keywords: [
       "logical fallacies in headlines",
       "headline fallacies",
@@ -4913,6 +4956,7 @@ function buildFeaturesIndexPage() {
         "@type": "CollectionPage",
         name: featuresSectionLabel,
         url: absoluteUrl("features/"),
+        primaryImageOfPage: imageSchema(detectivePortrait),
         description: featuresSeoDescription(),
         publisher: publisherSchema(),
         hasPart: orderedFeatures.map((article) => ({
@@ -7378,7 +7422,7 @@ function buildAssessmentIndexPage(records, categories) {
   `;
 
   return pageShell({
-    title: "Check Yourself: 10-Question Logical Fallacy Assessment | LogFall",
+    title: "Logical Fallacy Quiz with 10 Questions | LogFall",
     description: assessmentIndexSeoDescription(records.length),
     prefix: "../",
     currentSection: "check-yourself",
@@ -7501,7 +7545,7 @@ function buildDialogueAssessmentIndexPage() {
   `;
 
   return pageShell({
-    title: "Assessment: challenging dialogue-based logical fallacy test | LogFall",
+    title: "Logical Fallacy Test with Illustrated Dialogues | LogFall",
     description: dialogueAssessmentIndexSeoDescription(),
     prefix: "../",
     currentSection: "assessment",
@@ -7787,10 +7831,8 @@ function buildMapPage(records, categories) {
         url: absoluteUrl("map/"),
         description,
         publisher: publisherSchema(),
-        hasPart: mapData.points.map((point) => ({
-          "@type": "DefinedTerm",
-          name: point.name,
-          url: absoluteUrl(`fallacies/${point.slug}/`),
+        about: mapData.points.map((point) => ({
+          ...definedTermReference(point),
           description: point.definition,
         })),
       },
@@ -7866,14 +7908,14 @@ function buildAllFallaciesPage(records, categories, posterAssets) {
     ${renderFamilyGuide(buildFamilyProfiles(records), "../families/", { collapsed: true })}
 
     <section class="section-block">
-      <div class="fallacy-grid" data-fallacy-grid>
+      <div class="fallacy-grid" id="glossary" data-fallacy-grid>
         ${records.map((record) => renderFallacyCard(record, "../", { showPoster: true, posterAssets })).join("")}
       </div>
     </section>
   `;
 
   return pageShell({
-    title: "All Logical Fallacies: Search Definitions, Examples, and Categories | LogFall",
+    title: `List of ${records.length} Logical Fallacies with Examples | LogFall`,
     description: fallaciesIndexSeoDescription(records.length),
     prefix: "../",
     currentSection: "fallacies",
@@ -7899,9 +7941,10 @@ function buildAllFallaciesPage(records, categories, posterAssets) {
         publisher: publisherSchema(),
         mainEntity: {
           "@type": "DefinedTermSet",
+          "@id": absoluteUrl("fallacies/#glossary"),
           name: "LogFall Fallacies",
           url: absoluteUrl("fallacies/"),
-          numberOfItems: records.length,
+          hasDefinedTerm: records.map(definedTermReference),
         },
       },
       learningResourceSchema({
@@ -8185,7 +8228,7 @@ function buildCategoryPage(category, records, posterAssets) {
   `;
 
   return pageShell({
-    title: `${category.name} Logical Fallacies: Definitions and Examples | LogFall`,
+    title: `${category.name} Fallacies with Definitions and Examples | LogFall`,
     description: categorySeoDescription(category),
     prefix: "../../",
     currentSection: "categories",
@@ -8238,9 +8281,9 @@ function buildCategoryPage(category, records, posterAssets) {
 function buildDetailPage(record, records, categoryProfiles, posterAssets, byteseismicCrossrefs, slugfesterCrossrefs) {
   const related = relatedFallacies(record, records);
   const prompts = record.categories.map((category) => diagnosticPrompts[category]).filter(Boolean);
-  const hasPosterIllustration = Boolean(resolvePosterAssetForRecord(record, posterAssets));
+  const poster = posterForRecord(record, posterAssets);
   const referenceMeta = renderReferenceMeta(record, prompts);
-  const profileReferenceMarkup = hasPosterIllustration
+  const profileReferenceMarkup = poster
     ? `<div class="profile-reference">
           <p class="eyebrow">Reference</p>
           ${referenceMeta}
@@ -8252,11 +8295,11 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
       <a href="../../">Home</a><span>/</span><a href="../">All Fallacies</a><span>/</span><strong>${escapeHtml(record.name)}</strong>
     </div>
 
-    <section class="detail-hero${hasPosterIllustration ? " detail-hero-with-illustration" : ""}">
+    <section class="detail-hero${poster ? " detail-hero-with-illustration" : ""}">
       <div class="detail-main-column">
       <article class="detail-section">
         <p class="eyebrow">Fallacy profile</p>
-        <h1 class="detail-title">${escapeHtml(record.name)}</h1>
+        <h1 class="detail-title" id="term">${escapeHtml(record.name)}</h1>
         <p class="detail-deck">${escapeHtml(record.definition)}</p>
         ${renderPills(record.categories)}
         <div class="detail-grid">
@@ -8275,8 +8318,8 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
       </div>
 
       ${
-        hasPosterIllustration
-          ? renderPosterIllustration(record, "../../", posterAssets)
+        poster
+          ? renderPosterIllustration(record, "../../", poster)
           : `<aside class="detail-section">
         <p class="eyebrow">Reference</p>
         <div class="meta-grid reference-meta-grid">
@@ -8377,6 +8420,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
     currentSection: "fallacies",
     canonicalPath: `fallacies/${record.slug}/`,
     ogType: "article",
+    socialImage: poster || defaultSocialImage,
     extraHeadHtml: cloudflareWebAnalyticsTag,
     keywords: [
       record.name,
@@ -8396,6 +8440,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         "@type": "WebPage",
         name: fallacySeoTitle(record),
         url: absoluteUrl(`fallacies/${record.slug}/`),
+        primaryImageOfPage: poster ? imageSchema(poster) : undefined,
         description: fallacySeoDescription(record),
         isPartOf: {
           "@type": "WebSite",
@@ -8403,12 +8448,10 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
           url: absoluteUrl(""),
         },
         mainEntity: {
-          "@type": "DefinedTerm",
-          name: record.name,
+          ...definedTermReference(record),
           description: record.definition,
-          url: absoluteUrl(`fallacies/${record.slug}/`),
           alternateName: record.aliases.length ? record.aliases : undefined,
-          inDefinedTermSet: absoluteUrl("fallacies/"),
+          inDefinedTermSet: { "@id": absoluteUrl("fallacies/#glossary") },
           termCode: record.slug,
         },
       },
@@ -8654,8 +8697,9 @@ async function writeText(relativePath, contents) {
   await fs.writeFile(fullPath, contents, "utf8");
 }
 
-async function refreshExistingSitemap() {
-  await writeText("sitemap.xml", buildSitemap([...pageModificationDates.keys()].map((path) => ({ path }))));
+async function refreshExistingSitemap(images) {
+  const entries = [...pageModificationDates.keys()].map((path) => ({ path }));
+  await writeText("sitemap.xml", buildSitemap(entries, images));
 }
 
 async function main() {
@@ -8674,9 +8718,14 @@ async function main() {
       }
     }
   }
+  // Partial builds also need the full image inventory when rewriting the sitemap.
+  const payload = JSON.parse(await fs.readFile(dataPath, "utf8"));
+  comicIllustrations = JSON.parse(await fs.readFile(comicIllustrationsPath, "utf8"));
+  const posterAssets = new Set(await fs.readdir(path.join(distRoot, "assets")));
+  const sitemapImages = sitemapImagesForPages(payload.records, posterAssets);
   if (args.includes("--about-only")) {
     await writeText("about/index.html", buildAboutPage());
-    await refreshExistingSitemap();
+    await refreshExistingSitemap(sitemapImages);
     console.log("Built About page.");
     return;
   }
@@ -8687,13 +8736,12 @@ async function main() {
     }
     await fs.copyFile(path.join(siteRoot, "styles.css"), path.join(distRoot, "styles.css"));
     await fs.copyFile(path.join(siteRoot, "app.js"), path.join(distRoot, "app.js"));
-    await refreshExistingSitemap();
+    await refreshExistingSitemap(sitemapImages);
     console.log(`Built Fallacy Detective index and ${featureArticleDefinitions.length} case(s).`);
     return;
   }
   await ensureCleanDist();
 
-  const payload = JSON.parse(await fs.readFile(dataPath, "utf8"));
   const byteseismicCrossrefsPayload = JSON.parse(
     await fs.readFile(byteseismicCrossrefsPath, "utf8").catch(() => "[]"),
   );
@@ -8704,7 +8752,6 @@ async function main() {
     await fs.readFile(posterCaptionsPath, "utf8").catch(() => '{"captions": {}}'),
   );
   posterCaptionOverrides = posterCaptionsPayload.captions || {};
-  comicIllustrations = JSON.parse(await fs.readFile(comicIllustrationsPath, "utf8"));
   const records = payload.records.map((record) => ({
     ...record,
     categories: normalizeRecordCategories(record),
@@ -8717,10 +8764,6 @@ async function main() {
     description: categoryDescriptions[category.name] || "A reasoning category in the LogFall taxonomy.",
   }));
   const familyProfiles = buildFamilyProfiles(records);
-  const posterAssets = new Set(
-    (await fs.readdir(path.join(distRoot, "assets")).catch(() => []))
-      .filter((name) => /^fallacy-.*-poster\.(webp|png|jpe?g)$/i.test(name)),
-  );
 
   if (args.includes("--fallacies-only")) {
     for (const record of records) {
@@ -8729,7 +8772,7 @@ async function main() {
     }
     await fs.copyFile(path.join(siteRoot, "styles.css"), path.join(distRoot, "styles.css"));
     await fs.copyFile(path.join(siteRoot, "app.js"), path.join(distRoot, "app.js"));
-    await refreshExistingSitemap();
+    await refreshExistingSitemap(sitemapImages);
     console.log(`Built ${records.length} fallacy detail pages and shared styles/scripts.`);
     return;
   }
@@ -8810,7 +8853,7 @@ async function main() {
     );
   }
 
-  await writeText("sitemap.xml", buildSitemap(sitemapEntries));
+  await writeText("sitemap.xml", buildSitemap(sitemapEntries, sitemapImages));
   if (!args.includes("--site-only")) await buildWorkbook(records, categories, categoryProfiles);
 
   console.log(

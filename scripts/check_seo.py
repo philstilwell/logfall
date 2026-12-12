@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://logfall.com/"
-NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+      "image": "http://www.google.com/schemas/sitemap-image/1.1"}
 
 
 class Page(HTMLParser):
@@ -94,6 +95,9 @@ def main():
     urls = [entry.findtext("s:loc", namespaces=NS) for entry in entries]
     check(len(urls) == len(set(urls)), "Duplicate sitemap URL")
     pages = {}
+    image_urls = set()
+    terms = {}
+    comics = json.loads((ROOT / "data/comic_illustrations.json").read_text())
     for entry, url in zip(entries, urls):
         check(url.startswith(BASE) and url.endswith("/"), f"Noncanonical sitemap URL: {url}")
         lastmod = entry.findtext("s:lastmod", namespaces=NS)
@@ -117,7 +121,44 @@ def main():
         image = page.value("og:image")
         check(image.startswith(BASE) and local_path(image).is_file(), f"Missing social image: {url}")
         check(page.value("twitter:image") == image, f"Social images differ: {url}")
+        check(page.value("twitter:title") == page.title and page.value("twitter:description") == page.value("description"),
+              f"Card text differs from page metadata: {url}")
+        check(bool(page.value("og:image:alt")) and page.value("twitter:image:alt") == page.value("og:image:alt"),
+              f"Missing or inconsistent image description: {url}")
+        listed = [node.text or "" for node in entry.findall("image:image/image:loc", NS)]
+        check(len(listed) == len(set(listed)), f"Duplicate sitemap image: {url}")
+        destinations = {urljoin(url, target) for target in page.links}
+        for src in listed:
+            check(src in destinations and src.startswith(BASE + "assets/") and local_path(src).is_file(),
+                  f"Sitemap image missing from page or disk: {url} -> {src}")
+        image_urls.update(listed)
+        primary = next((s["primaryImageOfPage"] for s in page.schemas if "primaryImageOfPage" in s), {})
+        if primary:
+            check(primary.get("url") == image and image in listed, f"Primary image mismatch: {url}")
+            check(str(primary.get("width")) == page.value("og:image:width")
+                  and str(primary.get("height")) == page.value("og:image:height")
+                  and primary.get("encodingFormat") == page.value("og:image:type"), f"Image metadata mismatch: {url}")
+            check(any(urljoin(url, img.get("src", "")) == image and img.get("width") == page.value("og:image:width")
+                      and img.get("height") == page.value("og:image:height") for img in page.images),
+                  f"Primary image missing or incorrectly sized: {url}")
+        if url.startswith(BASE + "fallacies/") and url != BASE + "fallacies/":
+            term = next((s.get("mainEntity", {}) for s in page.schemas if s.get("@type") == "WebPage"), {})
+            check(term.get("@type") == "DefinedTerm" and term.get("@id") == url + "#term"
+                  and term.get("inDefinedTermSet") == {"@id": BASE + "fallacies/#glossary"}
+                  and "term" in page.ids and page.h1 == [term.get("name")], f"Invalid glossary term: {url}")
+            terms[url] = term.get("@id")
+            if any(img.get("class") == "detail-illustration-image" for img in page.images):
+                check(bool(primary), f"Missing fallacy poster metadata: {url}")
+            comic = comics.get(term.get("termCode"))
+            if comic:
+                check(BASE + comic["full"] in listed, f"Missing comic in sitemap: {url}")
 
+    glossary = pages[BASE + "fallacies/"]
+    collection = next((s.get("mainEntity", {}) for s in glossary.schemas if s.get("@type") == "CollectionPage"), {})
+    references = collection.get("hasDefinedTerm", [])
+    check("glossary" in glossary.ids and collection.get("@id") == BASE + "fallacies/#glossary"
+          and len(references) == len(terms) and {r["url"]: r["@id"] for r in references} == terms,
+          "The glossary must link to each published definition exactly once")
     for field, values in [("title", [p.title for p in pages.values()]),
                           ("description", [p.value("description") for p in pages.values()])]:
         for value, count in Counter(values).items():
@@ -150,6 +191,7 @@ def main():
         if feature.get("image"):
             image = feature["image"]
             image_url = BASE + image["path"]
+            check(image_url in image_urls, f"Missing case poster in sitemap: {url}")
             check(article.get("image") == [image_url], f"Article image mismatch: {url}")
             share_image = feature.get("shareImage", image)
             check(page.value("og:image") == BASE + share_image["path"], f"Preview image mismatch: {url}")
@@ -166,6 +208,7 @@ def main():
     check("noindex" in Page(ROOT / "404.html").value("robots"), "404 must not be indexed")
     check(f"Sitemap: {BASE}sitemap.xml" in (ROOT / "robots.txt").read_text(), "robots.txt missing sitemap")
     print(json.dumps({"pages_checked": len(pages), "features_checked": len(features),
+                      "terms_checked": len(terms), "sitemap_images": len(image_urls),
                       "errors": sorted(set(errors))}, indent=2))
     return 1 if errors else 0
 

@@ -80,7 +80,9 @@ python3 scripts/headline_scout.py --days 7 --limit 18 --out reports/headline-sco
 - Every feature needs `layout: "three-tier"` and `image` metadata for its 1024 × 1536 portrait, including descriptive alt text. Optional `shareImage` metadata can retain a separate approved landscape social preview. The main article and structured data use the portrait.
 - Use the shared author profile and canonical URL. Only include known publication/revision dates; never substitute build time for an editorial date.
 - Keep `site/`, `scripts/`, and `tests/` excluded from the GitHub Pages deployment in `_config.yml`. In particular, raw article fragments must not become duplicate public article pages; their generated `/features/<slug>/` pages remain the canonical destinations.
-- The sitemap preserves dates for unchanged HTML. Changed/new pages receive their actual build date in America/New_York. Partial builds refresh the sitemap; full/site-only builds also remove obsolete entries. Do not manually stamp every URL with the current date.
+- The generator versions the shared, map and Fallacy Detective stylesheets using their contents. Edit the source CSS and rebuild. A partial build switches to a full site build when a shared stylesheet has changed.
+- The sitemap preserves dates for unchanged pages and changes to stylesheet versions alone. Other changed or new pages receive the build date in America/New_York. Partial builds keep the image inventory. Full site builds also remove obsolete entries.
+- Keep reference posters at 1024 × 1536. The site uses each entry’s poster for search and sharing previews and includes the poster and original comic in the sitemap. Verify dimensions, links and descriptions when replacing artwork.
 - Run `python3 scripts/check_seo.py` and `node --test tests/*.test.mjs`. The site check validates all sitemap destinations, unique titles/descriptions, main headings, canonical/social URLs, local links and anchors, structured data, feature images/dates, and two initially closed readings under the visible verdict.
 
 Use these checks after broad generator changes:
