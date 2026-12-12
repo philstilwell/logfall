@@ -30,6 +30,7 @@
 .case-brand a { gap: 9px; min-height: 44px; font: bold 1.6rem/1 var(--display); letter-spacing: -.04em; }
 .case-brand a + a { font: 600 1.08rem/1 var(--label); letter-spacing: .01em; color: #ffdc79; }
 .case-brand a + a::before { content: ""; width: 1px; height: 22px; margin-right: 5px; background: #657075; }
+.case-detective { width: 54px; height: auto; }
 .case-bar .feature-jump-links {
   position: static; z-index: auto; box-shadow: none; margin: 0; padding: 0; background: transparent;
   border-radius: 0; counter-reset: tier; gap: 10px;
@@ -214,7 +215,8 @@ body:has(.case-zoom[open]) { overflow: hidden; }
   .case-bar .feature-jump-links a { min-height: 44px; padding: 0 6px; font-size: 1rem; }
   .case-brand { min-height: 48px; }
   .case-brand a { font-size: 1.35rem; }
-  .case-brand img { width: 25px; height: 25px; }
+  .case-brand a:first-child img { width: 25px; height: 25px; }
+  .case-detective { width: 42px; }
   .case-brand a + a { font-size: 1rem; }
   .case-spread { display: flex; flex-direction: column; }
   .case-poster { position: relative; top: auto; order: -1; width: 100%; }
@@ -233,18 +235,23 @@ body:has(.case-zoom[open]) { overflow: hidden; }
   .case-edition .feature-case-navigation-compact { font-size: .94rem; }
 }
 @media (max-width: 480px) {
-  .case-brand { gap: 10px; }
+  .case-brand { gap: 8px; }
+  .case-brand a { gap: 6px; }
   .case-brand a + a::before { margin-right: 0; }
   .case-bar .feature-jump-links { justify-content: space-between; }
   .case-bar .feature-jump-links a { padding: 0 3px; font-size: .95rem; gap: 4px; }
   .case-edition .feature-case-navigation-compact { gap: 6px; }
   .case-edition .feature-case-navigation-compact .feature-case-position { gap: 7px; }
 }
-@media (max-width: 360px) {
-  .case-bar .feature-jump-links a::before { display: none; }
+@media (max-width: 380px) {
+  .case-brand a:first-child { font-size: 1.15rem; }
   .case-brand a + a { font-size: .94rem; }
+  .case-detective { width: 36px; }
   .case-explore summary { justify-content: center; width: 44px; }
   .case-explore summary span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+}
+@media (max-width: 360px) {
+  .case-brand a + a::before, .case-bar .feature-jump-links a::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {

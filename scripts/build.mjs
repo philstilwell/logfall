@@ -3169,7 +3169,7 @@ ${normalizedModifiedTime ? `    <meta property="og:updated_time" content="${esca
         <div class="case-bar-inner">
           <div class="case-brand">
             <a href="${homeHref}"><img width="30" height="30" src="${prefix}assets/logo.jpg" alt="">LogFall</a>
-            <a href="../">Fallacy Detective</a>
+            <a href="../">Fallacy Detective<img class="case-detective" src="${prefix}assets/features/phil-detective.webp" width="54" height="54" alt=""></a>
           </div>
           ${caseMenu}
           <details class="case-explore">
