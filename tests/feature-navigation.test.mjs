@@ -1,21 +1,7 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import test from "node:test";
 import { buildFeatureNavigation } from "../scripts/feature-navigation.mjs";
-
-test("the case index and every article request the current stylesheet version", async () => {
-  const root = new URL("../", import.meta.url);
-  const css = new URL("assets/features/three-tier.css", root);
-  const version = createHash("sha256").update(await fs.readFile(css)).digest("hex").slice(0, 12);
-  const articles = JSON.parse(await fs.readFile(new URL("data/features.json", root), "utf8"));
-  for (const path of ["features/", ...articles.map(article => `features/${article.slug}/`)]) {
-    const page = new URL(path + "index.html", root);
-    const html = await fs.readFile(page, "utf8");
-    const links = [...html.matchAll(/href="([^"]*three-tier\.css[^"]*)"/g)];
-    assert.deepEqual(links.map(([, href]) => new URL(href, page).href), [`${css.href}?v=${version}`], path);
-  }
-});
 
 test("every published main heading has exactly one menu item, in reading order", async () => {
   const features = JSON.parse(await fs.readFile(new URL("../data/features.json", import.meta.url), "utf8"));

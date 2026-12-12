@@ -16,11 +16,15 @@ const posterCaptionsPath = path.join(projectRoot, "data", "poster_captions.json"
 const comicIllustrationsPath = path.join(projectRoot, "data", "comic_illustrations.json");
 const siteRoot = path.join(projectRoot, "site");
 const distRoot = projectRoot;
-// Changes to the poster headings must not reuse an older cached layout.
-const caseStylesPath = "assets/features/three-tier.css";
-const caseStylesVersion = createHash("sha256")
-  .update(await fs.readFile(path.join(distRoot, caseStylesPath)))
-  .digest("hex").slice(0, 12);
+// Hash the source bytes before the build copies them to the published paths.
+async function stylesheetHref(publicPath, sourcePath = publicPath) {
+  const bytes = await fs.readFile(path.join(projectRoot, sourcePath));
+  const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+  return `${publicPath}?v=${version}`;
+}
+const siteStyles = await stylesheetHref("styles.css", "site/styles.css");
+const mapStyles = await stylesheetHref("map/logfall-map.css", "site/logfall-map.css");
+const caseStyles = await stylesheetHref("assets/features/three-tier.css");
 const dataOutDir = path.join(distRoot, "data");
 const workbookOutPath = path.join(distRoot, "logfall-root-edition.xlsx");
 const siteUrl = "https://logfall.com/";
@@ -3164,9 +3168,9 @@ ${normalizedModifiedTime ? `    <meta property="og:updated_time" content="${esca
     <meta name="twitter:image:alt" content="${escapeHtml(socialImage.alt)}" />
     ${structuredDataHead}
     ${extraHeadHtml}
-    <link rel="stylesheet" href="${prefix}styles.css" />
+    <link rel="stylesheet" href="${prefix}${siteStyles}" />
     <script defer src="${prefix}app.js"></script>${caseMenu || caseIndex ? `
-    <link rel="stylesheet" href="${prefix}${caseStylesPath}?v=${caseStylesVersion}" />` : ""}${caseMenu ? `
+    <link rel="stylesheet" href="${prefix}${caseStyles}" />` : ""}${caseMenu ? `
     <script defer src="${prefix}assets/features/three-tier.js"></script>` : ""}
   </head>
   <body${caseMenu ? ' class="case-edition"' : ""}>
@@ -7765,9 +7769,8 @@ function buildMapPage(records, categories) {
       "fallacy comparison tool",
       "critical thinking map",
     ],
-    socialImageAlt: "Interactive LogFall map",
     extraHeadHtml: `
-    <link rel="stylesheet" href="../map/logfall-map.css" />
+    <link rel="stylesheet" href="../${mapStyles}" />
     <script type="application/json" id="logfall-map-data">${safeJsonForScript(mapData)}</script>
     <script defer src="../map/logfall-map.js"></script>
     ${cloudflareWebAnalyticsTag}
@@ -8432,20 +8435,20 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
 function build404Page() {
   const content = `
     <section class="detail-section">
-      <p class="eyebrow">Not found</p>
-      <h1 class="detail-title">This page doesn't exist yet.</h1>
+      <p class="eyebrow">404</p>
+      <h1 class="detail-title">Page not found</h1>
       <p class="detail-deck">Try the full index or browse by category to find the fallacy you were looking for.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="./">Home</a>
-        <a class="button button-secondary" href="./fallacies/">All Fallacies</a>
+        <a class="button button-primary" href="/">Home</a>
+        <a class="button button-secondary" href="/fallacies/">All Fallacies</a>
       </div>
     </section>
   `;
 
   return pageShell({
-    title: "404 | LogFall",
-    description: "Fallback page for the LogFall static site.",
-    prefix: "",
+    title: "Page Not Found | LogFall",
+    description: "Find a logical fallacy by name or browse the LogFall reference by category.",
+    prefix: "/",
     currentSection: "",
     canonicalPath: "404.html",
     robots: "noindex,follow",
@@ -8659,6 +8662,17 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length > 1 || args.some((arg) => !["--features-only", "--fallacies-only", "--about-only", "--site-only"].includes(arg))) {
     throw new Error("Supported options: --features-only, --fallacies-only, --about-only or --site-only");
+  }
+  // A partial rebuild must not leave other pages pointing to a stale stylesheet.
+  if (args.length && !args.includes("--site-only")) {
+    for (const [page, css] of [["index.html", siteStyles], ["map/index.html", mapStyles], ["features/index.html", caseStyles]]) {
+      const html = await fs.readFile(path.join(distRoot, page), "utf8").catch(() => "");
+      if (!html.includes(css)) {
+        console.log("Shared styles changed. Refreshing all site pages.");
+        args[0] = "--site-only";
+        break;
+      }
+    }
   }
   if (args.includes("--about-only")) {
     await writeText("about/index.html", buildAboutPage());

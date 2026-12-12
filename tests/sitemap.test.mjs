@@ -2,6 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readSitemapDates, recordPageChange } from "../scripts/sitemap.mjs";
 
+test("stylesheet version changes alone preserve the crawl date", () => {
+  const dates = new Map([["map/", "2026-11-10"]]);
+  const before = '<link rel="stylesheet" href="../map/logfall-map.css" />';
+  const after = before.replace(".css", ".css?v=123456789abc");
+  recordPageChange(dates, "map/index.html", before, after, "2026-12-12");
+  assert.equal(dates.get("map/"), "2026-11-10");
+  recordPageChange(dates, "map/index.html", after, after + "<h1>Map</h1>", "2026-12-12");
+  assert.equal(dates.get("map/"), "2026-12-12");
+});
+
 test("a later rebuild preserves unchanged dates and dates only changed or new pages", () => {
   const dates = readSitemapDates(`<urlset>
     <url><loc>https://logfall.com/</loc><lastmod>2026-11-01</lastmod></url>

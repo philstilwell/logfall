@@ -9,9 +9,14 @@ export function readSitemapDates(xml, siteUrl) {
   return dates;
 }
 
+// Changing only a stylesheet cache key is not a new revision of the page.
+function withoutStyleVersions(html) {
+  return html?.replace(/(<link rel="stylesheet" href="[^"]+\.css)\?v=[a-f0-9]{12}(?=")/g, "$1");
+}
+
 export function recordPageChange(dates, relativePath, previous, next, date) {
   if (!/(?:^|\/)index\.html$/.test(relativePath)) return;
   const canonicalPath = relativePath.replace(/index\.html$/, "");
-  if (previous !== next) dates.set(canonicalPath, date);
+  if (withoutStyleVersions(previous) !== withoutStyleVersions(next)) dates.set(canonicalPath, date);
   else if (!dates.has(canonicalPath)) dates.set(canonicalPath, "");
 }
