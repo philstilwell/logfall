@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +16,11 @@ const posterCaptionsPath = path.join(projectRoot, "data", "poster_captions.json"
 const comicIllustrationsPath = path.join(projectRoot, "data", "comic_illustrations.json");
 const siteRoot = path.join(projectRoot, "site");
 const distRoot = projectRoot;
+// Changes to the poster headings must not reuse an older cached layout.
+const caseStylesPath = "assets/features/three-tier.css";
+const caseStylesVersion = createHash("sha256")
+  .update(await fs.readFile(path.join(distRoot, caseStylesPath)))
+  .digest("hex").slice(0, 12);
 const dataOutDir = path.join(distRoot, "data");
 const workbookOutPath = path.join(distRoot, "logfall-root-edition.xlsx");
 const siteUrl = "https://logfall.com/";
@@ -3160,7 +3166,7 @@ ${normalizedModifiedTime ? `    <meta property="og:updated_time" content="${esca
     ${extraHeadHtml}
     <link rel="stylesheet" href="${prefix}styles.css" />
     <script defer src="${prefix}app.js"></script>${caseMenu || caseIndex ? `
-    <link rel="stylesheet" href="${prefix}assets/features/three-tier.css" />` : ""}${caseMenu ? `
+    <link rel="stylesheet" href="${prefix}${caseStylesPath}?v=${caseStylesVersion}" />` : ""}${caseMenu ? `
     <script defer src="${prefix}assets/features/three-tier.js"></script>` : ""}
   </head>
   <body${caseMenu ? ' class="case-edition"' : ""}>
