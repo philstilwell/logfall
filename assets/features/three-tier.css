@@ -259,15 +259,15 @@ body:has(.case-zoom[open]) { overflow: hidden; }
 body:has(.case-shelf) { background: #f2e6d0; }
 .case-shelf-title, .case-shelf { max-width: 1160px; margin-inline: auto; color: #101f27; }
 .case-shelf-title {
-  --portrait: clamp(112px, 12vw, 146px);
+  --portrait: clamp(84px, 9vw, 110px);
   display: grid; grid-template-columns: minmax(0, max-content) minmax(var(--portrait), 1fr);
   column-gap: 24px; padding: 14px 0 24px;
 }
-.case-shelf-title img { grid-area: 1 / 2 / 3; place-self: center; width: var(--portrait); height: auto; }
+.case-shelf-title img { grid-area: 1 / 2 / 3; place-self: center end; width: var(--portrait); height: auto; }
 .case-shelf-title h1 { margin: 0; font: bold clamp(2.65rem, 6vw, 4.7rem)/1 Georgia, serif; letter-spacing: -.055em; }
 .case-shelf-title p { max-width: 66ch; margin: 12px 0 0; font-size: 1.13rem; line-height: 1.45; }
 @media (max-width: 680px) {
-  .case-shelf-title { --portrait: min(21vw, 92px); grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; }
+  .case-shelf-title { --portrait: min(16vw, 68px); grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; }
   .case-shelf-title img { grid-row: 1; }
   .case-shelf-title h1 { font-size: clamp(1.85rem, 8.3vw, 2.65rem); }
   .case-shelf-title p { grid-column: 1 / -1; }
