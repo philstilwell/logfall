@@ -4015,7 +4015,7 @@ function theoryArticleSeoDescription(article) {
 }
 
 function featuresSeoDescription() {
-  return "Spot logical fallacies in real news and public claims. Start with a visual explanation, follow the reasoning, then check the original sources and try a short exercise.";
+  return "Learn to spot logical fallacies with real cases from the news. See who made each claim, read the original reporting and test the reasoning against the evidence.";
 }
 
 function featureArticleSeoDescription(article) {
@@ -4873,7 +4873,7 @@ function buildFeaturesIndexPage() {
     <header class="case-shelf-title">
       <h1>Fallacy Detective</h1>
       <img src="../assets/features/phil-detective.webp" width="448" height="448" alt="Phil Stilwell peering through a magnifying glass">
-      <p>Start with the graphic. Open the explanation to see how the argument works, or check the sources and try a question yourself.</p>
+      <p><strong>Every case starts with a real news story.</strong> Open <em>Investigate it</em> in any case to see who said what, read the original reporting and weigh the evidence.</p>
     </header>
     <section class="case-shelf" aria-label="Cases, newest first">
       ${orderedFeatures.map((article) => renderFeatureArticleCard(article, "../")).join("")}
