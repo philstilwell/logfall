@@ -259,18 +259,38 @@ body:has(.case-zoom[open]) { overflow: hidden; }
 body:has(.case-shelf) { background: #f2e6d0; }
 .case-shelf-title, .case-shelf { max-width: 1160px; margin-inline: auto; color: #101f27; }
 .case-shelf-title {
-  --portrait: clamp(84px, 9vw, 110px);
-  display: grid; grid-template-columns: minmax(0, max-content) minmax(var(--portrait), 1fr);
+  --portrait-slot: clamp(84px, 9vw, 110px);
+  /* Reach up through the breadcrumb space, leaving 8px under the masthead. */
+  --rise: calc(28px + 1.472rem + 18px + 14px - 8px);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 200px;
   column-gap: 24px; padding: 14px 0 24px;
 }
-.case-shelf-title img { grid-area: 1 / 2 / 3; place-self: center end; width: var(--portrait); height: auto; }
+.case-shelf-title img {
+  position: absolute; grid-area: 1 / 2 / 3; right: 0; top: calc(-1 * var(--rise));
+  /* Keep the lower edge at the bottom of the original centered portrait. */
+  height: calc(var(--rise) + 50% + var(--portrait-slot) / 2); width: auto; max-width: none;
+}
+.case-shelf-title h1, .case-shelf-title p { grid-column: 1; }
 .case-shelf-title h1 { margin: 0; font: bold clamp(2.65rem, 6vw, 4.7rem)/1 Georgia, serif; letter-spacing: -.055em; }
 .case-shelf-title p { max-width: 66ch; margin: 12px 0 0; font-size: 1.13rem; line-height: 1.45; }
+@media (min-width: 681px) and (max-width: 900px) {
+  /* Give the portrait room beside the introduction without adding another line. */
+  .case-shelf-title { grid-template-columns: minmax(0, 1fr) 182px; column-gap: 14px; }
+  .case-shelf-title p { font-size: 1rem; line-height: 1.64; letter-spacing: -.015em; }
+}
 @media (max-width: 680px) {
-  .case-shelf-title { --portrait: min(16vw, 68px); grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; }
-  .case-shelf-title img { grid-row: 1; }
-  .case-shelf-title h1 { font-size: clamp(1.85rem, 8.3vw, 2.65rem); }
+  .case-shelf-title {
+    --portrait-slot: min(16vw, 68px);
+    grid-template-columns: 1fr calc(var(--portrait-slot) + var(--rise));
+    grid-template-rows: minmax(var(--portrait-slot), auto) auto;
+    column-gap: 10px; align-items: center;
+  }
+  .case-shelf-title img { grid-row: 1 / 2; }
+  .case-shelf-title h1 { font-size: min(7.6vw, 2.65rem); }
   .case-shelf-title p { grid-column: 1 / -1; }
+}
+@media (max-width: 350px) {
+  .breadcrumbs:has(+ .case-shelf-title) { font-size: .8rem; line-height: 1.472rem; gap: 4px; }
 }
 .case-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px clamp(22px, 3.4vw, 44px); margin-bottom: 38px; }
 .case-cover { border-left: 2px solid #000; border-bottom: 2px solid #000; padding: 0 0 16px 12px; }
