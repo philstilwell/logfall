@@ -207,5 +207,23 @@
       "height": 1536,
       "alt": "Isaac Hayes III attributed a nationwide ground stop to a new FAA artificial intelligence tool. A timeline connects the November 10 SMART expansion to the November 13 disruption. A second arrow shows evidence pointing to the network. Timing alone cannot identify the cause. That is the post hoc error."
     }
+  },
+  {
+    "slug": "waiting-list-deaths-five-times-the-rate-five-times-the-risk",
+    "title": "Five times the rate. Five times the risk?",
+    "date": "2026-12-11",
+    "updated": "2026-12-11",
+    "kind": "Anonymized Facebook exchange",
+    "sourceNote": "Anonymized reconstruction",
+    "description": "A waiting-list chart compares deaths per 100,000 residents. Can it tell you the risk of dying while you wait for knee surgery? Try the two-town test.",
+    "intro": "A Facebook chart counts deaths per 100,000 residents. You’re waiting for knee surgery. What does it tell you about your odds?",
+    "image": {
+      "path": "assets/features/waiting-list-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Hypothetical reading of a Facebook chart. A patient waiting for knee surgery in England is nearly five times as likely to die before surgery as one in the U.S. The chart counts deaths per resident. The question concerns people waiting for one operation. Imagine two towns of 100,000 residents over one year. In Town A, 50 of 5,000 waiting patients die. In Town B, 10 of 1,000 die. Five times as many deaths per resident, yet 1% of waiting patients in each town. Per 100,000 of whom?"
+    },
+    "layout": "three-tier"
   }
 ]

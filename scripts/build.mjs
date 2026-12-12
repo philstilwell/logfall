@@ -4015,7 +4015,7 @@ function theoryArticleSeoDescription(article) {
 }
 
 function featuresSeoDescription() {
-  return "Learn to spot logical fallacies with real cases from the news. See who made each claim, read the original reporting and test the reasoning against the evidence.";
+  return "Learn to spot logical fallacies in news stories and the debates they spark. Explore illustrated examples, check the evidence and test your reasoning.";
 }
 
 function featureArticleSeoDescription(article) {
@@ -4873,7 +4873,7 @@ function buildFeaturesIndexPage() {
     <header class="case-shelf-title">
       <h1>Fallacy Detective</h1>
       <img src="../assets/features/phil-detective.webp" width="448" height="448" alt="Phil Stilwell peering through a magnifying glass">
-      <p><strong>Every case starts with a real news story.</strong> Open <em>Investigate it</em> in any case to see who said what, read the original reporting and weigh the evidence.</p>
+      <p><strong>Real news stories and the debates they spark.</strong> Open <em>Investigate it</em> to see where each claim came from and weigh the evidence.</p>
     </header>
     <section class="case-shelf" aria-label="Cases, newest first">
       ${orderedFeatures.map((article) => renderFeatureArticleCard(article, "../")).join("")}
@@ -7175,7 +7175,7 @@ function buildFeatureArticlePage(article) {
         ${buildFeatureCaseNavigation(article, true)}
         <h1>${escapeHtml(article.title).replace(/^(.+?[.!?]”?) (.+)$/, "$1 <em>$2</em>")}</h1>
         <p class="case-intro">${escapeHtml(article.intro)}</p>
-        <p class="case-byline">By <a rel="author" href="../../about/">Phil Stilwell</a> · <time datetime="${article.date}">${displayDate(article.date)}</time>${article.updated !== article.date ? ` · Updated <time datetime="${article.updated}">${displayDate(article.updated)}</time>` : ""}</p>
+        <p class="case-byline">By <a rel="author" href="../../about/">Phil Stilwell</a>${article.sourceNote ? ` · ${escapeHtml(article.sourceNote)}` : ""} · <time datetime="${article.date}">${displayDate(article.date)}</time>${article.updated !== article.date ? ` · Updated <time datetime="${article.updated}">${displayDate(article.updated)}</time>` : ""}</p>
       </header>
       ${article.contentHtml}
     </article>
