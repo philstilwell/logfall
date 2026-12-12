@@ -13,6 +13,8 @@ node scripts/build.mjs
 4. Spot-check generated HTML with `rg` or a browser.
 5. Commit and push to `main`.
 
+GitHub Pages serves logfall.com. The Cloudflare `logfall` Worker publishes a second copy of the same generated files. Keep `wrangler.jsonc` at the root so Cloudflare skips automatic Jekyll detection. When adding a new top-level public file or directory, include it in `.assetsignore` with a leading `!`. New articles under `features/` are covered automatically.
+
 ## Common Tasks
 
 ### Add or Revise a Fallacy
