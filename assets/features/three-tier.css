@@ -2,6 +2,7 @@
 .case-edition {
   --night: #101f27;
   --teal: #006763;
+  --claim-red: #a2271b;
   --sun: #ffce43;
   --muted: #506069;
   --rule: #c7c6bb;
@@ -151,10 +152,23 @@ body:has(.case-zoom[open]) { overflow: hidden; }
 .case-copy :is(p,blockquote) { margin: 0 0 .8em; text-wrap: pretty; }
 .case-copy :last-child { margin-bottom: 0; }
 .case-copy h4 { font: bold 1.38rem/1.15 var(--display); letter-spacing: -.025em; margin: 1em 0 .35em; }
-.case-copy > h4:first-child, .case-repair h4 { margin-top: 0; }
+.case-copy > h4:first-of-type, .case-repair h4 { margin-top: 0; }
 .case-copy a { color: var(--teal); text-underline-offset: 3px; text-decoration: underline; text-decoration-thickness: 1px; font-weight: 600; }
 .case-copy blockquote { border-left: 4px solid currentColor; padding-left: 15px; font: bold italic 1.45rem/1.22 var(--display); }
-.case-copy .feature-suspect-claim { color: #a2271b; margin-bottom: 7px; }
+.case-copy .feature-suspect-claim { color: var(--claim-red); margin-bottom: 7px; }
+.case-compare { margin: .85em 0; border-block: 1px solid var(--rule); }
+.case-compare div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 12px; padding: .55em 0; }
+.case-compare div + div { border-top: 1px solid var(--rule); }
+.case-compare dt { color: var(--teal); font: 600 1.12rem/1.45 var(--label); }
+.case-compare dd { margin: 0; }
+.case-copy .case-finding { border-left: 4px solid var(--teal); padding: 0 0 0 14px; margin-top: 1em; }
+.case-finding > strong:first-child {
+  display: block; margin-bottom: 4px; color: var(--teal); font: 600 1rem/1.2 var(--label);
+  text-transform: uppercase; letter-spacing: .075em;
+}
+@media (max-width: 480px) {
+  .case-compare div { grid-template-columns: 1fr; gap: 2px; }
+}
 .case-repair { background: #f9ebbb; border-left: 5px solid #e4af19; padding: 14px 16px; }
 .case-repair h4 { font: 600 .94rem/1.2 var(--label); text-transform: uppercase; letter-spacing: .09em; }
 .case-repair p { font: bold 1.28rem/1.3 var(--display); }
@@ -167,7 +181,19 @@ body:has(.case-zoom[open]) { overflow: hidden; }
 .case-test p { margin-bottom: .6em; }
 .case-test label { display: flex; gap: 10px; align-items: center; min-height: 46px; border-top: 1px solid #b7d1c9; padding: 7px 0; font-size: 1rem; line-height: 1.38; cursor: pointer; }
 .case-test input { accent-color: var(--teal); width: 18px; height: 18px; flex: 0 0 auto; margin: 0; }
-.case-feedback p { display: none; margin: 8px 0 0; background: white; padding: 10px 12px; font-size: 1rem; }
+/* One marked radio drives the selection, status and explanation without scripting. */
+.case-test:has(input:checked) { --result: var(--claim-red); }
+.case-test:has(input[data-correct]:checked) { --result: var(--teal); }
+.case-test label:has(input:checked) { color: var(--result); }
+.case-test input:checked { accent-color: var(--result); }
+.case-test:has(input:checked) .case-feedback {
+  margin-top: 8px; padding: 10px 12px; border-left: 4px solid var(--result); background: white;
+}
+.case-feedback > strong { display: none; color: var(--result); font: 600 1.16rem/1.25 var(--label); }
+.case-feedback > strong span { margin-right: .22em; font: bold 1rem/1 Arial, sans-serif; }
+.case-test:has(input[data-correct]:checked) .case-correct,
+.case-test:has(input:not([data-correct]):checked) .case-incorrect { display: block; }
+.case-feedback p { display: none; margin: 3px 0 0; font-size: 1rem; }
 .case-test:has([value="a"]:checked) [data-answer="a"],
 .case-test:has([value="b"]:checked) [data-answer="b"],
 .case-test:has([value="c"]:checked) [data-answer="c"] { display: block; }

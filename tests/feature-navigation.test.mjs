@@ -62,6 +62,12 @@ test("every case has a visible verdict, two readings, and feedback for every cho
     assert.deepEqual(attrs(/<details class="case-level" id="([^"]+)">/g), ["reasoning","evidence"], article.slug);
     assert.deepEqual(attrs(/<input type="radio" name="record" value="([^"]+)"/g), ["a","b","c"], article.slug);
     assert.deepEqual(attrs(/<p data-answer="([^"]+)">/g), ["a","b","c"], article.slug);
+    assert.equal(attrs(/<input type="radio" name="record" value="([abc])" data-correct>/g).length, 1, article.slug);
+    assert.match(html, /<div class="case-feedback" role="status" aria-atomic="true">/);
+    assert.match(html, /<strong class="case-correct">.* Correct<\/strong>/);
+    assert.match(html, /<strong class="case-incorrect">.* Incorrect<\/strong>/);
+    assert.match(html, /<dl class="case-compare">/);
+    assert.match(html, /<p class="case-finding"><strong>What follows<\/strong>/);
     assert.match(html, /class="feature-suspect-claim"/);
   }
 });
