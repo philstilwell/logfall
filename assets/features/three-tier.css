@@ -7,6 +7,8 @@
   --muted: #506069;
   --rule: #c7c6bb;
   --bar: 60px;
+  --level-size: 2.35rem;
+  --poster-gap: 6px;
   --label: "Roboto Condensed", "Arial Narrow", sans-serif;
   --display: Georgia, "Times New Roman", serif;
   color: var(--night);
@@ -60,7 +62,9 @@
 .case-explore button { border: 0; color: var(--night); background: var(--sun); min-height: 44px; padding-inline: 12px; }
 .case-edition .page-wrap { padding-block: clamp(14px, 2.7vh, 34px) 0; }
 .case-spread {
-  display: grid; grid-template-columns: minmax(0, min(46%, max(385px, (100svh - var(--bar) - 84px) / 1.5))) minmax(0, 1fr);
+  /* Leave room for the number and actions when fitting the 2:3 poster to the screen. */
+  --poster-height: calc(100svh - var(--bar) - 84px - var(--level-size) - var(--poster-gap));
+  display: grid; grid-template-columns: minmax(0, min(46%, max(350px, var(--poster-height) / 1.5))) minmax(0, 1fr);
   grid-template-rows: auto auto 1fr; column-gap: clamp(30px, 4vw, 65px);
   max-width: min(100%, max(1000px, 122svh)); margin: 0 auto;
 }
@@ -71,7 +75,10 @@
   position: sticky; top: calc(var(--bar) + 14px); grid-row: 1 / 4; grid-column: 1;
   align-self: start; margin: 0; min-width: 0; scroll-margin-top: calc(var(--bar) + 12px);
 }
-.case-poster h3 {
+.case-poster .section-title {
+  display: flex; margin: 0 0 var(--poster-gap); padding: 0; background: transparent;
+}
+.case-poster .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .poster-sheet { position: relative; }
@@ -147,7 +154,7 @@ body:has(.case-zoom[open]) { overflow: hidden; }
   display: block; font: 500 1rem/1.33 "Avenir Next", "Segoe UI", Arial, sans-serif;
   color: var(--muted); letter-spacing: 0; margin-top: 4px;
 }
-.level-number { color: var(--teal); font: 600 2.35rem/1 var(--label); letter-spacing: -.04em; }
+.level-number { color: var(--teal); font: 600 var(--level-size)/1 var(--label); letter-spacing: -.04em; }
 .case-level + .case-level .level-number { color: #b13320; }
 .case-copy { font-size: 1.08rem; line-height: 1.53; padding-block: 8px 20px; overflow-wrap: anywhere; }
 .case-copy :is(p,blockquote) { margin: 0 0 .8em; text-wrap: pretty; }
@@ -207,7 +214,7 @@ body:has(.case-zoom[open]) { overflow: hidden; }
   .case-poster { position: static; }
 }
 @media (max-width: 850px) {
-  .case-edition { --bar: 96px; }
+  .case-edition { --bar: 96px; --level-size: 1.95rem; }
   .case-edition .page-wrap { width: min(95%, 600px); padding-top: 10px; }
   .case-bar-inner { display: grid; grid-template-columns: 1fr auto; gap: 0; }
   .case-explore { grid-area: 1 / 2; }
@@ -227,7 +234,6 @@ body:has(.case-zoom[open]) { overflow: hidden; }
   .case-level summary { padding-block: 14px; }
   .case-level summary .section-title { gap: 12px; }
   .case-level summary small { font-size: .9rem; }
-  .level-number { font-size: 1.95rem; }
   .case-copy { font-size: 1.03rem; }
   .case-zoom { width: 100vw; max-height: 100dvh; }
   .case-zoom .poster-sheet { min-width: 680px; }
