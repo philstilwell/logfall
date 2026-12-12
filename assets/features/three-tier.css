@@ -149,7 +149,7 @@ body:has(.case-zoom[open]) { overflow: hidden; }
 }
 .level-number { color: var(--teal); font: 600 2.35rem/1 var(--label); letter-spacing: -.04em; }
 .case-level + .case-level .level-number { color: #b13320; }
-.case-copy { font-size: 1.08rem; line-height: 1.53; padding-bottom: 20px; overflow-wrap: anywhere; }
+.case-copy { font-size: 1.08rem; line-height: 1.53; padding-block: 8px 20px; overflow-wrap: anywhere; }
 .case-copy :is(p,blockquote) { margin: 0 0 .8em; text-wrap: pretty; }
 .case-copy :last-child { margin-bottom: 0; }
 .case-copy h4 { font: bold 1.38rem/1.15 var(--display); letter-spacing: -.025em; margin: 1em 0 .35em; }
