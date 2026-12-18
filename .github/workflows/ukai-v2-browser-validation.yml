@@ -1,0 +1,38 @@
+name: One-off UK AI V2 browser validation
+on:
+  push:
+    branches: ['validation-case/LF-2026-12-07-UKAI-V2']
+permissions:
+  contents: read
+jobs:
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Check exact generated commit without editing it
+        run: |
+          test "$(git rev-parse HEAD^)" = "5ac0b16774718b036fa09447ce858e19bbde10ef"
+          git diff --name-only HEAD^ HEAD
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 2
+          git worktree add --detach /tmp/logfall-exact "5ac0b16774718b036fa09447ce858e19bbde10ef"
+          test "$(git -C /tmp/logfall-exact rev-parse HEAD)" = "5ac0b16774718b036fa09447ce858e19bbde10ef"
+          sha256sum /tmp/logfall-exact/assets/features/ukai-single-market-portrait.webp
+          test "$(sha256sum /tmp/logfall-exact/assets/features/ukai-single-market-portrait.webp | cut -d' ' -f1)" = "058fbee92aa17853fce0a7ba10826295c7e5a73ab0c75569e4f0390ff88192a2"
+      - name: Run desktop and mobile browser assertions
+        run: |
+          mkdir -p /tmp/logfall-browser-check
+          npm install --prefix /tmp/logfall-browser-check --no-package-lock --ignore-scripts playwright@1.58.2
+          cp scripts/ukai-v2-browser-validation.mjs /tmp/logfall-browser-check/
+          (cd /tmp/logfall-exact && python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/logfall-http.log 2>&1) &
+          export CHROME="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME"
+          node /tmp/logfall-browser-check/ukai-v2-browser-validation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ukai-v2-browser-evidence
+          path: /tmp/logfall-browser-check/evidence/
+          retention-days: 30
