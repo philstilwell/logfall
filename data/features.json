@@ -225,5 +225,22 @@
       "alt": "Hypothetical objection. Two groups face the same daily risk of a fatal crash, so their risk before surgery must be equal. The error is ignoring time. Imagine one patient who dies in a crash on day 60. With surgery on day 30 the patient is already off the list. With surgery scheduled for day 150 the patient is still waiting, so the same death counts. The wait didn’t cause the crash. Each extra day gives a crash another chance to happen before surgery."
     },
     "layout": "three-tier"
+  },
+  {
+    "slug": "did-leaving-the-european-single-market-cause-britains-ai-success",
+    "title": "Did Leaving the European Single Market Cause Britain's AI Success?",
+    "date": "2026-12-18",
+    "updated": "2026-12-18",
+    "kind": "Documented reasoning problem",
+    "description": "Does Britain's strong AI investment establish the causal effect of leaving the European single market? Compare the investment evidence with the missing counterfactual.",
+    "intro": "Britain’s AI sector is growing. Does its observed strength establish why it grew?",
+    "layout": "three-tier",
+    "image": {
+      "path": "assets/features/ukai-single-market-portrait.webp",
+      "type": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Nigel Farage, House of Commons, December 7, 2026: “The AI industry is doing well in Britain because we are not part of the European single market.” Britain’s success does not tell us how it would have performed under the alternative policy. Illustrative numbers only: outside 100, inside 80 or 120, effects +20 or −20 respectively. Dashed branches are counterfactual comparisons, not actual events. Effect equals outside minus inside. Success alone does not identify its cause. What evidence would isolate the policy effect from other changes?"
+    }
   }
 ]
