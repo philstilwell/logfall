@@ -35,7 +35,7 @@
   padding: 28px;
 }
 
-.fallacy-map-primer h3 {
+.fallacy-map-primer h2 {
   margin: 0;
   font-family: "Baskerville", "Georgia", serif;
   font-size: clamp(1.6rem, 2.3vw, 2.4rem);

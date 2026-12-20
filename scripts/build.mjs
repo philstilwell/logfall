@@ -10,6 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, "..");
 const dataPath = path.join(projectRoot, "data", "fallacies.json");
+const guides = JSON.parse(await fs.readFile(path.join(projectRoot, "data", "fallacy_guides.json"), "utf8"));
 const byteseismicCrossrefsPath = path.join(projectRoot, "data", "byteseismic_crossrefs.json");
 const slugfesterCrossrefsPath = path.join(projectRoot, "data", "slugfester_crossrefs.json");
 const posterCaptionsPath = path.join(projectRoot, "data", "poster_captions.json");
@@ -198,6 +199,8 @@ const teachingPathDefinitions = [
   {
     slug: "start-here",
     title: "Start here",
+    heading: "Logical Fallacies for Beginners",
+    searchDescription: "Start with ad hominem, appeals to authority and other common fallacies. Work through each example and practice responding to the argument.",
     description: "A foundational sequence for first-time readers and classrooms starting with the fallacies they are most likely to meet in ordinary discussion.",
     audience: "Best for middle school through intro college.",
     names: [
@@ -218,6 +221,8 @@ const teachingPathDefinitions = [
   {
     slug: "public-debate",
     title: "Most common in public debate",
+    heading: "Common Logical Fallacies in Public Debate",
+    searchDescription: "Spot cherry picking, red herrings and other fallacies in political debate. Use these examples for civics, media literacy or debate practice.",
     description: "A classroom-ready path centered on the moves that appear constantly in campaigns, punditry, and online argument.",
     audience: "Best for civics, debate, media literacy, and rhetoric courses.",
     names: [
@@ -238,6 +243,8 @@ const teachingPathDefinitions = [
   {
     slug: "often-confused",
     title: "Most often confused",
+    heading: "Commonly Confused Logical Fallacies",
+    searchDescription: "How does a false analogy differ from a false equivalence? Compare examples of similar fallacies and learn which question helps distinguish them.",
     description: "A comparison path for near neighbors that students and readers regularly collapse into one another.",
     audience: "Best for high school and college review sessions.",
     names: [
@@ -498,16 +505,18 @@ const theoryArticleDefinitions = [
   {
     slug: "teaching-logical-fallacies-a-classroom-process-and-curriculum",
     title: "Teaching Logical Fallacies: A Classroom Process and Curriculum",
+    searchTitle: "Teaching Logical Fallacies in the Classroom",
     description:
-      "A practical teaching process and adaptable curriculum for using logical fallacies in a critical thinking class without collapsing the subject into jargon drills or point-scoring.",
+      "Plan a critical thinking unit on logical fallacies. Use classroom activities, worked examples and a sequence of lessons to help students test arguments.",
     intro:
       "This article gives teachers a repeatable classroom process, a unit sequence, and a wider curriculum frame for teaching logical fallacies as part of a serious critical thinking course.",
   },
   {
     slug: "teaching-logical-fallacies-with-ai-gems-and-prompted-agents",
     title: "Teaching Logical Fallacies with AI Gems and Prompted Agents",
+    searchTitle: "Teaching Logical Fallacies with Gemini Gems and AI",
     description:
-      "A classroom model for teaching logical fallacies by having students collaboratively design a Gemini Gem or other pre-prompted agent that identifies, scores, and responds to weak reasoning.",
+      "Have students build a Gemini Gem or another AI assistant, test how it identifies fallacies and decide when to challenge its feedback.",
     intro:
       "This article shows how teachers can use collaborative AI-agent design to teach fallacy recognition, comparison, scoring, rebuttal, and repair without surrendering judgment to the model.",
   },
@@ -530,6 +539,7 @@ const theoryArticleDefinitions = [
   {
     slug: "near-neighbors-how-to-tell-similar-fallacies-apart",
     title: "Near Neighbors: How to Tell Similar Fallacies Apart",
+    searchTitle: "How to Tell Similar Fallacies Apart",
     description:
       "A comparison guide to the fallacies students and readers most often collapse together, with exact splits and memorable examples.",
     intro:
@@ -546,6 +556,7 @@ const theoryArticleDefinitions = [
   {
     slug: "formal-informal-causal-and-statistical-kinds-of-reasoning-failure",
     title: "Formal, Informal, Causal, and Statistical Kinds of Reasoning Failure",
+    searchTitle: "Formal, Informal, Causal and Statistical Fallacies",
     description:
       "An accessible taxonomy of different kinds of reasoning breakdowns and why they should not all be taught or diagnosed in the same way.",
     intro:
@@ -562,6 +573,7 @@ const theoryArticleDefinitions = [
   {
     slug: "how-probability-and-statistics-clarify-logical-fallacies",
     title: "How Probability and Statistics Clarify Logical Fallacies",
+    searchTitle: "Using Statistics to Spot Logical Fallacies",
     description:
       "A practical article on how base rates, sample size, uncertainty, regression, and causal design make many fallacies easier to diagnose.",
     intro:
@@ -570,6 +582,7 @@ const theoryArticleDefinitions = [
   {
     slug: "how-to-use-fallacy-language-without-becoming-insufferable",
     title: "How to Use Fallacy Language Without Becoming Insufferable",
+    searchTitle: "How to Discuss Fallacies Without Alienating People",
     description:
       "A guide to using fallacy vocabulary with humility, precision, charity, and enough restraint to remain useful in actual conversation.",
     intro:
@@ -586,6 +599,7 @@ const theoryArticleDefinitions = [
   {
     slug: "teaching-fallacies-through-debate-editorials-and-news-analysis",
     title: "Teaching Fallacies Through Debate, Editorials, and News Analysis",
+    searchTitle: "Teaching Fallacies Through Debates and News",
     description:
       "A classroom article on how to teach fallacies through live rhetorical materials rather than canned examples alone.",
     intro:
@@ -2038,7 +2052,7 @@ function renderByteseismicCrossrefsSection(record, byteseismicCrossrefs) {
   return `<section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Related reading on Byteseismic</h3>
+          <h2 class="section-title">Related reading on Byteseismic</h2>
           <p class="section-copy">These companion articles widen the philosophical or methodological frame around this fallacy without interrupting the main lesson on this page.</p>
         </div>
       </div>
@@ -2048,7 +2062,7 @@ function renderByteseismicCrossrefsSection(record, byteseismicCrossrefs) {
             const href = absoluteByteseismicUrl(ref.path);
             return `<article class="note-panel">
                 <p class="eyebrow">Byteseismic</p>
-                <h4><a href="${escapeHtml(href)}">${escapeHtml(ref.title)}</a></h4>
+                <h3><a href="${escapeHtml(href)}">${escapeHtml(ref.title)}</a></h3>
                 ${ref.why ? `<p class="muted"><strong>Why it helps:</strong> ${escapeHtml(ensureSentence(ref.why))}</p>` : ""}
               </article>`;
           })
@@ -2069,14 +2083,14 @@ function renderSlugfesterCrossrefsSection(record, slugfesterCrossrefs) {
   return `<section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Special feature: Slugfester cross-reference</h3>
+          <h2 class="section-title">Special feature: Slugfester cross-reference</h2>
           <p class="section-copy">This companion link introduces Slugfester as another fallacy-reference project and lets readers compare how the same fallacy is explained elsewhere.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <article class="note-panel">
           <p class="eyebrow">Slugfester</p>
-          <h4><a href="${escapeHtml(entry.url)}">${escapeHtml(title)}</a></h4>
+          <h3><a href="${escapeHtml(entry.url)}">${escapeHtml(title)}</a></h3>
           <p class="muted"><strong>Why visit:</strong> ${escapeHtml(ensureSentence(why))}</p>
         </article>
       </div>
@@ -2547,16 +2561,6 @@ function confusionCandidates(record, records, limit = 2) {
   return ranked.slice(0, limit);
 }
 
-function overlapTextForConfusion(item) {
-  if (!item.sharedCategories.length) {
-    return "These can feel similar because they lead readers toward the wrong conclusion through a similar surface move.";
-  }
-  if (item.sharedCategories.length === 1) {
-    return `Both often look like ${item.sharedCategories[0].toLowerCase()} mistakes at first glance.`;
-  }
-  return `Both often look like ${item.sharedCategories.map((value) => value.toLowerCase()).join(" and ")} mistakes at first glance.`;
-}
-
 function modelExplanationForRecord(record, confusionItem) {
   const base = `This is ${record.name} because ${lowerFirst(definitionCore(record.definition))}.`;
   if (!confusionItem) return ensureSentence(base);
@@ -2903,7 +2907,7 @@ function buildReasoningAudit(record, prompt, primaryProfile) {
 
   return `<div class="audit-widget" data-audit-widget>
     <div class="audit-header">
-      <h4>${escapeHtml(preset.title)}</h4>
+      <h3>${escapeHtml(preset.title)}</h3>
       <p class="muted">${escapeHtml(preset.intro)}</p>
     </div>
     <div class="audit-step-list" role="tablist" aria-label="${escapeHtml(record.name)} reasoning walkthrough">
@@ -2932,19 +2936,19 @@ function buildAuditSupportPanels(record, prompt, primaryProfile) {
 
   return `<div class="two-column compact-columns">
     <div class="note-panel">
-      <h4>What this walkthrough follows</h4>
+      <h3>What this walkthrough follows</h3>
       <p class="muted">${escapeHtml(`${preset.intro} ${flowText}`)}</p>
     </div>
     <div class="note-panel">
-      <h4>Where the slip happens</h4>
+      <h3>Where the slip happens</h3>
       <p class="muted">${escapeHtml(preset.steps[1].body)}</p>
     </div>
     <div class="note-panel">
-      <h4>How to use the stages</h4>
+      <h3>How to use the stages</h3>
       <p class="muted">${escapeHtml(usageText)}</p>
     </div>
     <div class="note-panel">
-      <h4>What the repair step asks</h4>
+      <h3>What the repair step asks</h3>
       <p class="muted">${escapeHtml(preset.steps[3].body)}</p>
     </div>
   </div>`;
@@ -3267,9 +3271,14 @@ ${normalizedModifiedTime ? `    <meta property="og:updated_time" content="${esca
 </html>`;
 }
 
-function renderPills(categories) {
+function renderPills(categories, categoryPrefix = "") {
   return `<div class="pill-row">${categories
-    .map((category) => `<span class="pill pill-${escapeHtml(category)}">${escapeHtml(category)}</span>`)
+    .map((category) => {
+      const label = escapeHtml(category);
+      return categoryPrefix
+        ? `<a class="pill pill-${label}" href="${categoryPrefix}${slugify(category)}/" aria-label="${label} fallacies">${label}</a>`
+        : `<span class="pill pill-${label}">${label}</span>`;
+    })
     .join("")}</div>`;
 }
 
@@ -3287,7 +3296,7 @@ function renderRhetoricGaugeCard(gauge) {
       <p class="gauge-kicker">${escapeHtml(gauge.band)}</p>
       <p class="gauge-score">${gauge.value}</p>
     </div>
-    <h4>${escapeHtml(gauge.title)}</h4>
+    <h3>${escapeHtml(gauge.title)}</h3>
     <p class="muted gauge-summary">${escapeHtml(gauge.summary)}</p>
     <div class="gauge-meter" style="--value:${gauge.value}">
       <div class="gauge-meter-fill"></div>
@@ -3304,7 +3313,7 @@ function renderRhetoricGaugeCard(gauge) {
 function renderRhetoricGaugeSection(record, prefix) {
   const gauges = rhetoricGaugesForRecord(record);
   return `<div class="section-block gauge-section">
-    <p class="detail-card-label">Teaching gauges</p>
+    <h2 class="detail-card-label">Teaching gauges</h2>
     <p class="muted gauge-note">These 0-100 gauges are teaching aids for comparing fallacies. They are editorial classroom estimates, not measured statistics. <a class="text-link" href="${prefix}map/">View these on the Map</a>.</p>
     <div class="gauge-grid">
       ${renderRhetoricGaugeCard(gauges.common)}
@@ -3356,7 +3365,7 @@ function renderFamilyPanel(record, prefix = "../") {
     ? `<a class="family-anchor" href="${familyHref}">${familyLabelHtml(family)}</a>`
     : familyLabelHtml(family);
   return `<div class="note-panel">
-      <h4>Family</h4>
+      <h3>Family</h3>
       <p class="muted"><strong class="family-name">${familyLabel}</strong></p>
       <p class="family-note">${escapeHtml(familyDescriptionForName(family))}</p>
       ${
@@ -3371,7 +3380,7 @@ function renderFamilyGuide(familyProfiles, familyBasePath = "../families/", opti
   const cards = familyProfiles.map(
     (profile) => `<a class="note-panel family-guide-card family-guide-card-link" href="${familyBasePath}${escapeHtml(profile.slug)}/">
         <div class="family-guide-top">
-          <h4 class="family-heading">${familyLabelHtml(profile.name)}</h4>
+          <h2 class="family-heading">${familyLabelHtml(profile.name)}</h2>
           <span class="family-guide-count">${profile.count}</span>
         </div>
         <p class="muted">${escapeHtml(profile.description)}</p>
@@ -3385,7 +3394,7 @@ function renderFamilyGuide(familyProfiles, familyBasePath = "../families/", opti
         <summary>
           <span class="family-guide-summary-text">
             <span class="family-guide-summary-title">Family guide</span>
-            <span class="family-guide-summary-copy">Families are broad one-home groupings. Categories are narrower diagnostic tags; a fallacy can have several categories but only one family.</span>
+            <span class="family-guide-summary-copy">Each fallacy belongs to one family and can appear in several categories.</span>
           </span>
           <span class="family-guide-summary-action"><span class="family-guide-open-label">Open guide</span><span class="family-guide-close-label">Close guide</span></span>
         </summary>
@@ -3411,9 +3420,13 @@ function renderFamilyGuide(familyProfiles, familyBasePath = "../families/", opti
     </section>`;
 }
 
+function referenceAliases(record) {
+  return [...new Set([...record.aliases, ...(guides[record.slug].aliases || [])])];
+}
+
 function renderFallacyCard(record, prefix, options = {}) {
   const pedagogy = pedagogyForRecord(record);
-  const aliases = record.aliases.join(" ");
+  const aliases = referenceAliases(record).join(" ");
   const caseStudyText = record.caseStudies.map((item) => normalizeCaseStudy(item).summary).join(" ");
   const body = `${record.definition} ${record.example} ${record.notes} ${caseStudyText} ${pedagogy.classroomTags.join(" ")} ${pedagogy.teachingPaths.map((item) => item.title).join(" ")}`;
   const poster = options.showPoster && options.posterAssets ? posterForRecord(record, options.posterAssets) : null;
@@ -3441,7 +3454,11 @@ function renderFallacyCard(record, prefix, options = {}) {
   >
     <div class="fallacy-card-main">
       <h3><a href="${prefix}fallacies/${record.slug}/">${escapeHtml(record.name)}</a></h3>
-      <p class="card-copy">${escapeHtml(truncate(record.definition, 170))}</p>
+      <p class="card-copy">${escapeHtml(record.definition)}</p>${showPoster ? `
+      <details class="card-example">
+        <summary>See an example</summary>
+        <p>${escapeHtml(record.example)}</p>
+      </details>` : ""}
       ${renderPills(record.categories)}
       ${renderTeacherPills(record)}
     </div>
@@ -3574,7 +3591,7 @@ function renderAnalogyRebuttalSection(record) {
   return `<section class="section-block">
     <div class="section-header">
       <div>
-        <h3 class="section-title">That&apos;s like saying...</h3>
+        <h2 class="section-title">That&apos;s like saying...</h2>
         <p class="section-copy">Instead of leading with the label, this analogy answers the shape of the reasoning move directly so the mistake is easier to see in plain language.</p>
       </div>
     </div>
@@ -3591,19 +3608,19 @@ function renderAnalogyRebuttalSection(record) {
   </section>`;
 }
 
-function renderReferenceMeta(record, prompts) {
+function renderReferenceMeta(record, prompts, aliases) {
   return `<div class="meta-grid reference-meta-grid">
     ${renderFamilyPanel(record, "../../")}
     ${
-      record.aliases.length
+      aliases.length
         ? `<div class="note-panel">
-      <h4>Aliases</h4>
-      <p class="muted">${escapeHtml(record.aliases.join(", "))}</p>
+      <h3>Aliases</h3>
+      <p class="muted">${escapeHtml(aliases.join(", "))}</p>
     </div>`
         : ""
     }
     <div class="note-panel">
-      <h4>Quick check</h4>
+      <h3>Quick check</h3>
       <p class="muted">${escapeHtml(prompts[0] || "Ask what evidence or reasoning step is doing too much work.")}</p>
     </div>
   </div>`;
@@ -3659,7 +3676,7 @@ function renderWhyItMisleads(record) {
   return `<section class="section-block detail-why-section" aria-labelledby="why-it-misleads">
     <div class="section-header">
       <div>
-        <h3 class="section-title" id="why-it-misleads">Why it misleads</h3>
+        <h2 class="section-title" id="why-it-misleads">Why it misleads</h2>
         <p class="section-copy">A fuller explanation of how the fallacy works and why it can look persuasive.</p>
       </div>
     </div>
@@ -3701,7 +3718,7 @@ function renderRationalityLab(record, categoryProfiles) {
           ${
             record.rationalityDanger
               ? `<div class="note-panel">
-            <h4>Why this mistake matters</h4>
+            <h3>Why this mistake matters</h3>
             <p class="muted">${escapeHtml(record.rationalityDanger)}</p>
           </div>`
               : ""
@@ -3709,7 +3726,7 @@ function renderRationalityLab(record, categoryProfiles) {
           ${
             record.mainReasoningProblem
               ? `<div class="note-panel">
-            <h4>Main reasoning problem</h4>
+            <h3>Main reasoning problem</h3>
             <p class="muted">${escapeHtml(record.mainReasoningProblem)}</p>
           </div>`
               : ""
@@ -3717,7 +3734,7 @@ function renderRationalityLab(record, categoryProfiles) {
           ${
             primaryProfile.danger
               ? `<div class="note-panel">
-            <h4>Why this kind of mistake matters</h4>
+            <h3>Why this kind of mistake matters</h3>
             <p class="muted">${escapeHtml(primaryProfile.danger)}</p>
           </div>`
               : ""
@@ -3735,7 +3752,7 @@ function renderRationalityLab(record, categoryProfiles) {
           ${
             record.dynamicsToNotice
               ? `<div class="note-panel">
-            <h4>What to watch for</h4>
+            <h3>What to watch for</h3>
             <p class="muted">${escapeHtml(record.dynamicsToNotice)}</p>
           </div>`
               : ""
@@ -3743,7 +3760,7 @@ function renderRationalityLab(record, categoryProfiles) {
           ${
             record.warningSigns
               ? `<div class="note-panel">
-            <h4>Common warning signs</h4>
+            <h3>Common warning signs</h3>
             <p class="muted">${escapeHtml(record.warningSigns)}</p>
           </div>`
               : ""
@@ -3757,7 +3774,7 @@ function renderRationalityLab(record, categoryProfiles) {
       id: `${tabKey}-repair`,
       label: "How to fix it",
       content: `<div class="note-panel">
-        <h4>How to fix it</h4>
+        <h3>How to fix it</h3>
         <p class="muted">${escapeHtml(record.repairPrompts)}</p>
       </div>`,
     });
@@ -3783,7 +3800,7 @@ function renderRationalityLab(record, categoryProfiles) {
   return `<section class="section-block">
     <div class="section-header">
       <div>
-        <h3 class="section-title">Practice And Repair</h3>
+        <h2 class="section-title">Practice and repair</h2>
         <p class="section-copy">Extra teaching tools that show why the fallacy is persuasive, what to look for, and how to correct it.</p>
       </div>
     </div>
@@ -3793,55 +3810,38 @@ function renderRationalityLab(record, categoryProfiles) {
   </section>`;
 }
 
-function renderConfusionSection(record, records, prefix) {
-  const confusions = confusionCandidates(record, records, 2);
-  if (!confusions.length) return "";
-
+function renderConfusionSection(comparisons) {
   return `<section class="section-block">
     <div class="section-header">
-      <div>
-        <h3 class="section-title">Often confused with</h3>
-        <p class="section-copy">These near neighbors are easy to mix up, so use the comparison to see the exact difference.</p>
-      </div>
+      <h2 class="section-title" id="compare">Compare similar fallacies</h2>
     </div>
     <div class="two-column comparison-grid">
-      ${confusions
-        .map((item) => {
-          const candidate = item.candidate;
-          const candidatePrompt =
-            diagnosticPrompts[candidate.categories[0]] ||
-            "What specific reasoning step is being asked to do too much work?";
-          return `<article class="note-panel comparison-card">
-            <p class="eyebrow">Comparison</p>
-            <h4><a href="${prefix}fallacies/${candidate.slug}/">${escapeHtml(candidate.name)}</a></h4>
-            <p class="muted"><strong>Why people mix them up:</strong> ${escapeHtml(overlapTextForConfusion(item))}</p>
-            <p class="muted"><strong>Exact difference:</strong> ${escapeHtml(record.name)} happens when ${escapeHtml(lowerFirst(definitionCore(record.definition)))}. ${escapeHtml(candidate.name)} happens when ${escapeHtml(lowerFirst(definitionCore(candidate.definition)))}.</p>
-            <p class="muted"><strong>Quick split:</strong> ${escapeHtml(diagnosticPrompts[record.categories[0]] || "Ask what the real reasoning problem is.")} Then compare it with ${escapeHtml(candidatePrompt)}</p>
-          </article>`;
-        })
-        .join("")}
+      ${comparisons.map((candidate) => `<article class="note-panel comparison-card">
+        <h3><a class="text-link" href="../${candidate.slug}/">${escapeHtml(candidate.name)}</a></h3>
+        <p>${escapeHtml(candidate.definition)}</p>
+        <p class="muted"><strong>Example</strong><br>${escapeHtml(candidate.example)}</p>
+      </article>`).join("")}
     </div>
   </section>`;
 }
 
-function renderCaveatSection(record, records) {
+function renderCaveatSection(record, guide) {
   return `<section class="section-block">
     <div class="section-header">
-      <div>
-        <h3 class="section-title">Caveat</h3>
-        <p class="section-copy">This label is easy to overuse. The point here is not to call every weak argument by this name, but to reserve it for the exact misstep it describes.</p>
-      </div>
+      <h2 class="section-title">When does the label fit?</h2>
     </div>
     <div class="two-column compact-columns">
       <div class="note-panel">
-        <h4>Common misapplication</h4>
-        <p class="muted">${escapeHtml(caveatMisuseText(record))}</p>
+        <h3>When to be careful</h3>
+        <p class="muted">${escapeHtml(guide.boundary || caveatMisuseText(record))}</p>
       </div>
       <div class="note-panel">
-        <h4>Use the label only when...</h4>
-        <p class="muted">${escapeHtml(caveatApplyText(record, records))}</p>
+        <h3>What to look for</h3>
+        <p class="muted">${escapeHtml(guide.contrast || record.mainReasoningProblem || record.notes)}</p>
       </div>
-    </div>
+    </div>${guide.references ? `
+    <p class="muted">Check the usage in ${guide.references.map(({ label, url }) =>
+      `<a class="text-link" href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join(" and ")}.</p>` : ""}
   </section>`;
 }
 
@@ -3852,7 +3852,7 @@ function renderArgumentMapSection(record) {
   return `<section class="section-block">
     <div class="section-header">
       <div>
-        <h3 class="section-title">Visual argument map</h3>
+        <h2 class="section-title">Visual argument map</h2>
         <p class="section-copy">${escapeHtml(map.intro)}</p>
       </div>
     </div>
@@ -3942,18 +3942,18 @@ function renderAssessmentTeaserSection(record) {
   return `<section class="section-block">
     <div class="section-header">
       <div>
-        <h3 class="section-title">Check yourself</h3>
+        <h2 class="section-title">Check yourself</h2>
         <p class="section-copy">The assessment area now uses mixed 10-question sets, so the fallacy is not announced in the title before the quiz begins.</p>
       </div>
     </div>
     <article class="detail-section">
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>What the assessment does</h4>
+          <h3>What the assessment does</h3>
           <p class="muted">You will work through a mixed set of fallacy-identification questions. Focused links from a fallacy page will quietly include this fallacy among nearby look-alikes without announcing the answer in the page title.</p>
         </div>
         <div class="note-panel">
-          <h4>Open the check</h4>
+          <h3>Open the check</h3>
           <p class="muted"><a class="text-link" href="../../check-yourself/?focus=${escapeHtml(record.slug)}">Open a mixed Check Yourself set that includes this fallacy</a>.</p>
         </div>
       </div>
@@ -3967,11 +3967,11 @@ function recordsForTeachingPath(pathDefinition, records) {
     .filter(Boolean);
 }
 
-function renderTeachingPathCard(pathDefinition, records, prefix) {
+function renderTeachingPathCard(pathDefinition, records, prefix, heading = "h3") {
   const members = recordsForTeachingPath(pathDefinition, records);
   return `<article class="category-card path-card">
     <p class="eyebrow">Teaching path</p>
-    <h3><a href="${prefix}paths/${pathDefinition.slug}/">${escapeHtml(pathDefinition.title)}</a></h3>
+    <${heading}><a href="${prefix}paths/${pathDefinition.slug}/">${escapeHtml(pathDefinition.title)}</a></${heading}>
     <p class="card-copy">${escapeHtml(pathDefinition.description)}</p>
     <div class="teaching-pill-row">
       <span class="teaching-pill">${members.length} fallacies</span>
@@ -4070,15 +4070,13 @@ function featureArticleSeoDescription(article) {
   return article.description;
 }
 
-function pathSeoDescription(pathDefinition, memberCount) {
-  return `${pathDefinition.title}: a ${memberCount}-fallacy teaching path for ${pathDefinition.audience.toLowerCase()}, built for comparison, discussion, and critical thinking instruction.`;
-}
-
 function fallacySeoTitle(record) {
-  return `${record.name}: Definition & Examples | LogFall`;
+  const title = guides[record.slug].title || `${record.name}: Definition & Examples`;
+  return `${title} | LogFall`;
 }
 
 function fallacySeoDescription(record) {
+  if (guides[record.slug].description) return guides[record.slug].description;
   // A standalone explanation works even for plural names and whole propositions.
   return record.mainReasoningProblem
     ? `${record.name} – ${record.mainReasoningProblem}`
@@ -4099,7 +4097,7 @@ function buildTeachingPathsIndexPage(records) {
         </div>
       </div>
       <div class="category-grid">
-        ${teachingPathDefinitions.map((pathDefinition) => renderTeachingPathCard(pathDefinition, records, "../")).join("")}
+        ${teachingPathDefinitions.map((pathDefinition) => renderTeachingPathCard(pathDefinition, records, "../", "h2")).join("")}
       </div>
     </section>
   `;
@@ -4159,15 +4157,15 @@ function buildTeachingPathPage(pathDefinition, records) {
 
     <section class="detail-section">
       <p class="eyebrow">Teaching path</p>
-      <h1 class="detail-title">${escapeHtml(pathDefinition.title)}</h1>
+      <h1 class="detail-title">${escapeHtml(pathDefinition.heading)}</h1>
       <p class="detail-deck">${escapeHtml(pathDefinition.description)}</p>
       <div class="meta-grid section-block">
         <div class="note-panel">
-          <h4>Best for</h4>
+          <h2>Best for</h2>
           <p class="muted">${escapeHtml(pathDefinition.audience)}</p>
         </div>
         <div class="note-panel">
-          <h4>Sequence size</h4>
+          <h2>Sequence size</h2>
           <p class="muted">${members.length} fallacies in recommended teaching order.</p>
         </div>
       </div>
@@ -4176,7 +4174,7 @@ function buildTeachingPathPage(pathDefinition, records) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Recommended sequence</h3>
+          <h2 class="section-title">Recommended sequence</h2>
           <p class="section-copy">Use the order below as a lesson sequence, review set, or comparison track.</p>
         </div>
       </div>
@@ -4187,8 +4185,8 @@ function buildTeachingPathPage(pathDefinition, records) {
   `;
 
   return pageShell({
-    title: `${pathDefinition.title}: Logical Fallacy Teaching Path | LogFall`,
-    description: pathSeoDescription(pathDefinition, members.length),
+    title: `${members.length} ${pathDefinition.heading} | LogFall`,
+    description: pathDefinition.searchDescription,
     prefix: "../../",
     currentSection: "",
     canonicalPath: `paths/${pathDefinition.slug}/`,
@@ -4209,7 +4207,7 @@ function buildTeachingPathPage(pathDefinition, records) {
         "@type": "CollectionPage",
         name: pathDefinition.title,
         url: absoluteUrl(`paths/${pathDefinition.slug}/`),
-        description: pathSeoDescription(pathDefinition, members.length),
+        description: pathDefinition.searchDescription,
         publisher: publisherSchema(),
         audience: {
           "@type": "Audience",
@@ -4229,7 +4227,7 @@ function buildTeachingPathPage(pathDefinition, records) {
       learningResourceSchema({
         name: `${pathDefinition.title}: Logical Fallacy Teaching Path`,
         path: `paths/${pathDefinition.slug}/`,
-        description: pathSeoDescription(pathDefinition, members.length),
+        description: pathDefinition.searchDescription,
         about: ["logical fallacies", "critical thinking", "argument comparison"],
         teaches: members.map((record) => record.name),
         learningResourceType: ["Teaching path", "Lesson sequence"],
@@ -4253,14 +4251,15 @@ function buildHomePage(records, categories) {
     <section class="hero">
       <div class="hero-main">
         <div class="hero-panel">
-          <h1 class="hero-title">Logical fallacies made clearer, more teachable, and easier to compare.</h1>
+          <h1 class="hero-title">Logical fallacies explained with examples</h1>
           <p class="hero-lead">
-            LogFall is a practical reference for spotting, naming, comparing, and correcting reasoning mistakes.
-            Each entry combines a definition, a concrete example, case studies, a companion illustration,
-            related fallacies, and a guided practice tool.
+            A logical fallacy is an error in reasoning that weakens an argument.
+            For example, dismissing a proposal because you dislike its author is an
+            <a class="text-link" href="fallacies/ad-hominem/">ad hominem</a> attack.
+            What would you say if someone else made the same proposal?
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="fallacies/">Browse All Fallacies</a>
+            <a class="button button-primary" href="fallacies/">Browse All ${records.length} Fallacies</a>
             <a class="button button-secondary" href="categories/">Explore Categories</a>
             <a class="button button-secondary" href="about/">How To Use LogFall</a>
           </div>
@@ -4299,17 +4298,17 @@ function buildHomePage(records, categories) {
           </div>
         </div>
         <div class="section-block">
-          <p class="eyebrow">How to use the site</p>
+          <h2 class="eyebrow">How to use the site</h2>
           <div class="note-panel">
-            <h4>1. Start with a category</h4>
+            <h3>1. Start with a category</h3>
             <p class="muted">Browse the taxonomy when you know the kind of reasoning error but not the exact fallacy name.</p>
           </div>
           <div class="note-panel" style="margin-top:12px;">
-            <h4>2. Jump to a detail page</h4>
+            <h3>2. Jump to a detail page</h3>
             <p class="muted">Each fallacy page brings together a concise definition, a concrete example, explanatory notes, a rationality lab, case studies, and nearby entries.</p>
           </div>
           <div class="note-panel" style="margin-top:12px;">
-            <h4>3. Compare similar mistakes</h4>
+            <h3>3. Compare similar mistakes</h3>
             <p class="muted">Use the related fallacies, case studies, and practice tool to separate look-alike mistakes that often get confused in real arguments.</p>
           </div>
         </div>
@@ -4332,7 +4331,7 @@ function buildHomePage(records, categories) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Browse the taxonomy</h2>
+          <h2 class="section-title">Types of logical fallacies</h2>
           <p class="section-copy">The taxonomy groups fallacies by the main kind of reasoning failure involved, which makes nearby mistakes easier to compare.</p>
         </div>
       </div>
@@ -4357,7 +4356,7 @@ function buildHomePage(records, categories) {
           <h2 class="section-title">Featured fallacies</h2>
           <p class="section-copy">A starter set of especially common reasoning errors that are useful for classrooms, debates, and self-audit.</p>
         </div>
-        <a class="inline-link" href="fallacies/">See the full index</a>
+        <a class="inline-link" href="fallacies/">All logical fallacies</a>
       </div>
       <div class="fallacy-grid">
         ${featured.map((record) => renderFallacyCard(record, "")).join("")}
@@ -4432,7 +4431,7 @@ function buildAboutPage() {
         </div>
         <div class="about-card-stack">
           <div class="note-panel">
-            <h4>About Phil Stilwell</h4>
+            <h2>About Phil Stilwell</h2>
             <p class="muted about-summary">
               Phil Stilwell&rsquo;s career has spanned more than 26 years, much of it in Japan, across university instruction,
               academic consulting, and research. His main areas of focus include philosophy of science, epistemology, induction,
@@ -4449,14 +4448,14 @@ function buildAboutPage() {
           </div>
           <div class="two-column compact-columns">
             <div class="note-panel">
-              <h4>Academic background</h4>
+              <h3>Academic background</h3>
               <p class="muted">
                 Phil has designed and taught university-level philosophy curricula, including a general survey course with emphasis on analytic philosophy and existentialism.
                 His research interests have centered on epistemology, induction, the philosophy of science, and the structure of rational belief.
               </p>
             </div>
             <div class="note-panel">
-              <h4>Applied logic and instruction</h4>
+              <h3>Applied logic and instruction</h3>
               <p class="muted">
                 A central aim of his teaching has been the cultivation of applied logic and critical analysis.
                 He taught critical thinking courses for university and professional audiences, including work at the NYU School of Professional Studies in Tokyo,
@@ -4468,7 +4467,7 @@ function buildAboutPage() {
       </div>
       <div class="two-column section-block">
         <div class="note-panel">
-          <h4>Macroeconomics and systems analysis</h4>
+          <h3>Macroeconomics and systems analysis</h3>
           <p class="muted">
             Phil&rsquo;s analytical work also extends to macroeconomic theory and forecasting.
             From 2011 to 2015, he taught macroeconomics at Gakushuin University and developed &ldquo;The Shape of the Future,&rdquo;
@@ -4476,7 +4475,7 @@ function buildAboutPage() {
           </p>
         </div>
         <div class="note-panel">
-          <h4>Academic consulting and technical communication</h4>
+          <h3>Academic consulting and technical communication</h3>
           <p class="muted">
             Through Stilwell Consulting, which he has operated since 2003, Phil has helped professors and graduate researchers refine technical writing into journal-level English
             and prepare papers and presentations for elite academic settings. From 2015 to 2017, he also taught technical writing at The University of Tokyo,
@@ -4495,7 +4494,7 @@ function buildAboutPage() {
       </p>
       <div class="two-column section-block">
         <div class="note-panel">
-          <h4>Classroom origin</h4>
+          <h3>Classroom origin</h3>
           <p class="muted">
             In class, students often needed more than a list of fallacy names. They needed help distinguishing similar mistakes,
             seeing exactly where an argument slipped, and learning how to repair a weak argument instead of merely labeling it.
@@ -4503,7 +4502,7 @@ function buildAboutPage() {
           </p>
         </div>
         <div class="note-panel">
-          <h4>Joint effort with students</h4>
+          <h3>Joint effort with students</h3>
           <p class="muted">
             This collection of logical fallacies was a joint effort between Phil and his students.
             Class discussions, example-hunting, objections, revisions, and moments of confusion all helped sharpen the entries,
@@ -4513,14 +4512,14 @@ function buildAboutPage() {
       </div>
       <div class="two-column section-block">
         <div class="note-panel">
-          <h4>What each page is for</h4>
+          <h3>What each page is for</h3>
           <p class="muted">
             Each fallacy page combines a definition, a concrete example, explanatory notes, case studies, related fallacies, companion imagery,
             and a guided practice tool. The goal is not just to name a mistake, but to help readers see the structure of the mistake clearly enough to avoid repeating it.
           </p>
         </div>
         <div class="note-panel">
-          <h4>How the categories help</h4>
+          <h3>How the categories help</h3>
           <p class="muted">
             Categories group fallacies by the main kind of reasoning failure involved, so readers can compare similar mistakes instead of memorizing isolated labels.
             That structure makes the site more useful for teaching, self-study, and side-by-side diagnosis.
@@ -4545,7 +4544,7 @@ function buildAboutPage() {
       </p>
       <div class="two-column section-block">
         <div class="note-panel">
-          <h4>Use it for self-correction</h4>
+          <h3>Use it for self-correction</h3>
           <p class="muted">
             Fallacy knowledge becomes shallow when it is used mainly as a weapon against opponents. Used well, it is an inward-facing discipline:
             a way of slowing down, checking one&rsquo;s own inferences, and asking whether one&rsquo;s preferred conclusion has been reached too quickly,
@@ -4553,7 +4552,7 @@ function buildAboutPage() {
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not treat labels as knockouts</h4>
+          <h3>Do not treat labels as knockouts</h3>
           <p class="muted">
             Naming a fallacy does not automatically settle a dispute. A weak argument can defend a true conclusion, a strong argument can be stated badly,
             and real reasoning often needs patient reconstruction before it can be judged fairly. LogFall is meant to support clearer thinking,
@@ -4563,14 +4562,14 @@ function buildAboutPage() {
       </div>
       <div class="two-column section-block">
         <div class="note-panel">
-          <h4>One part of a rational mind</h4>
+          <h3>One part of a rational mind</h3>
           <p class="muted">
             Knowledge of logical fallacies is only one small part of a well-rounded rational mind. Good judgment also depends on familiarity with
             cognitive biases, probability theory, statistical reasoning, and the difference between stronger and weaker forms of evidence.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Build the wider toolkit</h4>
+          <h3>Build the wider toolkit</h3>
           <p class="muted">
             Readers who want to reason well should also understand how deductive and inductive arguments work, how confidence should track evidence,
             and how sampling, uncertainty, and causal inference can distort judgment. Fallacy study matters most when it is integrated into that larger
@@ -4641,7 +4640,7 @@ function renderPromptCard(promptDefinition) {
   const promptId = `prompt-${promptDefinition.slug}`;
   return `<article class="detail-section prompt-card" id="${escapeHtml(promptDefinition.slug)}">
     <p class="eyebrow">AI prompt</p>
-    <h3 class="section-title">${escapeHtml(promptDefinition.title)}</h3>
+    <h2 class="section-title">${escapeHtml(promptDefinition.title)}</h2>
     <p class="section-copy">${escapeHtml(promptDefinition.intro)}</p>
     <div class="note-panel prompt-requirement">
       <p class="prompt-requirement-label">What else is needed</p>
@@ -4667,7 +4666,7 @@ function buildPromptsPage() {
 
     <section class="detail-section">
       <p class="eyebrow">Fun AI Prompts</p>
-      <h1 class="detail-title">Copy-ready prompts for fallacy hunting, comparison, and analysis.</h1>
+      <h1 class="detail-title">AI prompts for finding and explaining logical fallacies</h1>
       <p class="detail-deck">
         These prompts are meant to make LogFall more usable with AI tools. They work best when the model is asked to quote source material,
         justify every fallacy label carefully, and link the analysis back to the relevant LogFall page instead of relying on loose impressions.
@@ -4690,7 +4689,7 @@ function buildPromptsPage() {
   `;
 
   return pageShell({
-    title: "AI Prompts for Finding Logical Fallacies in Text and Media | LogFall",
+    title: "AI Prompts for Finding Logical Fallacies | LogFall",
     description: promptsSeoDescription(),
     prefix: "../",
     currentSection: "prompts",
@@ -4764,12 +4763,12 @@ function theoryExternalLink(url, label) {
   return `<a class="inline-link" href="${escapeHtml(url)}">${escapeHtml(label)}</a>`;
 }
 
-function renderTheoryPanels(items, layoutClass = "two-column compact-columns") {
+function renderTheoryPanels(items, layoutClass = "two-column compact-columns", heading = "h3") {
   return `<div class="${layoutClass}">
     ${items
       .map(
         (item) => `<article class="note-panel ${item.cardClass || ""}">
-          <h4>${escapeHtml(item.title)}</h4>
+          <${heading}>${escapeHtml(item.title)}</${heading}>
           <p class="muted">${item.html}</p>
           ${item.extraHtml || ""}
         </article>`,
@@ -4788,7 +4787,7 @@ function renderTheorySection(section) {
   return `<section class="section-block">
     <div class="section-header">
       <div>
-        <h3 class="section-title">${escapeHtml(section.title)}</h3>
+        <h2 class="section-title">${escapeHtml(section.title)}</h2>
         <p class="section-copy">${escapeHtml(section.copy)}</p>
       </div>
     </div>
@@ -4801,7 +4800,7 @@ function renderTheoryReferencesSection(references) {
   return `<section class="section-block">
     <div class="section-header">
       <div>
-        <h3 class="section-title">References and further reading</h3>
+        <h2 class="section-title">References and further reading</h2>
         <p class="section-copy">Sources that ground the article or push the discussion further.</p>
       </div>
     </div>
@@ -4825,14 +4824,14 @@ function buildStructuredTheoryArticleContent(article, spec) {
       <p class="eyebrow">Theory article</p>
       <h1 class="detail-title">${escapeHtml(article.title)}</h1>
       <p class="detail-deck">${spec.deck}</p>
-      ${spec.introPanels ? renderTheoryPanels(spec.introPanels, "two-column compact-columns section-block") : ""}
+      ${spec.introPanels ? renderTheoryPanels(spec.introPanels, "two-column compact-columns section-block", "h2") : ""}
     </section>
 
     ${spec.sections.map((section) => renderTheorySection(section)).join("")}
 
     <section class="detail-section section-block">
       <p class="eyebrow">Takeaway</p>
-      <h3 class="section-title">${escapeHtml(spec.takeaway.title)}</h3>
+      <h2 class="section-title">${escapeHtml(spec.takeaway.title)}</h2>
       <p class="section-copy">${spec.takeaway.html}</p>
     </section>
 
@@ -4848,7 +4847,7 @@ function buildTheoryIndexPage() {
 
     <section class="detail-section">
       <p class="eyebrow">Theory</p>
-      <h1 class="detail-title">Related articles on how to teach, compare, and rebut fallacies well.</h1>
+      <h1 class="detail-title">How to teach, compare and respond to logical fallacies</h1>
       <p class="detail-deck">
         This section collects longer-form pieces that sit behind the LogFall reference pages. The goal is to explain not just what the fallacies are,
         but how to use them responsibly, how to rebut them clearly, and how to avoid turning fallacy language into a blunt rhetorical weapon.
@@ -4858,7 +4857,7 @@ function buildTheoryIndexPage() {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Current articles</h3>
+          <h2 class="section-title">Current articles</h2>
           <p class="section-copy">Use these articles for the theory behind analogy-based rebuttals, classroom process, AI-assisted classroom analysis, and fallacy-centered critical thinking instruction.</p>
         </div>
       </div>
@@ -4997,14 +4996,14 @@ function buildRebuttalsTheoryArticleContent(article) {
       </p>
       <div class="two-column compact-columns section-block">
         <div class="note-panel">
-          <h4>What this article is for</h4>
+          <h2>What this article is for</h2>
           <p class="muted">
             The aim is to help teachers, students, and careful readers rebut a reasoning mistake in plain language. A good analogy can surface the
             structure of the misstep immediately, especially for readers who do not yet know the vocabulary of formal logic or argument analysis.
           </p>
         </div>
         <div class="note-panel">
-          <h4>What this article is not saying</h4>
+          <h2>What this article is not saying</h2>
           <p class="muted">
             This is not a rejection of fallacy names. Technical labels are still useful for indexing, comparing, and teaching. The claim is narrower:
             in many live conversations, an analogy-first rebuttal clarifies the mistake more effectively than a label-first reply.
@@ -5016,34 +5015,34 @@ function buildRebuttalsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Why not lead with the label?</h3>
+          <h2 class="section-title">Why not lead with the label?</h2>
           <p class="section-copy">Names can help, but they also come with common pedagogical costs.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Labels can trigger defensiveness</h4>
+          <h3>Labels can trigger defensiveness</h3>
           <p class="muted">
             When someone hears, “That’s a straw man” or “That’s ad hominem,” they often process the reply as a status move rather than as an explanation.
             The discussion can harden around who is scoring points instead of what reasoning step actually failed.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Analogy makes the structure visible</h4>
+          <h3>Analogy makes the structure visible</h3>
           <p class="muted">
             A good rebuttal-by-analogy shows the same inferential shape in a cleaner setting. Once the bad move is seen in a simpler parallel case,
             the original argument often becomes easier to diagnose without further jargon.
           </p>
         </div>
         <div class="note-panel">
-          <h4>It teaches transfer, not just vocabulary</h4>
+          <h3>It teaches transfer, not just vocabulary</h3>
           <p class="muted">
             Students do not truly understand a fallacy when they can merely recite its name. They understand it when they can recognize the same move
             across different subject matters, tones, and political loyalties.
           </p>
         </div>
         <div class="note-panel">
-          <h4>It leaves room for the label later</h4>
+          <h3>It leaves room for the label later</h3>
           <p class="muted">
             Analogy-first does not mean analogy-only. After the reasoning slip is clear, the technical label can still be introduced as a compact way to
             file, compare, and revisit the pattern.
@@ -5055,34 +5054,34 @@ function buildRebuttalsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">What a strong rebuttal-by-analogy should do</h3>
+          <h2 class="section-title">What a strong rebuttal-by-analogy should do</h2>
           <p class="section-copy">The analogy has to illuminate the reasoning, not merely mock it.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Preserve the logical shape</h4>
+          <h3>Preserve the logical shape</h3>
           <p class="muted">
             The analogy should mirror the inferential structure of the original move. If the mistake is a leap from sequence to causation, the analogy
             should also expose a sequence-to-causation leap rather than some other weakness.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Strip away irrelevant heat</h4>
+          <h3>Strip away irrelevant heat</h3>
           <p class="muted">
             A good analogy removes political, moral, tribal, or emotionally loaded framing that might be masking the slip. It turns a contentious case
             into one where the reasoning move can be inspected more calmly.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Be concrete enough to bite</h4>
+          <h3>Be concrete enough to bite</h3>
           <p class="muted">
             The best analogies are vivid and memorable without becoming cartoonish. They make the error feel unmistakable, not merely comparable in some
             abstract way.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Leave the door open to repair</h4>
+          <h3>Leave the door open to repair</h3>
           <p class="muted">
             The point is not merely to expose absurdity. A useful rebuttal also helps the speaker see what a fairer, narrower, or better-supported version
             of the claim would have to look like.
@@ -5094,7 +5093,7 @@ function buildRebuttalsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">How to build one</h3>
+          <h2 class="section-title">How to build one</h2>
           <p class="section-copy">A repeatable way to turn a fallacy diagnosis into a clarifying analogy.</p>
         </div>
       </div>
@@ -5105,28 +5104,28 @@ function buildRebuttalsTheoryArticleContent(article) {
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>1. Isolate the exact slip</h4>
+          <h3>1. Isolate the exact slip</h3>
           <p class="muted">
             Do not start with “This sounds bad.” Start with a precise diagnosis: Is the argument confusing correlation with causation? Smuggling the conclusion
             into its own premises? Treating a small sample as decisive? The more exact the diagnosis, the better the analogy will be.
           </p>
         </div>
         <div class="note-panel">
-          <h4>2. Translate the pattern</h4>
+          <h3>2. Translate the pattern</h3>
           <p class="muted">
             Move the same inferential structure into a more neutral setting: kitchens, maps, thermometers, traffic, libraries, scoreboards, and medical tests
             all work well because they make structure visible without the original ideological baggage.
           </p>
         </div>
         <div class="note-panel">
-          <h4>3. Keep the pressure on the logic</h4>
+          <h3>3. Keep the pressure on the logic</h3>
           <p class="muted">
             The analogy should not rely on humiliation, sneering, or exaggerated stupidity. Its force should come from showing that the very same reasoning
             would look obviously weak in the parallel case.
           </p>
         </div>
         <div class="note-panel">
-          <h4>4. Point toward the repair</h4>
+          <h3>4. Point toward the repair</h3>
           <p class="muted">
             Once the analogy has done its work, the next step is often to say what kind of evidence, qualification, or fairer framing would be needed to make
             the original argument stronger.
@@ -5138,7 +5137,7 @@ function buildRebuttalsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Family-by-family patterns</h3>
+          <h2 class="section-title">Family-by-family patterns</h2>
           <p class="section-copy">Different families call for different kinds of analogies.</p>
         </div>
       </div>
@@ -5146,7 +5145,7 @@ function buildRebuttalsTheoryArticleContent(article) {
         ${Object.entries(familyDescriptions)
           .map(
             ([family, description]) => `<article class="note-panel theory-family-card">
-              <h4 class="family-heading">${familyLabelHtml(family)}</h4>
+              <h3 class="family-heading">${familyLabelHtml(family)}</h3>
               <p class="muted">${escapeHtml(description)}</p>
               <p class="muted"><strong>Analogy strategy:</strong> ${
                 family === "Formal/Structural Fallacy"
@@ -5176,34 +5175,34 @@ function buildRebuttalsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Risks and limits</h3>
+          <h2 class="section-title">Risks and limits</h2>
           <p class="section-copy">The method is powerful, but it can also be misused.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Do not oversimplify the case</h4>
+          <h3>Do not oversimplify the case</h3>
           <p class="muted">
             A rebuttal analogy can become unfair if it quietly removes contextual features that really matter. The cleaner case should preserve the logical
             structure while discarding only what is irrelevant.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not confuse ridicule with clarity</h4>
+          <h3>Do not confuse ridicule with clarity</h3>
           <p class="muted">
             Some analogies get a laugh but do not actually map the reasoning well. If the analogy humiliates the speaker without accurately tracking the
             inferential mistake, it teaches aggression more than analysis.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not skip the repair</h4>
+          <h3>Do not skip the repair</h3>
           <p class="muted">
             If the analogy only says “this is silly,” it leaves the audience without a better model. The strongest teaching move is to expose the mistake and
             then show what the argument would need in order to become stronger.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not retire the technical vocabulary</h4>
+          <h3>Do not retire the technical vocabulary</h3>
           <p class="muted">
             Names still matter for indexing, searching, and cumulative learning. The point is sequence: very often the understanding should come first and the
             label should come second.
@@ -5214,7 +5213,7 @@ function buildRebuttalsTheoryArticleContent(article) {
 
     <section class="detail-section section-block">
       <p class="eyebrow">Takeaway</p>
-      <h3 class="section-title">Use the analogy to open the door, then use the label to organize the lesson.</h3>
+      <h2 class="section-title">Use the analogy to open the door, then use the label to organize the lesson.</h2>
       <p class="section-copy">
         A fallacy name is useful when it compresses prior understanding. It is less useful when it substitutes for explanation. The practical rule is simple:
         if the audience cannot yet see the mistake, start with the analogy. If they can already see it, the label can help them file it, compare it, and
@@ -5247,14 +5246,14 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
       </p>
       <div class="two-column compact-columns section-block">
         <div class="note-panel">
-          <h4>What this article is for</h4>
+          <h2>What this article is for</h2>
           <p class="muted">
             The aim is to give instructors a practical way to teach fallacies so that students learn diagnosis, comparison, repair, and self-correction.
             The recommendations work for high school, introductory college, and discussion-based adult education with only modest adjustment.
           </p>
         </div>
         <div class="note-panel">
-          <h4>What this article is guarding against</h4>
+          <h2>What this article is guarding against</h2>
           <p class="muted">
             A fallacy unit goes wrong when it becomes a vocabulary drill, a debate-club scoring system, or a list of gotchas detached from evidence,
             probability, and argument structure. The curriculum below is built to prevent that narrowing.
@@ -5266,31 +5265,31 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Core teaching goals</h3>
+          <h2 class="section-title">Core teaching goals</h2>
           <p class="section-copy">A strong unit trains more than recognition.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>1. Recognition</h4>
+          <h3>1. Recognition</h3>
           <p class="muted">
             Students should be able to identify a fallacy in live prose and explain exactly where the reasoning misstep occurs rather than merely naming it.
           </p>
         </div>
         <div class="note-panel">
-          <h4>2. Comparison</h4>
+          <h3>2. Comparison</h3>
           <p class="muted">
             Students should learn to separate near neighbors such as <code>Straw man</code>, <code>Red herring</code>, and <code>Ad hominem</code>, or <code>False analogy</code>, <code>False equivalence</code>, and <code>Faulty generalization</code>.
           </p>
         </div>
         <div class="note-panel">
-          <h4>3. Repair</h4>
+          <h3>3. Repair</h3>
           <p class="muted">
             Students should be able to rewrite a weak argument into a stronger one by narrowing the claim, adding needed evidence, or removing the defective inference.
           </p>
         </div>
         <div class="note-panel">
-          <h4>4. Self-audit</h4>
+          <h3>4. Self-audit</h3>
           <p class="muted">
             The deepest goal is inward-facing: students should begin noticing which fallacies they themselves are most tempted to commit under pressure, speed, identity, or emotion.
           </p>
@@ -5301,7 +5300,7 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">The general process</h3>
+          <h2 class="section-title">The general process</h2>
           <p class="section-copy">A repeatable classroom routine matters more than any one list of examples.</p>
         </div>
       </div>
@@ -5312,37 +5311,37 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Define</h4>
+          <h3>Define</h3>
           <p class="muted">
             Begin with a short definition in plain language and one central question the fallacy raises. Students need an entry point that is conceptually clean before they are buried in examples.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Exemplify</h4>
+          <h3>Exemplify</h3>
           <p class="muted">
             Use one vivid example and one case study from public rhetoric or ordinary life. The example should be short enough to inspect closely and concrete enough to remember.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Compare</h4>
+          <h3>Compare</h3>
           <p class="muted">
             Do not teach fallacies as isolated cards. Put each one beside the two or three entries students are most likely to confuse it with and ask what the exact split is.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Repair</h4>
+          <h3>Repair</h3>
           <p class="muted">
             Ask students to rewrite the claim so it says only what the evidence or reasoning has earned. This prevents the subject from becoming merely punitive.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Self-apply</h4>
+          <h3>Self-apply</h3>
           <p class="muted">
             End each lesson by asking where students themselves might commit the fallacy in conversation, writing, or news consumption. This is where the subject begins to change habits rather than just terminology.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Revisit</h4>
+          <h3>Revisit</h3>
           <p class="muted">
             Fallacies should reappear across the course rather than vanish after one week. The same mistake looks different in ethics, politics, science, personal conflict, and media analysis.
           </p>
@@ -5353,55 +5352,55 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">A general 8-part curriculum</h3>
+          <h2 class="section-title">A general 8-part curriculum</h2>
           <p class="section-copy">This sequence works well as a unit or as one strand inside a longer critical thinking course.</p>
         </div>
       </div>
       <div class="category-grid theory-family-grid">
         <article class="note-panel theory-family-card">
-          <h4>1. Orientation</h4>
+          <h3>1. Orientation</h3>
           <p class="muted">
             Teach what fallacies are and are not. Emphasize that a fallacy is a reasoning mistake, not a moral stain, and that a bad argument can still defend a true conclusion.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>2. Argument basics</h4>
+          <h3>2. Argument basics</h3>
           <p class="muted">
             Cover claims, premises, conclusions, hidden assumptions, deductive versus inductive support, and the difference between evidence and rhetoric. Students need this structure before labels become useful.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>3. Foundational public-rhetoric fallacies</h4>
+          <h3>3. Foundational public-rhetoric fallacies</h3>
           <p class="muted">
             Start with a manageable cluster such as <code>Ad hominem</code>, <code>Straw man</code>, <code>False dilemma</code>, <code>Cherry picking</code>, <code>Red herring</code>, and <code>Tu quoque</code>. These are common, concrete, and easy to revisit.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>4. Evidence and sampling</h4>
+          <h3>4. Evidence and sampling</h3>
           <p class="muted">
             Move into <code>Anecdotal fallacy</code>, <code>Base rate fallacy</code>, <code>Hasty generalization</code>, <code>Survivorship bias</code>, and <code>Spotlight fallacy</code>. Pair these with basic discussion of probability, representativeness, and missing evidence.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>5. Causal reasoning</h4>
+          <h3>5. Causal reasoning</h3>
           <p class="muted">
             Teach <code>Correlation is not causation</code>, <code>Post hoc ergo propter hoc</code>, <code>Wrong causal direction</code>, <code>Single cause fallacy</code>, and <code>Regression fallacy</code>. These become much clearer when students explicitly map possible alternative explanations.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>6. Language and framing</h4>
+          <h3>6. Language and framing</h3>
           <p class="muted">
             Introduce <code>Equivocation</code>, <code>Contextomy</code>, <code>Thought-terminating cliché</code>, <code>Definist fallacy</code>, and <code>Semantic pixelization</code>. Here students learn how wording itself can carry argumentative distortion.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>7. Formal and structural errors</h4>
+          <h3>7. Formal and structural errors</h3>
           <p class="muted">
             Once students are comfortable with premises and conclusions, add <code>Affirming the consequent</code>, <code>Denying the antecedent</code>, <code>Undistributed middle</code>, and related structural mistakes. These work best with short argument maps rather than long prose.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>8. Integrated application</h4>
+          <h3>8. Integrated application</h3>
           <p class="muted">
             End with real articles, speeches, debates, or student essays. Ask for diagnosis, comparison, repair, and caveat awareness rather than only label matching.
           </p>
@@ -5412,43 +5411,43 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">A practical weekly rhythm</h3>
+          <h2 class="section-title">A practical weekly rhythm</h2>
           <p class="section-copy">A simple class structure often works better than elaborate activities.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Opening warm-up</h4>
+          <h3>Opening warm-up</h3>
           <p class="muted">
             Begin with one short claim on the board. Ask students to identify the pressure point in the reasoning before any fallacy names are mentioned.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Mini-lesson</h4>
+          <h3>Mini-lesson</h3>
           <p class="muted">
             Teach one primary fallacy and one or two near neighbors. Keep the explanation tight and return quickly to examples.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Comparison drill</h4>
+          <h3>Comparison drill</h3>
           <p class="muted">
             Give students 4 to 6 short passages and ask not only which label fits, but why nearby labels fail. This is usually the real bottleneck in mastery.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Repair exercise</h4>
+          <h3>Repair exercise</h3>
           <p class="muted">
             Require one rewritten claim or paragraph that removes the fallacy while preserving as much of the original point as possible.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Reflection</h4>
+          <h3>Reflection</h3>
           <p class="muted">
             End by asking where the fallacy appears in students' own thinking, media habits, or drafting patterns. This keeps the unit from becoming merely outward-facing.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Cumulative review</h4>
+          <h3>Cumulative review</h3>
           <p class="muted">
             Recycle old fallacies continuously. By mid-course, each activity should mix old and new entries so students learn discrimination rather than memorized sequence.
           </p>
@@ -5459,31 +5458,31 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Where fallacies fit in the larger course</h3>
+          <h2 class="section-title">Where fallacies fit in the larger course</h2>
           <p class="section-copy">Fallacies should sit inside a wider rational toolkit.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Connect to cognitive bias</h4>
+          <h3>Connect to cognitive bias</h3>
           <p class="muted">
             Students should see that not every reasoning failure is best described as a fallacy. Some mistakes are better understood as memory bias, salience bias, motivated reasoning, or identity-protective cognition.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Connect to probability and statistics</h4>
+          <h3>Connect to probability and statistics</h3>
           <p class="muted">
             Many fallacies only become fully clear when students have some feel for base rates, samples, uncertainty, and causal alternatives. A fallacy curriculum should therefore touch probability and statistics, even at an introductory level.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Connect to deductive and inductive structure</h4>
+          <h3>Connect to deductive and inductive structure</h3>
           <p class="muted">
             Students should learn that some fallacies are structural, some evidential, some linguistic, and some rhetorical. That distinction helps them avoid treating every weak argument as the same kind of failure.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Connect to argument repair</h4>
+          <h3>Connect to argument repair</h3>
           <p class="muted">
             In a mature critical thinking course, diagnosing a fallacy should usually be followed by the question: what would a stronger version of the claim need in order to work?
           </p>
@@ -5494,31 +5493,31 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Assessment suggestions</h3>
+          <h2 class="section-title">Assessment suggestions</h2>
           <p class="section-copy">Test more than label recall.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Identification quizzes</h4>
+          <h3>Identification quizzes</h3>
           <p class="muted">
             Use short mixed sets where the fallacy is not revealed by the page title or grouping. Students should have to diagnose from the claim itself.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Near-neighbor explanations</h4>
+          <h3>Near-neighbor explanations</h3>
           <p class="muted">
             Ask why the best label fits better than two close alternatives. This catches shallow recognition very quickly.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Repair tasks</h4>
+          <h3>Repair tasks</h3>
           <p class="muted">
             Grade whether students can produce a fairer, narrower, better-supported version of a flawed argument. This is often a better measure of real understanding than multiple choice alone.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Applied analysis</h4>
+          <h3>Applied analysis</h3>
           <p class="muted">
             Use a short op-ed, advertisement, or debate clip and ask students to quote, classify, justify, and repair. This is the closest analogue to real-world use.
           </p>
@@ -5529,31 +5528,31 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Mistakes teachers should avoid</h3>
+          <h2 class="section-title">Mistakes teachers should avoid</h2>
           <p class="section-copy">A strong unit prevents common distortions in how fallacies are taught.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Do not teach labels without cases</h4>
+          <h3>Do not teach labels without cases</h3>
           <p class="muted">
             Students remember names poorly when names are taught without live examples, comparisons, and repair exercises.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not reward smugness</h4>
+          <h3>Do not reward smugness</h3>
           <p class="muted">
             If students learn that the goal is to catch other people sounding foolish, the subject becomes rhetorically aggressive and intellectually shallow.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not flatten all weak reasoning into fallacy-talk</h4>
+          <h3>Do not flatten all weak reasoning into fallacy-talk</h3>
           <p class="muted">
             Some weak claims are merely underdeveloped, overstated, vague, or poorly evidenced without fitting a classic fallacy label cleanly.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not isolate the unit from the rest of critical thinking</h4>
+          <h3>Do not isolate the unit from the rest of critical thinking</h3>
           <p class="muted">
             The best teaching keeps fallacy study connected to evidence, probability, argument structure, bias, and intellectual humility.
           </p>
@@ -5563,7 +5562,7 @@ function buildTeachingCurriculumTheoryArticleContent(article) {
 
     <section class="detail-section section-block">
       <p class="eyebrow">Takeaway</p>
-      <h3 class="section-title">Teach fallacies as habits of diagnosis and repair, not as a museum of labels.</h3>
+      <h2 class="section-title">Teach fallacies as habits of diagnosis and repair, not as a museum of labels.</h2>
       <p class="section-copy">
         A good curriculum helps students see recurring reasoning patterns, compare near neighbors, repair weak claims, and turn the tool inward on their own thinking.
         That is how fallacy study becomes part of a genuine critical thinking course rather than a clever side topic.
@@ -5655,14 +5654,14 @@ function buildAiGemsTheoryArticleContent(article) {
       </p>
       <div class="two-column compact-columns section-block">
         <div class="note-panel">
-          <h4>What this article is for</h4>
+          <h2>What this article is for</h2>
           <p class="muted">
             The goal is to help teachers turn AI from a shortcut into a visible thinking tool. The class uses the model as a provisional analyst whose
             output must be judged, revised, and improved by students rather than simply accepted.
           </p>
         </div>
         <div class="note-panel">
-          <h4>What this method avoids</h4>
+          <h2>What this method avoids</h2>
           <p class="muted">
             It avoids the shallow classroom pattern where students paste in a passage, collect labels, and call that critical thinking. The human work here
             lies in building the prompt, auditing the output, tightening the distinctions, and deciding when the model is overreaching.
@@ -5674,34 +5673,34 @@ function buildAiGemsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Why collaborative agent-building works</h3>
+          <h2 class="section-title">Why collaborative agent-building works</h2>
           <p class="section-copy">The learning payoff comes from making the criteria public and revisable.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Students externalize their standards</h4>
+          <h3>Students externalize their standards</h3>
           <p class="muted">
             The moment students try to write the Gem's instructions, they are forced to decide what counts as good evidence for a fallacy label, what counts
             as a false positive, and how much quotation is needed to make the diagnosis fair.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Comparison becomes unavoidable</h4>
+          <h3>Comparison becomes unavoidable</h3>
           <p class="muted">
             A strong agent prompt has to say how to choose among near neighbors. That means students must clarify the differences among <code>Straw man</code>,
             <code>Red herring</code>, <code>Ad hominem</code>, <code>False equivalence</code>, and other often-confused entries rather than relying on vague familiarity.
           </p>
         </div>
         <div class="note-panel">
-          <h4>The model's mistakes become teachable moments</h4>
+          <h3>The model's mistakes become teachable moments</h3>
           <p class="muted">
             When the agent overlabels, misses a caveat, or confuses two fallacies, the class has concrete material to debug. The failure is no longer hidden
             inside a teacher lecture; it becomes a visible reasoning event the whole room can inspect.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Students practice rebuttal and repair</h4>
+          <h3>Students practice rebuttal and repair</h3>
           <p class="muted">
             A good agent does not stop with naming. It also explains the misstep, answers it in plain language, and suggests a stronger rewrite. That keeps
             the exercise pointed toward better reasoning rather than mere accusation.
@@ -5713,7 +5712,7 @@ function buildAiGemsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">A strong classroom process</h3>
+          <h2 class="section-title">A strong classroom process</h2>
           <p class="section-copy">This works as a recurring exercise inside a critical thinking course.</p>
         </div>
       </div>
@@ -5724,40 +5723,40 @@ function buildAiGemsTheoryArticleContent(article) {
       </div>
       <div class="category-grid theory-family-grid">
         <article class="note-panel theory-family-card">
-          <h4>1. Choose a manageable source</h4>
+          <h3>1. Choose a manageable source</h3>
           <p class="muted">
             Use a short editorial, op-ed paragraph, debate exchange, or opening statement. The text should be rich enough to contain real argumentative moves,
             but short enough that the class can still inspect each quoted line carefully.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>2. Build the first prompt as a group</h4>
+          <h3>2. Build the first prompt as a group</h3>
           <p class="muted">
             Draft the Gem's role, output format, and scoring rules on the board. Ask students what the agent must be prevented from doing, especially in cases
             where weak or ambiguous reasoning might tempt it into overdiagnosis.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>3. Run the agent on the same text</h4>
+          <h3>3. Run the agent on the same text</h3>
           <p class="muted">
             Have the class watch one common output rather than scattering immediately into private runs. That shared output gives everyone the same object to critique.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>4. Audit every finding</h4>
+          <h3>4. Audit every finding</h3>
           <p class="muted">
             For each fallacy the agent flags, ask: is the quote sufficient, is the label the most precise one, what nearby labels should be ruled out, and what caveat
             should be stated before we accept the diagnosis?
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>5. Revise the prompt</h4>
+          <h3>5. Revise the prompt</h3>
           <p class="muted">
             Tighten the instructions in response to the model's errors. Over time, the class learns that prompt-writing is really criteria-writing in disguise.
           </p>
         </article>
         <article class="note-panel theory-family-card">
-          <h4>6. End with human judgment</h4>
+          <h3>6. End with human judgment</h3>
           <p class="muted">
             The final class product should not be "what the model said." It should be a human-vetted set of fallacy diagnoses, scores, rebuttals, and repairs.
           </p>
@@ -5768,31 +5767,31 @@ function buildAiGemsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">What the agent should be asked to do</h3>
+          <h2 class="section-title">What the agent should be asked to do</h2>
           <p class="section-copy">A useful Gem has a narrow mission and a disciplined output.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Identify only the strongest candidates</h4>
+          <h3>Identify only the strongest candidates</h3>
           <p class="muted">
             The agent should not carpet-bomb a passage with labels. Ask it to identify only the clearest two or three fallacies unless the user specifically requests a full sweep.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Quote enough to make the diagnosis visible</h4>
+          <h3>Quote enough to make the diagnosis visible</h3>
           <p class="muted">
             Require a short, sufficient quotation for each finding. This keeps the agent from floating free of the text and makes the reasoning misstep inspectable.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Explain the dynamics, not just the label</h4>
+          <h3>Explain the dynamics, not just the label</h3>
           <p class="muted">
             A good answer says exactly how the passage moves from evidence to conclusion, where the drift happens, and why that move is too fast, too broad, too selective, or too distracted.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Score and respond</h4>
+          <h3>Score and respond</h3>
           <p class="muted">
             The agent should assign clear scores and then do something constructive: rebut the misstep in plain language, or repair the claim so it says only what the argument has earned.
           </p>
@@ -5803,34 +5802,34 @@ function buildAiGemsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Prompt components that produce organized, salient output</h3>
+          <h2 class="section-title">Prompt components that produce organized, salient output</h2>
           <p class="section-copy">The best prompts are modular: role, method, format, scoring, and response rules.</p>
         </div>
       </div>
       <div class="prompt-grid two-column compact-columns">
         <article class="note-panel prompt-card">
-          <h4>1. Role and stance</h4>
+          <h3>1. Role and stance</h3>
           <p class="muted">
             Tell the model to act like a careful classroom analyst rather than a prosecuting attorney. This single component sharply reduces overlabeling and rhetorical heat.
           </p>
           <pre class="theory-prompt-box">${roleAndStancePrompt}</pre>
         </article>
         <article class="note-panel prompt-card">
-          <h4>2. Output schema</h4>
+          <h3>2. Output schema</h3>
           <p class="muted">
             Strong outputs come from strong formatting constraints. If you want organization, specify headings, quote rules, score labels, and link fields directly.
           </p>
           <pre class="theory-prompt-box">${outputSchemaPrompt}</pre>
         </article>
         <article class="note-panel prompt-card">
-          <h4>3. Scoring rules</h4>
+          <h3>3. Scoring rules</h3>
           <p class="muted">
             Separate confidence from importance. A model may be very confident that a minor fallacy is present, or only moderately confident that a major one shapes the passage.
           </p>
           <pre class="theory-prompt-box">${scoringPrompt}</pre>
         </article>
         <article class="note-panel prompt-card">
-          <h4>4. Passage-handling rules</h4>
+          <h3>4. Passage-handling rules</h3>
           <p class="muted">
             The prompt should say how many fallacies to report, how much to quote, and when to withhold a label. Those guardrails often matter more than the fancy wording at the top.
           </p>
@@ -5842,31 +5841,31 @@ function buildAiGemsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">A useful scoring model</h3>
+          <h2 class="section-title">A useful scoring model</h2>
           <p class="section-copy">Keep the numbers simple enough for students to compare and debate.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Confidence score</h4>
+          <h3>Confidence score</h3>
           <p class="muted">
             This score answers: how well does the passage justify the label? Students can argue over whether the quotation really supports the diagnosis or whether the evidence is too thin.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Distortion score</h4>
+          <h3>Distortion score</h3>
           <p class="muted">
             This score answers: how much does that fallacy matter to the overall argument? Some fallacies are present but peripheral; others shape the whole reasoning structure.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Optional class extension</h4>
+          <h3>Optional class extension</h3>
           <p class="muted">
             If you want a richer tool, add one more score for <strong>repairability</strong>: how easy is it to salvage the argument without giving up its core point?
           </p>
         </div>
         <div class="note-panel">
-          <h4>Keep the human override explicit</h4>
+          <h3>Keep the human override explicit</h3>
           <p class="muted">
             The class should always be free to lower a score, reject a label, or replace the model's chosen fallacy with a better one. The point is calibration, not obedience.
           </p>
@@ -5877,31 +5876,31 @@ function buildAiGemsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">What to grade in the classroom</h3>
+          <h2 class="section-title">What to grade in the classroom</h2>
           <p class="section-copy">Grade the students' reasoning about the AI, not merely the AI's output.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Prompt quality</h4>
+          <h3>Prompt quality</h3>
           <p class="muted">
             Did the group write clear instructions, good output constraints, and fair caveat rules? A vague prompt usually reveals a vague understanding.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Audit quality</h4>
+          <h3>Audit quality</h3>
           <p class="muted">
             Did students catch false positives, weak quotations, and sloppy category choices? The audit is often more pedagogically valuable than the first run itself.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Rebuttal and repair quality</h4>
+          <h3>Rebuttal and repair quality</h3>
           <p class="muted">
             Did the group answer the reasoning mistake clearly and then offer a stronger formulation? This is where the exercise becomes constructive rather than merely classificatory.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Reflective accuracy</h4>
+          <h3>Reflective accuracy</h3>
           <p class="muted">
             Can students say where the agent helped, where it overreached, and what that reveals about both AI and fallacy instruction? That meta-level reflection is part of the lesson.
           </p>
@@ -5912,31 +5911,31 @@ function buildAiGemsTheoryArticleContent(article) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Risks and safeguards</h3>
+          <h2 class="section-title">Risks and safeguards</h2>
           <p class="section-copy">AI can sharpen the unit, but only if the classroom remains intellectually in charge.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>Do not let the model become the authority</h4>
+          <h3>Do not let the model become the authority</h3>
           <p class="muted">
             A Gem is a scaffold, not an oracle. Students should always be asked to justify the final judgment independently of the model's wording.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not reward overdiagnosis</h4>
+          <h3>Do not reward overdiagnosis</h3>
           <p class="muted">
             If students think more labels mean a better answer, the exercise will quickly turn into fallacy inflation. Reward precision, restraint, and clean comparison instead.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not separate fallacies from the wider toolkit</h4>
+          <h3>Do not separate fallacies from the wider toolkit</h3>
           <p class="muted">
             Some problems are really about bad statistics, weak causal design, or cognitive bias rather than classic fallacy forms. The agent should be taught to say that when needed.
           </p>
         </div>
         <div class="note-panel">
-          <h4>Do not hide the prompt from students</h4>
+          <h3>Do not hide the prompt from students</h3>
           <p class="muted">
             The prompt is the curriculum in compressed form. When students can inspect and revise it, they are learning the criteria themselves rather than merely consuming an answer.
           </p>
@@ -5946,7 +5945,7 @@ function buildAiGemsTheoryArticleContent(article) {
 
     <section class="detail-section section-block">
       <p class="eyebrow">Takeaway</p>
-      <h3 class="section-title">Treat the Gem as a collaboratively built reasoning instrument, not as a replacement for judgment.</h3>
+      <h2 class="section-title">Treat the Gem as a collaboratively built reasoning instrument, not as a replacement for judgment.</h2>
       <p class="section-copy">
         The strongest classroom use of AI is not passive extraction but collaborative calibration. Students learn logical fallacies more deeply when they must tell
         the agent what to look for, how to quote, how to compare close labels, how to score responsibly, and how to answer a fallacy in plain language once it is found.
@@ -7312,7 +7311,7 @@ function buildTheoryArticlePage(article) {
   const content = (theoryArticleBuilders[article.slug] || buildRebuttalsTheoryArticleContent)(article);
 
   return pageShell({
-    title: `${article.title} | LogFall Theory`,
+    title: `${article.searchTitle || article.title} | LogFall`,
     description: theoryArticleSeoDescription(article),
     prefix: "../../",
     currentSection: "theory",
@@ -7374,7 +7373,7 @@ function buildAssessmentIndexPage(records, categories) {
 
     <section class="detail-section">
       <p class="eyebrow">Check Yourself</p>
-      <h1 class="detail-title">A mixed 10-question assessment.</h1>
+      <h1 class="detail-title">Logical fallacies quiz</h1>
       <p class="detail-deck">
         Each set draws from the full LogFall library and mixes fallacies so visitors have to identify the reasoning mistake from the claim itself.
         Load another set anytime for a new semi-random group of examples.
@@ -7384,22 +7383,22 @@ function buildAssessmentIndexPage(records, categories) {
     <section class="panel search-panel assessment-runner-panel" data-assessment-shell data-assessment-size="10">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Mixed assessment runner</h3>
+          <h2 class="section-title">Identify the fallacy in 10 arguments</h2>
           <p class="section-copy">The assessment uses clear example claims, multiple-choice identification, and immediate answer review with links back to the relevant fallacy pages.</p>
         </div>
       </div>
       <div class="two-column compact-columns">
         <div class="note-panel">
-          <h4>How it works</h4>
+          <h3>How it works</h3>
           <p class="muted">Each run gives you 10 example claims. Choose the best fallacy label for each one, then grade the whole set at once to see your score and review the correct answers.</p>
         </div>
         <div class="note-panel">
-          <h4>What is in the mix</h4>
+          <h3>What is in the mix</h3>
           <p class="muted">Sets are drawn from all ${records.length} fallacies in LogFall, with especially common categories such as ${escapeHtml(overviewCategories)} appearing often enough to keep the assessment realistic.</p>
         </div>
       </div>
       <div class="note-panel assessment-banner" data-assessment-banner>
-        <h4>Loading your set</h4>
+        <h3>Loading your set</h3>
         <p class="muted">The assessment is preparing a mixed group of fallacy questions now.</p>
       </div>
       <div class="assessment-toolbar">
@@ -7414,7 +7413,7 @@ function buildAssessmentIndexPage(records, categories) {
       <script id="assessment-bank" type="application/json">${safeJsonForScript(assessmentBank)}</script>
       <noscript>
         <div class="note-panel search-empty">
-          <h4>JavaScript is required for this assessment</h4>
+          <h3>JavaScript is required for this assessment</h3>
           <p class="muted">This page builds a mixed quiz set in the browser. If scripting is disabled, you can still study the full reference in <a class="text-link" href="../fallacies/">All Fallacies</a>.</p>
         </div>
       </noscript>
@@ -7495,7 +7494,7 @@ function buildDialogueAssessmentIndexPage() {
 
     <section class="detail-section">
       <p class="eyebrow">Assessment</p>
-      <h1 class="detail-title">A challenging 10-dialogue test of where the fallacy is, if it is there at all.</h1>
+      <h1 class="detail-title">Logical fallacies quiz with 10 illustrated dialogues</h1>
       <p class="detail-deck">
         Each set draws from a bank of 40 difficult six-turn dialogues. In every item, there is at most one fallacy or no fallacy at all.
         Your task is to decide whether the mistake is on the left, on the right, or nowhere, and whether it is formal or informal.
@@ -7503,11 +7502,11 @@ function buildDialogueAssessmentIndexPage() {
       <div class="note-panel assessment-primer-panel">
         <div class="assessment-primer-grid">
           <div>
-            <h4>How this works</h4>
+            <h2>How this works</h2>
             <p class="muted">Each speaker gets three turns. Read the whole exchange before deciding. Some items are traps for overdiagnosis, so <strong>None</strong> is a real answer when the reasoning holds up.</p>
           </div>
           <div>
-            <h4>Answer structure</h4>
+            <h2>Answer structure</h2>
             <p class="muted">Every 10-item set is balanced by design, with 2 items in each answer class.</p>
           </div>
         </div>
@@ -7520,7 +7519,7 @@ function buildDialogueAssessmentIndexPage() {
     <section class="panel search-panel assessment-runner-panel dialogue-assessment-panel" data-dialogue-assessment-shell data-assessment-size="10">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Take the dialogue assessment</h3>
+          <h2 class="section-title">Take the dialogue assessment</h2>
           <p class="section-copy">These items are deliberately subtle. They test whether you can locate a fallacy precisely, classify its type, and resist inventing one when the exchange is actually sound. Formal fallacies go wrong in the structure of the reasoning, while informal fallacies go wrong through relevance, evidence, wording, or framing.</p>
         </div>
       </div>
@@ -7537,7 +7536,7 @@ function buildDialogueAssessmentIndexPage() {
       <script id="dialogue-assessment-bank" type="application/json">${safeJsonForScript(bankPayload)}</script>
       <noscript>
         <div class="note-panel search-empty">
-          <h4>JavaScript is required for this assessment</h4>
+          <h3>JavaScript is required for this assessment</h3>
           <p class="muted">This page builds a balanced dialogue set in the browser. If scripting is disabled, you can still study the full reference in <a class="text-link" href="../fallacies/">All Fallacies</a>.</p>
         </div>
       </noscript>
@@ -7739,7 +7738,7 @@ function buildMapPage(records, categories) {
     <section class="hero fallacy-map-hero">
       <div class="hero-panel fallacy-map-hero-panel">
         <p class="eyebrow">Interactive map</p>
-        <h1 class="hero-title">Plot fallacies by classroom traits.</h1>
+        <h1 class="hero-title">Interactive map of logical fallacies</h1>
         <p class="hero-lead">Choose any two teaching gauges, filter by category, and inspect how a fallacy behaves before opening the full LogFall entry.</p>
         <div class="hero-actions">
           <a class="button primary" href="#fallacy-map">Explore the map</a>
@@ -7748,8 +7747,8 @@ function buildMapPage(records, categories) {
       </div>
       <aside class="note-panel fallacy-map-primer" aria-label="Available dimensions">
         <p class="eyebrow">Four dimensions</p>
-        <h3>Use the map as a comparison lens, not a measurement instrument.</h3>
-        <p>The dots use the same editorial 0-100 teaching gauges already shown on LogFall entries.</p>
+        <h2>How to compare fallacies on the map</h2>
+        <p>Each dot represents a fallacy. The 0–100 ratings are editorial estimates for classroom comparison. They do not measure how often a fallacy occurs in the real world.</p>
         <div class="fallacy-map-dimension-list">
           ${mapDimensions
             .map(
@@ -7765,7 +7764,7 @@ function buildMapPage(records, categories) {
       <div class="fallacy-map-heading">
         <div>
           <p class="eyebrow">Scatter plot</p>
-          <h2>Interactive fallacy map</h2>
+          <h2>Compare fallacies</h2>
           <p>Hover, focus, or click a dot to inspect it. Choose any two dimensions, isolate one category, or find a specific fallacy.</p>
         </div>
         <span class="fallacy-map-count" data-map-count>Loading fallacies...</span>
@@ -7878,21 +7877,22 @@ function buildAllFallaciesPage(records, categories, posterAssets) {
     <section class="panel search-panel">
       <div class="section-header">
         <div>
-          <h1 class="section-title">All fallacies</h1>
-          <p class="section-copy">Search by name, alias, definition, example, or case-study wording, then narrow the list by category.</p>
+          <h1 class="section-title">List of ${records.length} logical fallacies with examples</h1>
+          <p class="section-copy">How many logical fallacies are there? The count depends on how you group related mistakes. LogFall lists ${records.length} entries in ${categories.length} <a class="text-link" href="../categories/">categories</a>. A single argument can fit more than one category.</p>
+          <p class="section-copy">Search by name or keyword. Open an example here, or select a fallacy to see how to respond.</p>
         </div>
       </div>
       <div class="search-row">
-        <input class="search-input" type="search" placeholder="Search fallacies, aliases, or keywords..." data-search-input />
-        <select class="search-select" data-category-filter>
+        <input class="search-input" type="search" aria-label="Search fallacies" placeholder="Search fallacies, aliases, or keywords..." data-search-input />
+        <select class="search-select" aria-label="Category" data-category-filter>
           <option value="">All categories</option>
           ${options}
         </select>
-        <select class="search-select" data-difficulty-filter>
+        <select class="search-select" aria-label="Difficulty" data-difficulty-filter>
           <option value="">All difficulty levels</option>
           ${difficultyOptions}
         </select>
-        <select class="search-select" data-classroom-filter>
+        <select class="search-select" aria-label="Classroom level" data-classroom-filter>
           <option value="">All classroom levels</option>
           ${classroomOptions}
         </select>
@@ -7900,7 +7900,7 @@ function buildAllFallaciesPage(records, categories, posterAssets) {
       </div>
       <div class="search-meta" data-search-count role="status" aria-live="polite">${records.length} of ${records.length} fallacies shown</div>
       <div class="note-panel search-empty hidden" data-search-empty>
-        <h4>No matches yet</h4>
+        <strong>No matches yet</strong>
         <p class="muted">Try a broader keyword, clear the current filters, or browse by category to compare nearby mistakes.</p>
       </div>
     </section>
@@ -7908,6 +7908,7 @@ function buildAllFallaciesPage(records, categories, posterAssets) {
     ${renderFamilyGuide(buildFamilyProfiles(records), "../families/", { collapsed: true })}
 
     <section class="section-block">
+      <h2 class="section-title list-heading">Fallacies in alphabetical order</h2>
       <div class="fallacy-grid" id="glossary" data-fallacy-grid>
         ${records.map((record) => renderFallacyCard(record, "../", { showPoster: true, posterAssets })).join("")}
       </div>
@@ -8032,21 +8033,22 @@ function buildFamilyPage(familyProfile, records, posterAssets) {
       <p class="detail-deck">${escapeHtml(familyProfile.description)}</p>
       <div class="meta-grid section-block">
         <div class="note-panel">
-          <h4>Entries</h4>
+          <h2>Entries</h2>
           <p class="muted">${familyProfile.count} fallacies in this family.</p>
         </div>
         <div class="note-panel">
-          <h4>Quick family question</h4>
+          <h2>Quick family question</h2>
           <p class="muted">${escapeHtml(familyPromptForName(familyProfile.name))}</p>
         </div>
         <div class="note-panel">
-          <h4>Family vs. category</h4>
+          <h2>Family vs. category</h2>
           <p class="muted">A family is the broad umbrella that gives a fallacy its main home. Categories are the narrower diagnostic tags, so the same fallacy can appear in multiple categories while still belonging to one family.</p>
         </div>
       </div>
     </section>
 
     <section class="section-block">
+      <h2 class="section-title list-heading">Definitions and examples</h2>
       <div class="fallacy-grid">
         ${members.map((record) => renderFallacyCard(record, "../../", { showPoster: true, posterAssets })).join("")}
       </div>
@@ -8054,7 +8056,7 @@ function buildFamilyPage(familyProfile, records, posterAssets) {
   `;
 
   return pageShell({
-    title: `${familyProfile.name}: Logical Fallacy Family | LogFall`,
+    title: `${familyProfile.name}: Examples | LogFall`,
     description: `Browse all ${familyProfile.count} members of the ${familyProfile.name} family, with definitions, examples, and related reasoning mistakes.`,
     prefix: "../../",
     currentSection: "fallacies",
@@ -8113,15 +8115,15 @@ function buildCategoriesIndexPage(categories) {
     <section class="section-block">
       <div class="section-header">
         <div>
-          <h1 class="section-title">Taxonomy categories</h1>
-          <p class="section-copy">Categories are diagnostic tags for the main way reasoning goes wrong, not topic labels or ideologies. Unlike families, they are not exclusive, so one fallacy can sit in several categories at once.</p>
+          <h1 class="section-title">Types of logical fallacies</h1>
+          <p class="section-copy">Browse ${categories.length} categories by the kind of mistake an argument makes. A fallacy can appear in more than one category. You can also <a class="text-link" href="../fallacies/">search the full list of logical fallacies</a>.</p>
         </div>
       </div>
       <div class="category-grid">
         ${categories
           .map(
             (category) => `<article class="category-card">
-              <h3><a href="${category.slug}/">${escapeHtml(category.name)}</a></h3>
+              <h2><a href="${category.slug}/">${escapeHtml(category.name)} fallacies</a></h2>
               <p class="card-copy">${escapeHtml(category.description)}</p>
               <div class="pill-row"><span class="pill pill-${escapeHtml(category.name)}">${category.count} entries</span></div>
             </article>`,
@@ -8195,13 +8197,13 @@ function buildCategoryPage(category, records, posterAssets) {
 
     <section class="detail-section category-hero-panel">
       <p class="eyebrow">Category</p>
-      <h1 class="detail-title">${escapeHtml(category.name)}</h1>
+      <h1 class="detail-title">${escapeHtml(category.name)} fallacies</h1>
       <p class="detail-deck">${escapeHtml(category.description)}</p>
       <div class="category-primer-grid section-block">
         <div class="note-panel category-primer-main">
           <div class="category-primer-top">
             <div>
-              <h4>How to spot it</h4>
+              <h2>How to spot it</h2>
               <p class="category-primer-stat">${members.length} fallacies in this category.</p>
             </div>
             <span class="category-count-badge" aria-label="${members.length} entries">${members.length}</span>
@@ -8214,13 +8216,14 @@ function buildCategoryPage(category, records, posterAssets) {
           </div>
         </div>
         <div class="note-panel category-primer-side">
-          <h4>Category vs. family</h4>
+          <h2>Category vs. family</h2>
           <p class="muted">A category is a diagnostic lens, so a fallacy may appear in more than one category. A family is the broader umbrella that gives the fallacy its single main home.</p>
         </div>
       </div>
     </section>
 
     <section class="section-block">
+      <h2 class="section-title list-heading">Definitions and examples</h2>
       <div class="fallacy-grid">
         ${members.map((record) => renderFallacyCard(record, "../../", { showPoster: true, posterAssets })).join("")}
       </div>
@@ -8228,7 +8231,7 @@ function buildCategoryPage(category, records, posterAssets) {
   `;
 
   return pageShell({
-    title: `${category.name} Fallacies with Definitions and Examples | LogFall`,
+    title: `${category.count} ${category.name} Fallacies with Examples | LogFall`,
     description: categorySeoDescription(category),
     prefix: "../../",
     currentSection: "categories",
@@ -8279,13 +8282,16 @@ function buildCategoryPage(category, records, posterAssets) {
 }
 
 function buildDetailPage(record, records, categoryProfiles, posterAssets, byteseismicCrossrefs, slugfesterCrossrefs) {
-  const related = relatedFallacies(record, records);
+  const guide = guides[record.slug];
+  const aliases = referenceAliases(record);
+  const comparisons = guide.compare.map((slug) => records.find((item) => item.slug === slug));
+  const related = relatedFallacies(record, records).filter((item) => !comparisons.includes(item));
   const prompts = record.categories.map((category) => diagnosticPrompts[category]).filter(Boolean);
   const poster = posterForRecord(record, posterAssets);
-  const referenceMeta = renderReferenceMeta(record, prompts);
+  const referenceMeta = renderReferenceMeta(record, prompts, aliases);
   const profileReferenceMarkup = poster
     ? `<div class="profile-reference">
-          <p class="eyebrow">Reference</p>
+          <h2 class="eyebrow">Reference</h2>
           ${referenceMeta}
         </div>`
     : "";
@@ -8301,15 +8307,15 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         <p class="eyebrow">Fallacy profile</p>
         <h1 class="detail-title" id="term">${escapeHtml(record.name)}</h1>
         <p class="detail-deck">${escapeHtml(record.definition)}</p>
-        ${renderPills(record.categories)}
+        ${renderPills(record.categories, "../../categories/")}
         <div class="detail-grid">
           <div class="note-panel">
-            <p class="detail-card-label">Definition</p>
-            <p class="detail-card-value">${escapeHtml(record.definition)}</p>
+            <h2 class="detail-card-label" id="example">Example</h2>
+            <p class="detail-card-value">${escapeHtml(record.example)}</p>
           </div>
           <div class="note-panel">
-            <p class="detail-card-label">Illustrative example</p>
-            <p class="detail-card-value">${escapeHtml(record.example)}</p>
+            <h2 class="detail-card-label" id="response">How to respond</h2>
+            <p class="detail-card-value">${escapeHtml(guide.response)}</p>
           </div>
         </div>
         ${renderRhetoricGaugeSection(record, "../../")}${profileReferenceMarkup}
@@ -8321,31 +8327,17 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         poster
           ? renderPosterIllustration(record, "../../", poster)
           : `<aside class="detail-section">
-        <p class="eyebrow">Reference</p>
-        <div class="meta-grid reference-meta-grid">
-          ${renderFamilyPanel(record, "../../")}
-          ${
-            record.aliases.length
-              ? `<div class="note-panel">
-            <h4>Aliases</h4>
-            <p class="muted">${escapeHtml(record.aliases.join(", "))}</p>
-          </div>`
-              : ""
-          }
-          <div class="note-panel">
-            <h4>Quick check</h4>
-            <p class="muted">${escapeHtml(prompts[0] || "Ask what evidence or reasoning step is doing too much work.")}</p>
-          </div>
-        </div>
+        <h2 class="eyebrow">Reference</h2>
+        ${referenceMeta}
       </aside>`
       }
     </section>
 
     ${renderAnalogyRebuttalSection(record)}
 
-    ${renderCaveatSection(record, records)}
+    ${renderCaveatSection(record, guide)}
 
-    ${renderConfusionSection(record, records, "../../")}
+    ${renderConfusionSection(comparisons)}
 
     ${renderArgumentMapSection(record)}
 
@@ -8358,7 +8350,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         ? `<section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Questions to ask</h3>
+          <h2 class="section-title">Questions to ask</h2>
           <p class="section-copy">Use these category-based prompts to audit similar arguments.</p>
         </div>
       </div>
@@ -8366,7 +8358,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         ${prompts
           .map(
             (prompt, index) => `<div class="note-panel">
-              <h4>Prompt ${index + 1}</h4>
+              <h3>Prompt ${index + 1}</h3>
               <p class="muted">${escapeHtml(prompt)}</p>
             </div>`,
           )
@@ -8381,7 +8373,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         ? `<section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Case studies</h3>
+          <h2 class="section-title">Case studies</h2>
           <p class="section-copy">Each case study explains why the example fits the fallacy and links back to its source whenever source information is available.</p>
         </div>
       </div>
@@ -8401,7 +8393,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         ? `<section class="section-block">
       <div class="section-header">
         <div>
-          <h3 class="section-title">Related fallacies</h3>
+          <h2 class="section-title">Related fallacies</h2>
           <p class="section-copy">Nearby entries chosen by shared categories and family resemblance.</p>
         </div>
       </div>
@@ -8426,7 +8418,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
       record.name,
       seoFallacyKeyword(record),
       "logical fallacy",
-      ...record.aliases.slice(0, 3),
+      ...aliases.slice(0, 3),
       ...record.categories.map((category) => `${category.toLowerCase()} logical fallacies`),
     ],
     structuredData: [
@@ -8450,7 +8442,7 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         mainEntity: {
           ...definedTermReference(record),
           description: record.definition,
-          alternateName: record.aliases.length ? record.aliases : undefined,
+          alternateName: aliases.length ? aliases : undefined,
           inDefinedTermSet: { "@id": absoluteUrl("fallacies/#glossary") },
           termCode: record.slug,
         },
@@ -8460,13 +8452,13 @@ function buildDetailPage(record, records, categoryProfiles, posterAssets, bytese
         path: `fallacies/${record.slug}/`,
         description: fallacySeoDescription(record),
         about: [record.name, ...record.categories],
-        teaches: [record.name, ...record.aliases],
+        teaches: [record.name, ...aliases],
         learningResourceType: ["Reference", "Practice tool"],
         educationalUse: ["teaching", "self-study"],
         keywords: [
           record.name,
           seoFallacyKeyword(record),
-          ...record.aliases.slice(0, 3),
+          ...aliases.slice(0, 3),
           ...record.categories.map((category) => `${category.toLowerCase()} logical fallacies`),
         ],
       }),
@@ -8752,6 +8744,14 @@ async function main() {
     await fs.readFile(posterCaptionsPath, "utf8").catch(() => '{"captions": {}}'),
   );
   posterCaptionOverrides = posterCaptionsPayload.captions || {};
+  const slugs = new Set(payload.records.map((record) => record.slug));
+  for (const slug of slugs) {
+    const guide = guides[slug];
+    if (!guide?.response?.trim() || guide.compare?.length !== 2 || new Set(guide.compare).size !== 2 ||
+        guide.compare.some((target) => target === slug || !slugs.has(target))) {
+      throw new Error(`Check the response and two comparison links for ${slug} in data/fallacy_guides.json`);
+    }
+  }
   const records = payload.records.map((record) => ({
     ...record,
     categories: normalizeRecordCategories(record),

@@ -23,6 +23,8 @@ GitHub Pages serves logfall.com from the root of `main`. Verify publication with
 - Adjust families, categories, aliases, and editorial data in `data/editorial_overrides.json`.
 - Add rationality/practice content in `data/rationality_enrichment.json` when needed.
 - Add or update the poster caption in `data/poster_captions.json`.
+- In `data/fallacy_guides.json`, use the entry’s URL name as the key. Write a `response` to its specific example and choose two other entries for `compare`. Review the response whenever the example changes. Optional fields include `title` (without the site name), `description`, `aliases`, `boundary`, `contrast` and dictionary `references`. The workbook and quiz bank keep their original source data.
+- For website-only changes to the guides, run `node scripts/build.mjs --site-only` so the index and comparison pages stay in sync.
 - Rebuild with `node scripts/build.mjs`.
 
 ### Update Case Studies

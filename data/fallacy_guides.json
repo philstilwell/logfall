@@ -1,0 +1,1145 @@
+{
+  "absence-of-evidence-fallacy": {
+    "response": "What traces would the scheme have left? If these audits would probably have found them, the empty results count against the claim.",
+    "compare": [
+      "argument-from-ignorance",
+      "argument-from-silence"
+    ],
+    "description": "When does absence of evidence count as evidence of absence? See how the odds of detecting a trace change what a failed search tells you.",
+    "boundary": "If a camera covered only one of three entrances, an empty recording tells us little about whether a visitor entered the building.",
+    "contrast": "Suppose every entrance had a working camera and we checked the full recording. Finding no visitor would now count against the claim that one entered. The difference is the chance of detecting the visitor."
+  },
+  "abstraction-denial": {
+    "response": "Individual purchases are exactly where we can look for inflation. How much of a family’s pay buys the same basket of goods a year later?",
+    "compare": [
+      "reification",
+      "abstraction-fallacy"
+    ]
+  },
+  "abstraction-fallacy": {
+    "response": "What kept the doubling going in the past? Which of those conditions can we count on for the next generation of chips?",
+    "compare": [
+      "abstraction-denial",
+      "linearity-fallacy"
+    ],
+    "description": "The abstraction fallacy turns an observed pattern into an unbreakable rule. See what goes wrong when someone treats Moore’s Law as a guarantee."
+  },
+  "ad-hominem": {
+    "response": "Suppose a factory worker presented the same figures. Which part of the tariff calculation would you dispute?",
+    "compare": [
+      "appeal-to-motive",
+      "poisoning-the-well"
+    ],
+    "description": "An ad hominem attack targets the person making an argument. See how to bring a debate back to the evidence and when credibility matters.",
+    "title": "Ad Hominem Fallacy: Examples and Responses",
+    "aliases": [
+      "ad hominem fallacy"
+    ]
+  },
+  "affirmative-conclusion-from-a-negative-premise": {
+    "response": "A named source could still pass on a rumor. How did this person learn what happened, and can anyone verify it independently?",
+    "compare": [
+      "denying-the-antecedent",
+      "exclusive-premises"
+    ],
+    "description": "A negative premise can rule out one group without proving membership in another. Test the reasoning with an example about anonymous sources.",
+    "title": "Affirmative Conclusion from a Negative Premise"
+  },
+  "affirming-a-disjunct": {
+    "response": "Could an editor have cut the clip in a way that misleads viewers? If so, both descriptions fit.",
+    "compare": [
+      "false-dilemma",
+      "denying-the-correlative"
+    ]
+  },
+  "affirming-the-consequent": {
+    "response": "What else could distort the hands? Check the original footage and how the clip was processed before deciding how it was made.",
+    "compare": [
+      "denying-the-antecedent",
+      "undistributed-middle"
+    ]
+  },
+  "all-or-nothing-fallacy": {
+    "response": "Which findings depend on the error? Correct it, then check whether the independently supported findings still hold up.",
+    "compare": [
+      "false-dilemma",
+      "composition-fallacy"
+    ],
+    "description": "The all-or-nothing fallacy treats one flaw as grounds to reject a whole argument, or one good point as grounds to accept it all. See a worked example."
+  },
+  "anecdotal-fallacy": {
+    "response": "Some smokers live long lives even if smoking raises risk. How often do comparable groups of smokers and nonsmokers reach that age?",
+    "compare": [
+      "hasty-generalization",
+      "misleading-vividness"
+    ],
+    "description": "The anecdotal fallacy gives a personal story more weight than the wider evidence. See how to respond to a vivid example without dismissing it.",
+    "aliases": [
+      "testimonial fallacy"
+    ],
+    "boundary": "One verified case can refute a claim about everyone. A smoker who lives to ninety-two would disprove the claim that no smoker reaches ninety.",
+    "contrast": "A claim about increased risk allows for exceptions. To test it, we need to know how frequently the outcome occurs in comparable groups."
+  },
+  "appeal-to-accomplishment": {
+    "response": "Building a company takes skill. What research on nutrition supports her specific claim about aging?",
+    "compare": [
+      "appeal-to-authority",
+      "appeal-to-wealth"
+    ]
+  },
+  "appeal-to-authority": {
+    "response": "What did the surgeon mean by “works”? Which studies measured that outcome in people like the ones this supplement is marketed to?",
+    "compare": [
+      "appeal-to-accomplishment",
+      "false-attribution"
+    ],
+    "description": "When is it a fallacy to cite an expert? Compare a celebrity endorsement with relevant expertise and learn what evidence to ask for."
+  },
+  "appeal-to-consequences": {
+    "response": "The cost matters when we choose a response. Which measurement or prediction do you think the scientists got wrong?",
+    "compare": [
+      "wishful-thinking",
+      "appeal-to-fear"
+    ]
+  },
+  "appeal-to-emotion": {
+    "response": "I care about those children too. Which provision would help them, and how would we know whether it worked?",
+    "compare": [
+      "appeal-to-pity",
+      "appeal-to-fear"
+    ],
+    "description": "An appeal to emotion becomes fallacious when a feeling takes the place of evidence. See how to acknowledge the concern and test the claim."
+  },
+  "appeal-to-fear": {
+    "response": "Which threat would this bill prevent, how would it do so, and what makes a vote tonight essential?",
+    "compare": [
+      "argumentum-ad-baculum",
+      "appeal-to-emotion"
+    ]
+  },
+  "appeal-to-flattery": {
+    "response": "Let’s give your theory the same scrutiny as the official account. What observation would favor yours over the alternatives?",
+    "compare": [
+      "appeal-to-emotion",
+      "appeal-to-ridicule"
+    ],
+    "description": "An appeal to flattery uses praise to win agreement. Learn to spot the missing evidence when someone says you’re too clever to disagree."
+  },
+  "appeal-to-motive": {
+    "response": "The funding is worth checking. Which choices in the design or analysis might favor landlords, and what do independent studies find?",
+    "compare": [
+      "ad-hominem",
+      "genetic-fallacy"
+    ]
+  },
+  "appeal-to-nature": {
+    "response": "What happens at the doses people actually take? We need comparable evidence about benefits and harms for both options.",
+    "compare": [
+      "naturalistic-fallacy",
+      "appeal-to-tradition"
+    ]
+  },
+  "appeal-to-novelty": {
+    "response": "What can students do after using the new platform? Compare their work with that of similar students taught the old way.",
+    "compare": [
+      "appeal-to-tradition",
+      "chronological-snobbery"
+    ]
+  },
+  "appeal-to-pity": {
+    "response": "I understand what’s at stake. Can you show me where your work meets the passing criteria, or is there a separate hardship appeal?",
+    "compare": [
+      "appeal-to-emotion",
+      "appeal-to-consequences"
+    ]
+  },
+  "appeal-to-poverty": {
+    "response": "His experience may reveal costs others overlook. How well does his explanation account for what happens in other households?",
+    "compare": [
+      "appeal-to-wealth",
+      "anecdotal-fallacy"
+    ]
+  },
+  "appeal-to-probability": {
+    "response": "How likely is a big win, how much could the other bets lose, and what would you have left overall?",
+    "compare": [
+      "gambler-s-fallacy",
+      "fallacy-of-necessity"
+    ]
+  },
+  "appeal-to-ridicule": {
+    "response": "Take an ordinary case like a location history shared without permission. What risks do you think that creates?",
+    "compare": [
+      "ad-hominem",
+      "appeal-to-spite"
+    ]
+  },
+  "appeal-to-spite": {
+    "response": "Who actually benefits, who pays, and how do those effects compare with the alternatives? Would the answer change if the graduates were gracious?",
+    "compare": [
+      "appeal-to-emotion",
+      "appeal-to-ridicule"
+    ]
+  },
+  "appeal-to-tradition": {
+    "response": "What purpose does the opening serve, and how well does it serve the students at this school today?",
+    "compare": [
+      "appeal-to-novelty",
+      "argumentum-ad-populum"
+    ]
+  },
+  "appeal-to-wealth": {
+    "response": "What evidence connects the proposed policy to better health outcomes? We can check that regardless of who owns the company.",
+    "compare": [
+      "appeal-to-accomplishment",
+      "appeal-to-poverty"
+    ]
+  },
+  "argument-from-fallacy": {
+    "response": "Let’s correct that figure. What do other indicators, such as vacancy rates and waiting lists, tell us about available housing?",
+    "compare": [
+      "empty-refutation",
+      "redeeming-illogic-with-evidence"
+    ]
+  },
+  "argument-from-ignorance": {
+    "response": "Do we know where the memo came from? Until we can check its origin, both a genuine document and a convincing fake remain possible.",
+    "compare": [
+      "absence-of-evidence-fallacy",
+      "argument-from-silence"
+    ]
+  },
+  "argument-from-incredulity": {
+    "response": "Which observation about consciousness would a soul explain better, and how could we tell the two explanations apart?",
+    "compare": [
+      "argument-from-ignorance",
+      "demanding-a-mechanism"
+    ]
+  },
+  "argument-from-repetition": {
+    "response": "How many independent sources are there? A hundred posts could all trace back to the same unverified allegation.",
+    "compare": [
+      "argumentum-ad-populum",
+      "witness-chain"
+    ]
+  },
+  "argument-from-silence": {
+    "response": "Did the agency see the thread, and does it normally answer claims like this? Silence means little if we’d expect it either way.",
+    "compare": [
+      "argument-from-ignorance",
+      "absence-of-evidence-fallacy"
+    ]
+  },
+  "argumentum-ad-baculum": {
+    "response": "The contract explains why I might feel pressure to agree. What reason would you give someone whose job was secure?",
+    "compare": [
+      "appeal-to-fear",
+      "appeal-to-consequences"
+    ]
+  },
+  "argumentum-ad-populum": {
+    "response": "What did people measure before and after using the protocol, and how did the results compare with a group that skipped it?",
+    "compare": [
+      "argument-from-repetition",
+      "appeal-to-tradition"
+    ],
+    "description": "An appeal to popularity treats widespread belief as proof. See an example of the bandwagon fallacy and how to check the claim behind it.",
+    "title": "Appeal to Popularity (Argumentum ad Populum)"
+  },
+  "artificial-negation": {
+    "response": "I’m withholding judgment. What evidence would help us decide whether ghosts exist?",
+    "compare": [
+      "false-dilemma",
+      "demanding-negative-proof"
+    ],
+    "description": "Artificial negation turns “I’m unconvinced” into “I know it’s false.” See why withholding belief differs from denying a claim."
+  },
+  "association-fallacy": {
+    "response": "The donations give us a reason to check for conflicts of interest. Which provision benefits a donor, and what evidence suggests a deal?",
+    "compare": [
+      "genetic-fallacy",
+      "ad-hominem"
+    ],
+    "description": "The association fallacy judges a claim by who supports it. See guilt by association in a housing debate and learn when a connection matters.",
+    "title": "Association Fallacy: Guilt by Association Explained",
+    "boundary": "A donor who helped write a clause that benefits their company gives us a specific conflict to investigate. Simply finding their name on a list of supporters tells us far less.",
+    "contrast": "The same mistake can work in someone’s favor. A respected charity might endorse the housing proposal. Its good reputation alone cannot tell us whether the plan will lower rents."
+  },
+  "bare-assertion-fallacy": {
+    "response": "Which figure looks wrong? How does it differ from the underlying records, and what points to deliberate manipulation?",
+    "compare": [
+      "argument-from-repetition",
+      "confidence-as-a-validator"
+    ]
+  },
+  "base-rate-fallacy": {
+    "response": "Out of 10,000 transactions, how many are fraudulent? Of the alerts, how many flag real fraud and how many flag legitimate purchases?",
+    "compare": [
+      "prosecutor-s-fallacy",
+      "conjunction-fallacy"
+    ],
+    "description": "The base rate fallacy ignores how common something is to begin with. See how an accurate fraud filter can still raise many false alarms."
+  },
+  "begging-the-question": {
+    "response": "How often has this source made predictions we could check? An independent track record would give us a reason to trust it.",
+    "compare": [
+      "bare-assertion-fallacy",
+      "definist-fallacy"
+    ],
+    "description": "Begging the question assumes what the argument is supposed to prove. Follow a circular argument about a trusted source and see how to break the circle."
+  },
+  "bottom-up-condemnation": {
+    "response": "How has this board member voted on similar programs? Their proposals and voting record could tell us more than their industry.",
+    "compare": [
+      "ecological-fallacy",
+      "division-fallacy"
+    ]
+  },
+  "bottom-up-justification": {
+    "response": "What checks does she use before publishing a claim, and how has she handled mistakes in the past?",
+    "compare": [
+      "division-fallacy",
+      "bottom-up-condemnation"
+    ]
+  },
+  "broken-window-fallacy": {
+    "response": "Without the storm, the town would still have its boardwalk. What else could it have built with the money now going to repairs?",
+    "compare": [
+      "incomplete-comparison",
+      "single-cause-fallacy"
+    ],
+    "description": "The broken window fallacy counts the jobs created by repairs but overlooks what else the money could buy. Compare two futures for a damaged boardwalk."
+  },
+  "cherry-picking": {
+    "response": "Why choose that month? Show the whole trend and compare what wages could buy before and after the change.",
+    "compare": [
+      "sharpshooter-fallacy",
+      "survivorship-bias"
+    ],
+    "description": "Cherry picking means selecting evidence that favors a claim while leaving out evidence that weakens it. See how one month of data can mislead.",
+    "title": "Cherry Picking Fallacy: Definition and Examples",
+    "aliases": [
+      "cherry picking fallacy",
+      "cherry-picking"
+    ],
+    "boundary": "A report about one month can reasonably focus on that month. The problem starts when the selected month is offered as proof of a wider recovery.",
+    "contrast": "Ask whether the same rule for choosing a month would have been used if the data had been unfavorable. A date chosen in advance gives us a different reason to trust the comparison."
+  },
+  "chronological-snobbery": {
+    "response": "Which premise has later evidence overturned? Let’s examine what the ancient philosopher actually argued.",
+    "compare": [
+      "genetic-fallacy",
+      "appeal-to-novelty"
+    ]
+  },
+  "circular-cause-and-consequence": {
+    "response": "A small audience might discourage new users. What happened when a group tried the app together, and how many came back?",
+    "compare": [
+      "begging-the-question",
+      "wrong-causal-direction"
+    ],
+    "description": "A feedback loop can keep a problem going without fully explaining it. See why attracting the first users might still leave an app unpopular."
+  },
+  "composition-fallacy": {
+    "response": "How well do the features work together? A useful shortcut in one tool could interfere with another when both are active.",
+    "compare": [
+      "division-fallacy",
+      "faulty-generalization"
+    ]
+  },
+  "confidence-as-a-validator": {
+    "response": "What led you to feel so certain? Give me a reason I could check even if I didn’t share that feeling.",
+    "compare": [
+      "bare-assertion-fallacy",
+      "wishful-thinking"
+    ]
+  },
+  "conjunction-fallacy": {
+    "response": "Count every climate activist, including vegans. How could the vegans in that group outnumber the entire group?",
+    "compare": [
+      "base-rate-fallacy",
+      "appeal-to-probability"
+    ]
+  },
+  "contextomy": {
+    "response": "What did the scientist call uncertain? The estimate could be imprecise even if the evidence for the underlying theory is strong.",
+    "compare": [
+      "straw-man-argument",
+      "cherry-picking"
+    ],
+    "description": "Contextomy means quoting someone out of context in a way that changes their meaning. See how a single word can misrepresent a scientist’s claim.",
+    "title": "Contextomy: Quoting Out of Context"
+  },
+  "continuum-fallacy": {
+    "response": "What impression would viewers take away from the whole ad? We can compare that impression with the facts even if no single word crosses a line.",
+    "compare": [
+      "false-dilemma",
+      "denial-of-the-epistemic-gradient"
+    ]
+  },
+  "correlation-is-not-causation": {
+    "response": "Did scores also rise in similar classes without the tool? Compare changes in teaching staff, students and tutoring hours across both groups.",
+    "compare": [
+      "post-hoc-ergo-propter-hoc",
+      "wrong-causal-direction"
+    ],
+    "description": "Why doesn’t correlation prove causation? Use a school’s test scores to check competing explanations and see what a comparison group can tell you."
+  },
+  "definist-fallacy": {
+    "response": "Could a law ever be unjust? If that question is open, we need a reason to equate legal permission with justice.",
+    "compare": [
+      "begging-the-question",
+      "equivocation"
+    ]
+  },
+  "demanding-a-mechanism": {
+    "response": "Can other teams reproduce the pattern? We can check whether it happens while we investigate how it happens.",
+    "compare": [
+      "argument-from-incredulity",
+      "argument-from-ignorance"
+    ],
+    "description": "Demanding a mechanism becomes a fallacy when someone dismisses strong evidence for a pattern solely because its cause is still unclear."
+  },
+  "demanding-negative-proof": {
+    "response": "Which clip gives positive evidence of a plot? An unexplained detail can remain an open question while we check your claim.",
+    "compare": [
+      "negative-proof-fallacy",
+      "argument-from-ignorance"
+    ],
+    "description": "Demanding negative proof shifts the burden of proof to a critic. See how to ask for evidence when someone challenges you to disprove a claim."
+  },
+  "denial-of-the-epistemic-gradient": {
+    "response": "How much confidence does the evidence warrant? We could agree that consciousness is possible while disagreeing about how likely it is.",
+    "compare": [
+      "false-dilemma",
+      "continuum-fallacy"
+    ],
+    "description": "Denial of the epistemic gradient forces degrees of confidence into a yes-or-no choice. See how to express uncertainty about AI consciousness.",
+    "title": "Denial of the Epistemic Gradient Explained"
+  },
+  "denying-a-remote-hypothetical": {
+    "response": "Does the rule apply in every case, or just in ordinary circumstances? A rare exception tests the first claim even if it hardly affects the second.",
+    "compare": [
+      "no-true-scotsman",
+      "overwhelming-exception"
+    ],
+    "description": "A rare hypothetical can test a universal rule. Learn when dismissing an unlikely case leaves a counterexample unanswered."
+  },
+  "denying-the-antecedent": {
+    "response": "Peer review is one reason to take a report seriously. What if its data are public and several teams independently reproduced the result?",
+    "compare": [
+      "affirming-the-consequent",
+      "affirmative-conclusion-from-a-negative-premise"
+    ]
+  },
+  "denying-the-correlative": {
+    "response": "What agreement did the partners have, and did anyone break it? We can answer that separately from whether they stayed together.",
+    "compare": [
+      "no-true-scotsman",
+      "suppressed-correlative"
+    ]
+  },
+  "division-fallacy": {
+    "response": "How is the university’s money allocated? A large endowment can coexist with a department that can barely cover salaries.",
+    "compare": [
+      "composition-fallacy",
+      "ecological-fallacy"
+    ]
+  },
+  "ecological-fallacy": {
+    "response": "What range of scores produced that average? A student near the bottom of a high-scoring district may still need extra support.",
+    "compare": [
+      "division-fallacy",
+      "bottom-up-condemnation"
+    ]
+  },
+  "empty-refutation": {
+    "response": "Which claim did someone check, what evidence did they find, and where can we read the analysis?",
+    "compare": [
+      "bare-assertion-fallacy",
+      "argument-from-fallacy"
+    ]
+  },
+  "epistemic-ontological-conflation": {
+    "response": "Could the ritual calm people through expectation alone? What would we observe only if the proposed force were real?",
+    "compare": [
+      "wishful-thinking",
+      "appeal-to-consequences"
+    ],
+    "description": "Believing in something can have real effects. Epistemic/ontological conflation mistakes those effects for evidence that the belief is true.",
+    "title": "Epistemic/Ontological Conflation Explained"
+  },
+  "equivocation": {
+    "response": "What does “learn” mean in each case? Describe what changed in the model and in the student, then compare those changes directly.",
+    "compare": [
+      "equivocation-fallacy",
+      "four-terms-fallacy"
+    ],
+    "description": "Equivocation changes the meaning of a key word during an argument. Compare two uses of “learn” and see how the switch affects the conclusion.",
+    "title": "Equivocation: When a Word Changes Meaning",
+    "boundary": "Two meanings can coexist harmlessly. The problem arises when a conclusion depends on treating the meanings as interchangeable.",
+    "contrast": "Try replacing each use of “learn” with its intended meaning. A model adjusts its parameters. A student might grasp why a proof works. Repeating the verb made those activities sound more alike than the argument has shown."
+  },
+  "equivocation-fallacy": {
+    "response": "Does “understand” mean producing a relevant reply or having a human experience of meaning? What supports the stronger claim?",
+    "compare": [
+      "equivocation",
+      "definist-fallacy"
+    ],
+    "description": "See how a modest claim about what a chatbot “understands” can turn into a claim about human-like understanding. Compare two senses of one word.",
+    "title": "Equivocation Fallacy: From a Weak to a Strong Claim",
+    "boundary": "A chatbot can use “I understand” as a conversational signal. That phrasing alone makes no argument about its mental life.",
+    "contrast": "This entry covers a particular kind of equivocation. The speaker can defend a modest claim about producing an appropriate reply, while inviting us to accept a much stronger claim about conscious understanding."
+  },
+  "etymological-fallacy": {
+    "response": "If a friend says “I literally melted in that meeting,” what do you think happened? The setting and the way people speak help us interpret the word.",
+    "compare": [
+      "equivocation",
+      "definist-fallacy"
+    ],
+    "description": "The etymological fallacy treats a word’s original meaning as binding today. See how “literally” works in conversation and when word history helps.",
+    "title": "Etymological Fallacy: Meaning and Examples",
+    "boundary": "Word history can help us read an old letter. If we want to know what the writer meant, examples from the writer’s own time and community are especially useful.",
+    "contrast": "Imagine someone saying, “Since we used to dial a phone by turning a dial, you can’t dial a number on a touchscreen.” Here the history of the verb gets in the way of understanding a perfectly ordinary instruction.",
+    "references": [
+      {
+        "label": "Oxford’s entry for “literally”",
+        "url": "https://www.oxfordlearnersdictionaries.com/definition/english/literally"
+      },
+      {
+        "label": "Cambridge’s entry for “dial”",
+        "url": "https://dictionary.cambridge.org/dictionary/english/dial"
+      }
+    ]
+  },
+  "exclusive-premises": {
+    "response": "Imagine that every activist is a journalist and no judge is either a journalist or an activist. Both premises can hold while the conclusion is false.",
+    "compare": [
+      "affirmative-conclusion-from-a-negative-premise",
+      "undistributed-middle"
+    ]
+  },
+  "existential-fallacy": {
+    "response": "Suppose the forest contains no unicorns. The rule about shy unicorns has no counterexample, but where would we find the one the conclusion requires?",
+    "compare": [
+      "fallacy-of-necessity",
+      "undistributed-middle"
+    ]
+  },
+  "fallacy-of-many-questions": {
+    "response": "That question assumes we coordinated coverage. What evidence suggests any coordination took place?",
+    "compare": [
+      "piggy-back-assumption",
+      "begging-the-question"
+    ],
+    "description": "A loaded question assumes something the listener may dispute. Learn how to challenge the hidden premise before answering.",
+    "title": "Loaded Question (Fallacy of Many Questions)"
+  },
+  "fallacy-of-necessity": {
+    "response": "What would prevent him from accepting an offer tomorrow? The definition describes his employment status now and leaves next month open.",
+    "compare": [
+      "existential-fallacy",
+      "retrospective-determinism"
+    ],
+    "description": "The fallacy of necessity turns a fact that holds under present conditions into a claim that things could never be otherwise. See an example."
+  },
+  "false-analogy": {
+    "response": "Can the chatbot identify a particular student’s misconception and change its explanation? Those are the tutoring skills we need to compare.",
+    "compare": [
+      "false-equivalence",
+      "perverted-analogy"
+    ],
+    "description": "A false analogy relies on similarities that don’t support the conclusion. Compare a chatbot with a tutor and see which differences matter."
+  },
+  "false-attribution": {
+    "response": "Where did the prize winner say this? Look for the original interview or paper before relying on the quotation in the image.",
+    "compare": [
+      "appeal-to-authority",
+      "contextomy"
+    ],
+    "description": "False attribution gives a claim credibility by citing a misleading or invented source. See how to check a quote attributed to an expert."
+  },
+  "false-balance": {
+    "response": "How much evidence supports each position? A producer can invite one guest per side even if most specialists agree.",
+    "compare": [
+      "false-compromise",
+      "false-equivalence"
+    ],
+    "description": "False balance makes positions look equally well supported by giving them equal attention. See how to compare the evidence behind a debate."
+  },
+  "false-compromise": {
+    "response": "Which specific irregularities can we verify, and how many votes could they affect? The distance between two claims gives us no count.",
+    "compare": [
+      "false-balance",
+      "continuum-fallacy"
+    ]
+  },
+  "false-dilemma": {
+    "response": "What about a narrower bill, a sunset clause or stronger oversight? Let’s check whether those options could address the stated risk.",
+    "compare": [
+      "all-or-nothing-fallacy",
+      "affirming-a-disjunct"
+    ],
+    "description": "A false dilemma, or false dichotomy, presents too few choices. See how to challenge an either-or argument by finding a realistic third option."
+  },
+  "false-equivalence": {
+    "response": "Was the typo intentional, and how many readers did it mislead? Compare intent, scale and effect before assigning the same blame.",
+    "compare": [
+      "false-analogy",
+      "false-balance"
+    ],
+    "description": "False equivalence treats two things as equal despite a difference that matters. Compare a newspaper typo with a campaign of fabricated quotations."
+  },
+  "false-surrender": {
+    "response": "If the claim was that all swans are white, let’s check the photo. One verified black swan would settle that particular question.",
+    "compare": [
+      "false-balance",
+      "moving-the-goalpost"
+    ],
+    "description": "False surrender uses “agree to disagree” to avoid answering evidence. A black swan shows when one counterexample can settle a dispute."
+  },
+  "faulty-generalization": {
+    "response": "Those examples suggest checking legal citations carefully. Which other tasks have we tested, and how often did the models fail?",
+    "compare": [
+      "hasty-generalization",
+      "proof-by-example"
+    ],
+    "description": "A faulty generalization goes beyond what the evidence supports. See what two invented legal citations can tell us about chatbots and their limits."
+  },
+  "for-the-sake-of-argument-denial": {
+    "response": "Let’s grant that the policy works for a moment. Would the benefit justify the cost even under that favorable assumption?",
+    "compare": [
+      "denying-a-remote-hypothetical",
+      "straw-man-argument"
+    ]
+  },
+  "four-terms-fallacy": {
+    "response": "“Nothing is better” means no alternative beats debate. A sandwich beats going hungry. Which premise compares the sandwich with debate?",
+    "compare": [
+      "equivocation",
+      "undistributed-middle"
+    ]
+  },
+  "gambler-s-fallacy": {
+    "response": "If the flips are independent, how could the first five affect the sixth? A fair coin still gives tails a one-in-two chance.",
+    "compare": [
+      "regression-fallacy",
+      "appeal-to-probability"
+    ]
+  },
+  "genetic-fallacy": {
+    "response": "Would you accept the proposal if you had first read it in a journal? Let’s check its assumptions and see whether the plan would work.",
+    "compare": [
+      "association-fallacy",
+      "chronological-snobbery"
+    ]
+  },
+  "hasty-generalization": {
+    "response": "How were those four students chosen? We’d need a much broader sample and a way to measure the effect on learning.",
+    "compare": [
+      "anecdotal-fallacy",
+      "faulty-generalization"
+    ]
+  },
+  "historian-s-fallacy": {
+    "response": "Which warnings could someone actually have seen in 2007? Look at forecasts from that year, including warnings that turned out to be wrong.",
+    "compare": [
+      "retrospective-determinism",
+      "chronological-snobbery"
+    ],
+    "description": "The historian’s fallacy judges past decisions with knowledge people gained later. Try reconstructing what someone could have known at the time."
+  },
+  "homunculus-fallacy": {
+    "response": "How does the inner observer see its picture? If that requires yet another observer, we still need an explanation of vision.",
+    "compare": [
+      "begging-the-question",
+      "reification"
+    ]
+  },
+  "human-standard-fallacy": {
+    "response": "Which facts changed when the platform changed its policy? We can check the statement against the same evidence on both days.",
+    "compare": [
+      "definist-fallacy",
+      "reification"
+    ]
+  },
+  "if-by-whiskey": {
+    "response": "Consider one specific rule that could both prevent abuse and slow development. Would you vote for it, and how would you weigh those effects?",
+    "compare": [
+      "equivocation",
+      "judgmental-language"
+    ],
+    "description": "An if-by-whiskey argument shifts the meaning of a term to please both sides. See how to pin down a speaker’s position on a specific proposal."
+  },
+  "illicit-major": {
+    "response": "Could a teacher become famous for writing a book without becoming a billionaire? The premises leave that possibility open.",
+    "compare": [
+      "undistributed-middle",
+      "denying-the-antecedent"
+    ]
+  },
+  "impotent-logical-space": {
+    "response": "Before the next forecast, can we agree on an outcome that would count as a miss? Otherwise we can’t tell a good prediction from a bad one.",
+    "compare": [
+      "moving-the-goalpost",
+      "no-true-scotsman"
+    ]
+  },
+  "incomplete-comparison": {
+    "response": "What share of local take-home pay goes to rent, transportation and other essentials in each city? Lower rent can come with lower wages.",
+    "compare": [
+      "inconsistent-comparison",
+      "broken-window-fallacy"
+    ],
+    "description": "An incomplete comparison leaves out a benchmark or a factor that could change the answer. See why cheaper rent may still strain a household budget."
+  },
+  "inconsistent-comparison": {
+    "response": "Put each laptop’s price, weight and speed in the same table. Does this one beat any single rival on all three measures?",
+    "compare": [
+      "incomplete-comparison",
+      "cherry-picking"
+    ]
+  },
+  "intentional-fallacy": {
+    "response": "Are we asking what the author meant or how readers reacted? To investigate the first question, check the author’s account against the essay’s tone and context.",
+    "compare": [
+      "contextomy",
+      "historian-s-fallacy"
+    ],
+    "description": "When does an author’s intention matter? Explore LogFall’s use of “intentional fallacy” with a dispute about satire and a reader’s interpretation."
+  },
+  "is-ought-problem": {
+    "response": "What principle would make constant tracking acceptable? The number of companies doing it leaves questions about privacy and consent open.",
+    "compare": [
+      "naturalistic-fallacy",
+      "argumentum-ad-populum"
+    ]
+  },
+  "judgmental-language": {
+    "response": "What risk would the bill reduce? Explain the consequences of rejecting it so we can judge the proposal on its merits.",
+    "compare": [
+      "ad-hominem",
+      "appeal-to-ridicule"
+    ]
+  },
+  "linearity-fallacy": {
+    "response": "What does the evidence show at each dose? The benefit could level off while the risks keep rising.",
+    "compare": [
+      "abstraction-fallacy",
+      "faulty-generalization"
+    ],
+    "description": "The linearity fallacy assumes that doubling an input doubles the result. Learn to check for limits, thresholds and diminishing returns."
+  },
+  "luddite-fallacy": {
+    "response": "Which support tasks would disappear, which would still need people, and would demand for support change as costs fell?",
+    "compare": [
+      "single-cause-fallacy",
+      "composition-fallacy"
+    ]
+  },
+  "masked-man-fallacy": {
+    "response": "Could you recognize the senator in person and still miss their writing style? Someone can be familiar to you under just one description.",
+    "compare": [
+      "equivocation",
+      "epistemic-ontological-conflation"
+    ],
+    "description": "The masked man fallacy confuses knowing a person with recognizing that person under another description. Test the inference with an anonymous author."
+  },
+  "misleading-vividness": {
+    "response": "That assault deserves attention. How have assaults per ride changed over time, and what do data from the rest of the city show?",
+    "compare": [
+      "anecdotal-fallacy",
+      "spotlight-fallacy"
+    ],
+    "description": "Misleading vividness makes a striking event seem typical. See how to acknowledge a serious incident while checking how often it happens."
+  },
+  "motte-and-bailey-fallacy": {
+    "response": "We agree that safety matters. What supports the original charge that everyone who questions this particular policy opposes student safety?",
+    "compare": [
+      "moving-the-goalpost",
+      "equivocation-fallacy"
+    ],
+    "description": "A motte-and-bailey argument retreats to a weaker claim under pressure, then revives the stronger one. See how to keep the original claim in view."
+  },
+  "moving-the-goalpost": {
+    "response": "Passing the exam met your original test. What does that result establish, and why should running a whole firm now be the test of usefulness?",
+    "compare": [
+      "motte-and-bailey-fallacy",
+      "perfect-standard"
+    ],
+    "description": "Moving the goalposts means changing the standard after someone meets it. See how to distinguish an unfair demand from a justified new test.",
+    "title": "Moving the Goalposts Fallacy: Examples and Responses",
+    "aliases": [
+      "moving the goalposts",
+      "moving the goalposts fallacy"
+    ],
+    "boundary": "If both sides learn that the exam questions were in the training data, asking for a fresh test makes sense. A new finding has exposed a weakness in the first test.",
+    "contrast": "The demand to run a law firm changes the question from whether the model has any use to whether it can replace an entire business. Ask which claim the original test was meant to settle."
+  },
+  "naturalistic-fallacy": {
+    "response": "What evidence compares the benefits and risks of raw and pasteurized milk? Knowing which is closer to its original state leaves that question open.",
+    "compare": [
+      "appeal-to-nature",
+      "is-ought-problem"
+    ],
+    "description": "Does “natural” mean “better”? Compare LogFall’s use of the term naturalistic fallacy with the appeal to nature and examine a claim about raw milk."
+  },
+  "negative-proof-fallacy": {
+    "response": "What records would show that the software was installed or used? Let’s look for evidence that distinguishes this claim from a rumor.",
+    "compare": [
+      "demanding-negative-proof",
+      "absence-of-evidence-fallacy"
+    ],
+    "description": "The negative proof fallacy treats a lack of proof or disproof as decisive. Compare an unsupported claim with a search that should have found a trace."
+  },
+  "nirvana-fallacy": {
+    "response": "How many misleading claims would the labels prevent, at what cost, and how does that compare with the rules we have now?",
+    "compare": [
+      "perfect-solution-fallacy",
+      "perfect-standard"
+    ],
+    "description": "The nirvana fallacy compares a real option with an imagined ideal. See how to judge an imperfect proposal against the alternatives available."
+  },
+  "no-true-scotsman": {
+    "response": "Before the vote, how did you decide who counted as conservative? Would those same criteria exclude this person now?",
+    "compare": [
+      "denying-the-correlative",
+      "moving-the-goalpost"
+    ]
+  },
+  "overwhelming-exception": {
+    "response": "Can you give a case where the rule protects speech you would strongly prefer to silence? That would show how much work the principle still does.",
+    "compare": [
+      "no-true-scotsman",
+      "special-pleading"
+    ],
+    "description": "Overwhelming exception weakens a rule by adding so many exceptions that little remains. Test a free speech principle with a difficult case."
+  },
+  "package-deal-fallacy": {
+    "response": "Which games someone plays tells us very little about their social life. What have you learned about this particular player?",
+    "compare": [
+      "bottom-up-condemnation",
+      "faulty-generalization"
+    ]
+  },
+  "pathetic-fallacy": {
+    "response": "Which investors sold, and why? The metaphor makes a price change sound like a shared intention that we would need evidence to establish.",
+    "compare": [
+      "reification",
+      "teleological-fallacy"
+    ]
+  },
+  "perfect-solution-fallacy": {
+    "response": "What would rents be with and without the new housing? Even if both figures are high, the difference could matter to renters.",
+    "compare": [
+      "nirvana-fallacy",
+      "all-or-nothing-fallacy"
+    ]
+  },
+  "perfect-standard": {
+    "response": "Was the error deliberate, and what did the journalist do when it came to light? A correction and a cover-up would point in different directions.",
+    "compare": [
+      "all-or-nothing-fallacy",
+      "nirvana-fallacy"
+    ]
+  },
+  "perverted-analogy": {
+    "response": "The comparison concerns paying now to limit future losses. How well would the reserves protect us against those losses?",
+    "compare": [
+      "false-analogy",
+      "straw-man-argument"
+    ]
+  },
+  "piggy-back-assumption": {
+    "response": "Could an ordinary witness have known the stage detail without knowing anything about the alleged plot? Which evidence bears directly on the plot?",
+    "compare": [
+      "fallacy-of-many-questions",
+      "composition-fallacy"
+    ]
+  },
+  "poisoning-the-well": {
+    "response": "Let’s hear the researcher’s evidence first. Which part of her former role might affect this study, and how could we check for that effect?",
+    "compare": [
+      "ad-hominem",
+      "appeal-to-motive"
+    ]
+  },
+  "post-hoc-ergo-propter-hoc": {
+    "response": "How long did earlier headaches last without the supplement? The timing fits more than one explanation.",
+    "compare": [
+      "correlation-is-not-causation",
+      "regression-fallacy"
+    ]
+  },
+  "proof-by-example": {
+    "response": "A good memo shows what happened on one assignment. Can the tool check its sources and handle the other tasks analysts perform?",
+    "compare": [
+      "hasty-generalization",
+      "anecdotal-fallacy"
+    ]
+  },
+  "proof-by-verbosity": {
+    "response": "Which of the 87 points gives the strongest support for your conclusion? Let’s work through that one first.",
+    "compare": [
+      "bare-assertion-fallacy",
+      "style-over-substance-fallacy"
+    ],
+    "description": "Proof by verbosity overwhelms critics with more claims than they can check. See how to narrow a long debate to the evidence that matters most."
+  },
+  "prosecutor-s-fallacy": {
+    "response": "How many people did the system scan, and how many innocent people would we expect it to flag? We also need evidence independent of the match.",
+    "compare": [
+      "base-rate-fallacy",
+      "affirming-the-consequent"
+    ]
+  },
+  "psychologist-s-fallacy": {
+    "response": "Have you asked atheists how they manage their impulses? Their answers might reveal motivations you haven’t experienced yourself.",
+    "compare": [
+      "anecdotal-fallacy",
+      "hasty-generalization"
+    ],
+    "description": "The psychologist’s fallacy projects one person’s motives onto others. See how to test an assumption about what someone else believes or wants."
+  },
+  "red-herring": {
+    "response": "We can discuss immigration next. Which part of the housing plan would change rents, and by how much?",
+    "compare": [
+      "straw-man-argument",
+      "tu-quoque"
+    ]
+  },
+  "redeeming-illogic-with-evidence": {
+    "response": "How many sides does your figure have? With the usual definitions, it would need exactly three and exactly four at the same time.",
+    "compare": [
+      "definist-fallacy",
+      "argument-from-incredulity"
+    ],
+    "description": "Can evidence resolve a contradiction? A square triangle shows why some claims need a coherent definition before we can test them."
+  },
+  "regression-fallacy": {
+    "response": "How often do students bounce back after a single unusually low score without a lecture? Compare that pattern with what happened here.",
+    "compare": [
+      "post-hoc-ergo-propter-hoc",
+      "gambler-s-fallacy"
+    ],
+    "description": "The regression fallacy credits an intervention for a return to more typical results. See how regression to the mean can explain a test score."
+  },
+  "reification": {
+    "response": "Who actually traded, and what were their reasons? Different investors could make the same trade for very different reasons.",
+    "compare": [
+      "pathetic-fallacy",
+      "abstraction-denial"
+    ]
+  },
+  "retrospective-determinism": {
+    "response": "What outcomes did investors consider before the collapse? Look for dated forecasts and the options the founders had at each decision.",
+    "compare": [
+      "historian-s-fallacy",
+      "fallacy-of-necessity"
+    ],
+    "description": "Retrospective determinism makes an outcome seem inevitable in hindsight. Revisit a failed startup using only what was known at the time."
+  },
+  "semantic-pixelization": {
+    "response": "I said the rollout was probably safe. Let’s discuss the remaining risks, how likely they are and which ones would justify a delay.",
+    "compare": [
+      "straw-man-argument",
+      "denial-of-the-epistemic-gradient"
+    ]
+  },
+  "sentimental-fallacy": {
+    "response": "I’d like everyone to benefit too. What do the results show for different groups, including people who saw no improvement?",
+    "compare": [
+      "wishful-thinking",
+      "appeal-to-consequences"
+    ],
+    "description": "The sentimental fallacy mistakes an outcome’s emotional appeal for evidence that it is possible or true. See how to test a hopeful claim."
+  },
+  "sharpshooter-fallacy": {
+    "response": "What happened across all the neighborhoods? Choose the outcome and comparison areas in advance, then test the prediction on fresh data.",
+    "compare": [
+      "cherry-picking",
+      "survivorship-bias"
+    ],
+    "description": "The Texas sharpshooter fallacy picks a pattern after seeing the results and presents it as a prediction. See how to test it on new data.",
+    "title": "Texas Sharpshooter Fallacy: Definition and Example",
+    "aliases": [
+      "Texas sharpshooter fallacy"
+    ]
+  },
+  "single-cause-fallacy": {
+    "response": "How much of the price rise can that policy explain? Compare places with different policies and check for changes in supply, demand and costs.",
+    "compare": [
+      "wrong-causal-direction",
+      "correlation-is-not-causation"
+    ],
+    "description": "The single cause fallacy blames a complex outcome on one factor. See how to test a claim about inflation and weigh competing causes."
+  },
+  "slippery-slope": {
+    "response": "What would turn brainstorming into handing over all the writing? Consider a class where students submit drafts and explain their revisions.",
+    "compare": [
+      "appeal-to-fear",
+      "appeal-to-probability"
+    ],
+    "description": "A slippery slope argument predicts a chain of consequences. See how to test each step and distinguish a fallacy from a credible warning.",
+    "title": "Slippery Slope Fallacy: Examples and Responses",
+    "aliases": [
+      "slippery slope fallacy"
+    ]
+  },
+  "special-pleading": {
+    "response": "What makes this app’s privacy risks different? Would you grant the same exception to another app with an equally important mission?",
+    "compare": [
+      "no-true-scotsman",
+      "overwhelming-exception"
+    ]
+  },
+  "spotlight-fallacy": {
+    "response": "How were the clips selected? Compare the incidents shown with a wider record of what happened across the protest.",
+    "compare": [
+      "misleading-vividness",
+      "survivorship-bias"
+    ]
+  },
+  "square-logic": {
+    "response": "You’ve said the fact-checkers deny both false stories and only dangerous truths. Which rule are we using, and what evidence supports it?",
+    "compare": [
+      "begging-the-question",
+      "impotent-logical-space"
+    ],
+    "description": "Square logic tangles an argument’s premises until they no longer support the conclusion. Untangle a pair of conflicting claims about fact-checkers."
+  },
+  "straw-man-argument": {
+    "response": "Where does the proposal ban an ad? Let’s look at what the label would say and debate whether requiring that disclosure is justified.",
+    "compare": [
+      "red-herring",
+      "perverted-analogy"
+    ],
+    "description": "A straw man argument distorts someone’s position to make it easier to attack. Compare a request for labels with a claim about banning speech.",
+    "title": "Straw Man Fallacy: Examples and How to Respond",
+    "aliases": [
+      "straw man fallacy",
+      "strawman fallacy"
+    ],
+    "boundary": "Someone could fairly object that the proposed labels are costly or hard to enforce. Those objections address what the proposal would require.",
+    "contrast": "Try reading the objection back to the person who proposed the labels. Can they recognize the position being criticized? If they can still run the ad with a label, the objection about a ban needs a further argument."
+  },
+  "style-over-substance-fallacy": {
+    "response": "Read the transcript without the applause. Which objection did she answer, and what evidence did she offer?",
+    "compare": [
+      "confidence-as-a-validator",
+      "argumentum-ad-populum"
+    ],
+    "description": "The style over substance fallacy confuses an impressive delivery with a strong argument. Try evaluating a debate without the applause."
+  },
+  "suppressed-correlative": {
+    "response": "Does “healthy” have to mean “the healthiest person alive”? What standard would let us distinguish someone in good health from someone who is ill?",
+    "compare": [
+      "denying-the-correlative",
+      "perfect-standard"
+    ]
+  },
+  "survivorship-bias": {
+    "response": "How many founders left college and never built a successful company? Compare outcomes for all founders who left with those for similar founders who stayed.",
+    "compare": [
+      "cherry-picking",
+      "spotlight-fallacy"
+    ],
+    "description": "Survivorship bias hides the cases that failed or dropped out. See why successful college dropouts alone can’t tell us whether leaving pays off."
+  },
+  "teleological-fallacy": {
+    "response": "What evidence suggests an intended destination? A trait could help its bearers in their surroundings without any foresight about future minds.",
+    "compare": [
+      "pathetic-fallacy",
+      "reification"
+    ]
+  },
+  "thought-terminating-clich": {
+    "response": "Which part of the situation is fixed, and which choices are still available to us? We may agree on the facts and still need a decision.",
+    "compare": [
+      "empty-refutation",
+      "bare-assertion-fallacy"
+    ],
+    "description": "A thought-terminating cliché uses a familiar phrase to end a discussion. See how to reopen the question behind “It is what it is.”"
+  },
+  "top-down-condemnation": {
+    "response": "That driver’s conduct deserves a complaint. How often do similar scams occur across all rides, including the uneventful ones?",
+    "compare": [
+      "hasty-generalization",
+      "top-down-justification"
+    ]
+  },
+  "top-down-faulty-generalization": {
+    "response": "Was the claim about everyday eating or about fueling a long race? Check whether the claim was meant to cover athletes during competition.",
+    "compare": [
+      "overwhelming-exception",
+      "faulty-generalization"
+    ]
+  },
+  "top-down-justification": {
+    "response": "Your landlord responded promptly. What do repair records across a representative sample of rental properties show about typical wait times?",
+    "compare": [
+      "hasty-generalization",
+      "top-down-condemnation"
+    ]
+  },
+  "track-record-reset": {
+    "response": "What changed in the way this prediction was made? If the same method failed a hundred times, we need a reason to expect better results.",
+    "compare": [
+      "base-rate-fallacy",
+      "cherry-picking"
+    ],
+    "description": "A track-record reset ignores relevant past failures when judging a new claim. Learn what could justify giving a prediction more weight this time."
+  },
+  "tu-quoque": {
+    "response": "I’ll apply the same standard to our side. Can we check the original recording now and correct the quotation if it was fabricated?",
+    "compare": [
+      "two-wrongs-make-a-right",
+      "ad-hominem"
+    ],
+    "description": "Tu quoque answers criticism by accusing the critic of hypocrisy. See how to acknowledge a double standard and bring the debate back to the claim.",
+    "title": "Tu Quoque Fallacy: Examples and How to Respond"
+  },
+  "two-wrongs-make-a-right": {
+    "response": "Their deception gives us a reason to expose the clips. What would justify misleading our own audience in return?",
+    "compare": [
+      "tu-quoque",
+      "appeal-to-spite"
+    ]
+  },
+  "undistributed-middle": {
+    "response": "Could someone distrust an institution because of a documented mistake while rejecting conspiracy theories? Both groups can share a trait.",
+    "compare": [
+      "affirming-the-consequent",
+      "illicit-major"
+    ]
+  },
+  "vague-insulators": {
+    "response": "What observable change would count as “harmonized,” how would we measure it, and what result would count against the claim?",
+    "compare": [
+      "impotent-logical-space",
+      "equivocation"
+    ]
+  },
+  "wishful-thinking": {
+    "response": "What change in the company’s earnings or prospects makes a recovery likely? Would you reach the same conclusion if you held no shares?",
+    "compare": [
+      "sentimental-fallacy",
+      "appeal-to-consequences"
+    ]
+  },
+  "witness-chain": {
+    "response": "Can we speak to any of the witnesses separately or read accounts they recorded before comparing stories? Until then we have one report.",
+    "compare": [
+      "argument-from-repetition",
+      "false-attribution"
+    ],
+    "description": "A witness chain can make one report sound like independent confirmation. Learn how to check whether alleged witnesses supply separate evidence."
+  },
+  "wrong-causal-direction": {
+    "response": "Which came first for these readers, the struggle or the self-help habit? Track changes over time and check whether each might influence the other.",
+    "compare": [
+      "correlation-is-not-causation",
+      "circular-cause-and-consequence"
+    ]
+  }
+}

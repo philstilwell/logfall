@@ -389,7 +389,7 @@ for (const shell of document.querySelectorAll("[data-assessment-shell]")) {
 
   if (!Array.isArray(bank) || !bank.length) {
     bannerNode.innerHTML = `
-      <h4>Assessment unavailable</h4>
+      <h3>Assessment unavailable</h3>
       <p class="muted">The quiz bank could not be loaded for this page.</p>
     `;
     continue;
@@ -450,14 +450,14 @@ for (const shell of document.querySelectorAll("[data-assessment-shell]")) {
   function renderAssessmentBanner() {
     if (focusItem) {
       bannerNode.innerHTML = `
-        <h4>Focused mixed set</h4>
+        <h3>Focused mixed set</h3>
         <p class="muted">This 10-question set quietly includes one item centered on a fallacy from the page you came from, plus nearby and contrasting fallacies, so the answer is not announced in advance.</p>
       `;
       return;
     }
 
     bannerNode.innerHTML = `
-      <h4>Mixed set</h4>
+      <h3>Mixed set</h3>
       <p class="muted">This assessment draws semirandomly from the full LogFall library. Use “Load another set” for a fresh group of 10 example claims.</p>
     `;
   }
@@ -618,7 +618,7 @@ for (const shell of document.querySelectorAll("[data-dialogue-assessment-shell]"
   if (!Array.isArray(bank) || !bank.length) {
     if (bannerNode) {
       bannerNode.innerHTML = `
-        <h4>Assessment unavailable</h4>
+        <h3>Assessment unavailable</h3>
         <p class="muted">The dialogue bank could not be loaded for this page.</p>
       `;
     }
@@ -636,7 +636,7 @@ for (const shell of document.querySelectorAll("[data-dialogue-assessment-shell]"
   if ([...buckets.values()].some((bucket) => bucket.length < answersPerType)) {
     if (bannerNode) {
       bannerNode.innerHTML = `
-        <h4>Assessment unavailable</h4>
+        <h3>Assessment unavailable</h3>
         <p class="muted">The dialogue bank does not contain enough items in each answer class for a balanced set.</p>
       `;
     }
@@ -671,7 +671,7 @@ for (const shell of document.querySelectorAll("[data-dialogue-assessment-shell]"
   function renderBanner() {
     if (!bannerNode) return;
     bannerNode.innerHTML = `
-      <h4>Balanced set</h4>
+      <h3>Balanced set</h3>
       <p class="muted">This assessment always includes 2 Left Formal, 2 Left Informal, 2 None, 2 Right Informal, and 2 Right Formal items. The order is shuffled so you cannot game the pattern.</p>
     `;
   }

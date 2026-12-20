@@ -424,23 +424,46 @@ img {
   background: linear-gradient(90deg, var(--cyan), var(--red));
 }
 
-.category-card h3,
+.category-card :is(h2, h3),
 .fallacy-card h3 {
   margin: 0 0 10px;
   font-family: "Baskerville", "Georgia", serif;
   font-size: 1.45rem;
 }
 
-.category-card h3 a,
+.category-card :is(h2, h3) a,
 .fallacy-card h3 a {
   transition: color 160ms ease;
 }
 
-.category-card h3 a:hover,
-.category-card h3 a:focus-visible,
+.category-card :is(h2, h3) a:hover,
+.category-card :is(h2, h3) a:focus-visible,
 .fallacy-card h3 a:hover,
 .fallacy-card h3 a:focus-visible {
   color: var(--cyan);
+}
+
+.list-heading {
+  margin-bottom: 16px;
+}
+
+.card-example summary {
+  cursor: pointer;
+  color: #155b8f;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.card-example p {
+  margin: 4px 0 12px;
+  border-left: 3px solid var(--cyan);
+  padding-left: 14px;
+}
+
+a.pill:hover,
+a.pill:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .card-copy {
@@ -606,6 +629,7 @@ img {
 }
 
 .detail-title {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: "Baskerville", "Georgia", serif;
   font-size: clamp(2rem, 3vw, 3.3rem);
@@ -709,6 +733,7 @@ img {
 
 .detail-card-label {
   margin: 0 0 8px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.74rem;
@@ -765,7 +790,7 @@ img {
   padding: 18px;
 }
 
-.note-panel h4 {
+.note-panel :is(h2, h3, h4):not(:where(.detail-card-label)) {
   margin: 0 0 8px;
   font-size: 0.95rem;
   letter-spacing: 0.06em;
@@ -861,7 +886,7 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
-.gauge-card h4 {
+.gauge-card h3 {
   margin: 10px 0 8px;
   font-size: 1.02rem;
 }
@@ -1264,7 +1289,7 @@ body.comic-viewer-open {
   align-self: start;
 }
 
-.theory-family-card h4 {
+.theory-family-card h3 {
   margin: 0 0 10px;
 }
 
@@ -1577,7 +1602,7 @@ body.comic-viewer-open {
   margin-bottom: 10px;
 }
 
-.family-guide-top h4 {
+.family-guide-top .family-heading {
   margin: 0;
   flex: 1 1 auto;
 }
@@ -1624,7 +1649,7 @@ body.comic-viewer-open {
   margin: 14px 0 0;
 }
 
-.comparison-card h4,
+.comparison-card h3,
 .quiz-card h4,
 .repair-card h4 {
   margin: 0 0 10px;
@@ -2498,7 +2523,7 @@ body.comic-viewer-open {
   background: #ffffff;
 }
 
-.audit-header h4 {
+.audit-header h3 {
   margin: 0 0 8px;
   font-size: 1.05rem;
   letter-spacing: 0.04em;
@@ -2662,9 +2687,36 @@ body.comic-viewer-open {
     align-items: flex-start;
   }
 
+  .masthead-inner {
+    padding: 14px 0 8px;
+  }
+
   .brand-row {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
+  }
+
+  .brand-lockup {
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .brand-kicker {
+    margin-bottom: 2px;
+    font-size: 0.7rem;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .masthead + .page-wrap {
+    padding-top: 16px;
   }
 
   .masthead-inner,
@@ -2708,11 +2760,27 @@ body.comic-viewer-open {
   }
 
   .top-nav {
+    flex-wrap: nowrap;
     gap: 8px;
+    margin: 8px -12px 0;
+    padding: 4px 12px 6px;
+    overflow-x: auto;
+    scroll-padding-inline: 12px;
   }
 
   .top-nav a {
+    flex: none;
+    min-height: 44px;
     font-size: 0.88rem;
+  }
+
+  .top-nav a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  .site-search-input {
+    font-size: 1rem;
   }
 
   .site-search-form {

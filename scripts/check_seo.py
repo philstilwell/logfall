@@ -20,6 +20,8 @@ class Page(HTMLParser):
         self.title = ""
         self.h1 = []
         self.main_h1 = 0
+        self.heading_levels = []
+        self.card_examples = 0
         self.meta = {}
         self.canonical = []
         self.ids = set()
@@ -39,6 +41,10 @@ class Page(HTMLParser):
             self.ids.add(a["id"])
         if tag == "main":
             self.in_main = True
+        if self.in_main and tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self.heading_levels.append(int(tag[1]))
+        if tag == "details" and "card-example" in a.get("class", "").split():
+            self.card_examples += 1
         if tag in ("title", "h1") or (tag == "script" and a.get("type") == "application/ld+json"):
             self.capture, self.buffer = tag, ""
             if tag == "h1" and self.in_main:
@@ -97,6 +103,7 @@ def main():
     pages = {}
     image_urls = set()
     terms = {}
+    guides = json.loads((ROOT / "data/fallacy_guides.json").read_text())
     comics = json.loads((ROOT / "data/comic_illustrations.json").read_text())
     for entry, url in zip(entries, urls):
         check(url.startswith(BASE) and url.endswith("/"), f"Noncanonical sitemap URL: {url}")
@@ -111,6 +118,11 @@ def main():
         check(bool(page.title), f"Missing title: {url}")
         check(bool(page.value("description")), f"Missing/duplicate description: {url}")
         check(len(page.h1) == 1 and page.main_h1 == 1 and page.h1 != ["LogFall"], f"Missing/ambiguous main heading: {url}")
+        # The reference and its directories use level two sections with level three cards.
+        if url.startswith((BASE + "fallacies/", BASE + "categories/", BASE + "families/")):
+            levels = page.heading_levels
+            check(levels[:1] == [1] and all(b <= a + 1 for a, b in zip(levels, levels[1:])),
+                  f"Skipped heading level: {url}")
         check(page.canonical == [url], f"Canonical mismatch: {url}")
         check(page.value("og:url") == url, f"Social URL mismatch: {url}")
         check(page.value("og:title") == page.title, f"Social title mismatch: {url}")
@@ -147,6 +159,13 @@ def main():
                   and term.get("inDefinedTermSet") == {"@id": BASE + "fallacies/#glossary"}
                   and "term" in page.ids and page.h1 == [term.get("name")], f"Invalid glossary term: {url}")
             terms[url] = term.get("@id")
+            guide = guides.get(term.get("termCode"), {})
+            check({"example", "response", "compare"} <= page.ids, f"Missing example, response or comparison: {url}")
+            targets = {BASE + "fallacies/" + slug + "/" for slug in guide.get("compare", [])}
+            check(len(targets) == 2 and url not in targets and targets <= destinations,
+                  f"Missing or invalid comparison links: {url}")
+            check(set(guide.get("aliases", [])) <= set(term.get("alternateName", [])),
+                  f"Missing alternative term name: {url}")
             if any(img.get("class") == "detail-illustration-image" for img in page.images):
                 check(bool(primary), f"Missing fallacy poster metadata: {url}")
             comic = comics.get(term.get("termCode"))
@@ -154,6 +173,8 @@ def main():
                 check(BASE + comic["full"] in listed, f"Missing comic in sitemap: {url}")
 
     glossary = pages[BASE + "fallacies/"]
+    check(glossary.card_examples == len(terms), "Expected a readable example for each glossary entry")
+    check(len(guides) == len(terms), "Expected one guide for each published fallacy")
     collection = next((s.get("mainEntity", {}) for s in glossary.schemas if s.get("@type") == "CollectionPage"), {})
     references = collection.get("hasDefinedTerm", [])
     check("glossary" in glossary.ids and collection.get("@id") == BASE + "fallacies/#glossary"
